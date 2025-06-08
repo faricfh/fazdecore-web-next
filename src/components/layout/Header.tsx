@@ -5,19 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import NavLinks from "./partials/NavLinks";
 import useMenuToggle from "@/hooks/useMenuToggle";
+import HubungiButton from "../common/HubungiButton";
 
 export default function Header() {
 
   const isScrolled = useScrollPosition(50);
   const { isMenuOpen, toggleMenu } = useMenuToggle(false);
-
-  const handleHubungiClick = () => {
-    const input = document.getElementById("wa-link") as HTMLInputElement | null;
-    if (input && input.value) {
-      const waLink = input.value;
-      window.open(waLink, "_blank");
-    }
-  };
 
   return (
     <header
@@ -40,12 +33,11 @@ export default function Header() {
             </span>
           </Link>
           <div className="flex items-center lg:order-2">
-            <button
-              onClick={handleHubungiClick}
-              className="text-white bg-gold hover:bg-opacity-80 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 duration-300 focus:outline-none"
+            <HubungiButton
+              className="text-white bg-gold hover:opacity-80 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 duration-300 focus:outline-none cursor-pointer"
             >
               Hubungi
-            </button>
+            </HubungiButton>
             <button
               onClick={toggleMenu}
               type="button"

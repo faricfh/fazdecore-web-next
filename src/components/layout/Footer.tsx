@@ -6,7 +6,8 @@ import { Pengaturan } from "@/types/pengaturan";
 import Image from "next/image";
 
 export default async function Footer() {
-  const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
+  const pengaturan: Pengaturan =
+    await PengaturanService.getDetailPengaturanAll();
 
   return (
     <footer className="text-white bg-dark-gray mt-auto">
