@@ -1,0 +1,62 @@
+import { httpClient } from "@/lib/httpClient";
+import { Produk, ProdukFilter } from "@/types/produk";
+
+export default class ProdukService {
+  static token: string = "";
+
+  static async getListProduk(filter: ProdukFilter): Promise<Produk[]> {
+    const queryParams = new URLSearchParams();
+
+    if (filter.page != null) queryParams.append("page", String(filter.page));
+    if (filter.perPage != null) queryParams.append("perPage", String(filter.perPage));
+    if (filter.id_kategori != null) queryParams.append("id_kategori", String(filter.id_kategori));
+    if (filter.nama != null) queryParams.append("nama", filter.nama);
+    if (filter.harga_min != null) queryParams.append("harga_min", String(filter.harga_min));
+    if (filter.harga_max != null) queryParams.append("harga_max", String(filter.harga_max));
+    if (filter.id_not_in != null) queryParams.append("id_not_in", String(filter.id_not_in));
+    if (filter.sort != null) queryParams.append("sort", filter.sort);
+
+    const queryString = queryParams.toString();
+    const url = `${process.env.baseUrl}/api/produk${queryString ? "?" + queryString : ""}`;
+
+    return httpClient<Produk[]>(url);
+  }
+
+  static async getDetailProduk(id: number): Promise<Produk> {
+    const url = `${process.env.baseUrl}/api/produk/view/${id}`;
+    return httpClient<Produk>(url);
+  }
+
+  static async getDetailProdukBySlug(slug: string): Promise<Produk> {
+    const url = `${process.env.baseUrl}/api/produk/view-by-slug/${slug}`;
+    return httpClient<Produk>(url, { cache: "no-store" });
+  }
+
+  static async save(body: FormData): Promise<Produk> {
+    const id = body.get("id");
+    const url = id
+      ? `${process.env.baseUrl}/api/produk/update/${id}`
+      : `${process.env.baseUrl}/api/produk/create`;
+
+    return httpClient<Produk>(url, {
+      method: "POST",
+      body,
+      token: this.token,
+    });
+  }
+
+  static async updateJumlahLihat(id: number): Promise<Produk> {
+    const url = `${process.env.baseUrl}/api/produk/update-jumlah-lihat/${id}`;
+    return httpClient<Produk>(url, {
+      method: "POST",
+    });
+  }
+
+  static async delete(id: number): Promise<Produk> {
+    const url = `${process.env.baseUrl}/api/produk/delete/${id}`;
+    return httpClient<Produk>(url, {
+      method: "DELETE",
+      token: this.token,
+    });
+  }
+}

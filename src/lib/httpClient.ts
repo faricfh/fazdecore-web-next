@@ -5,13 +5,14 @@ interface RequestOptions<> {
   headers?: Record<string, string>;
   body?: BodyInit;
   token?: string;
+  cache?: RequestCache;
 }
 
 export async function httpClient<T>(
   url: string,
   options: RequestOptions = {}
 ): Promise<T> {
-  const { method = "GET", headers = {}, body, token } = options;
+  const { method = "GET", headers = {}, body, token, cache } = options;
 
   const res = await fetch(url, {
     method,
@@ -21,6 +22,7 @@ export async function httpClient<T>(
       ...headers,
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
+    cache: cache,
   });
 
   if (!res.ok) {
