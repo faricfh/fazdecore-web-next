@@ -1,3 +1,4 @@
+import GaleriSection from "@/components/sections/GaleriSection";
 import HeroSection from "@/components/sections/HeroSection";
 import KategoriSection from "@/components/sections/KategoriSection";
 import SliderProdukPopuler from "@/components/sections/SliderProdukPopuler";
@@ -15,6 +16,7 @@ export default function Home() {
       <SliderProdukTerbaru />
       <SliderProdukPopuler />
       <KategoriSection />
+      <GaleriSection />
     </>
   );
 }

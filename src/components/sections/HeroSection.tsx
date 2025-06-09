@@ -61,7 +61,7 @@ export default async function HeroSection() {
           {pengaturan?.hero_content}
         </p>
         <div className="mt-8" data-aos="fade-up" data-aos-delay="400">
-          <HubungiButton className="px-6 py-3 text-sm sm:text-base font-semibold tracking-wider text-white bg-gold rounded-full shadow-lg hover:opacity-80 transition-all duration-300 cursor-pointer" />
+          <HubungiButton className="px-6 py-3 text-sm sm:text-base font-semibold tracking-wider text-white bg-gold rounded-full shadow-lg hover:bg-gold/80 transition-all duration-300 cursor-pointer" />
         </div>
       </div>
 

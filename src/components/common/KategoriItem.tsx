@@ -19,9 +19,9 @@ export default function KategoriItem({ kategori }: KategoriItemProps) {
         alt={kategori.nama!}
         className="w-full h-72 object-cover rounded-lg transition-opacity duration-300 group-hover:opacity-70"
       />
-      <div className="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-50 transition-opacity duration-300"></div>
+      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-50 transition-opacity duration-300"></div>
       <div className="absolute bottom-0 left-0 right-0 p-4 text-center">
-        <div className="bg-black bg-opacity-50 rounded-lg p-2">
+        <div className="bg-black/50 rounded-lg p-2">
           <h4 className="text-xl lg:text-2xl font-semibold text-white shadow-md">
             {kategori.nama}
           </h4>

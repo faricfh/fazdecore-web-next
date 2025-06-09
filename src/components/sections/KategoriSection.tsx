@@ -1,5 +1,5 @@
 import Link from "next/link";
-import KategoriService from "@/services/kategoriService";
+import KategoriService from "@/services/KategoriService";
 import KategoriItem from "../common/KategoriItem";
 
 export default async function KategoriSection() {
