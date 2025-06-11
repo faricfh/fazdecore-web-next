@@ -14,12 +14,12 @@ export interface Produk {
 }
 
 export interface ProdukFilter {
-  page?: number;
-  perPage?: number;
-  id_kategori?: number;
+  page?: number | null;
+  perPage?: number | null;
+  id_kategori?: number | null;
   nama?: string;
-  harga_min?: number;
-  harga_max?: number;
-  id_not_in?: number;
-  sort?: string;
+  harga_min?: number | null;
+  harga_max?: number | null;
+  id_not_in?: number | null;
+  sort?: string | null;
 }
