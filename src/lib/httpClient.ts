@@ -11,7 +11,7 @@ interface RequestOptions<> {
 export async function httpClient<T>(
   url: string,
   options: RequestOptions = {}
-): Promise<T> {
+): Promise<ApiResponse<T>> {
   const { method = "GET", headers = {}, body, token, cache } = options;
 
   const res = await fetch(url, {
@@ -31,5 +31,5 @@ export async function httpClient<T>(
   }
 
   const json: ApiResponse<T> = await res.json();
-  return json.data as T;
+  return json;
 }

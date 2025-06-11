@@ -2,7 +2,7 @@ import ProdukService from "@/services/ProdukService";
 import SwiperProduk from "../widget/SwiperProduk";
 
 export default async function SliderProdukTerbaru() {
-  const listProduk = await ProdukService.getListProduk({
+  const { data: listProduk } = await ProdukService.getListProduk({
     perPage: 5,
   });
 

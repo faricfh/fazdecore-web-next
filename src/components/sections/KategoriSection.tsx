@@ -3,7 +3,7 @@ import KategoriService from "@/services/KategoriService";
 import KategoriItem from "../common/KategoriItem";
 
 export default async function KategoriSection() {
-  const listKategori = await KategoriService.getListKategori({
+  const { data: listKategori } = await KategoriService.getListKategori({
     perPage: 4,
   });
 
