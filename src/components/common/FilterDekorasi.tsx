@@ -1,42 +1,14 @@
 "use client";
 
+import { useProdukFilter } from "@/hooks/ProdukFilterContext";
 import { Kategori } from "@/types/kategori";
-import { ProdukFilter } from "@/types/produk";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
 
 interface FilterDekorasiProps {
   listKategori: Kategori[];
 }
 
 export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const [filter] = useState<ProdukFilter>(() => {
-    const getParam = (key: string) => searchParams.get(key);
-
-    return {
-      nama: getParam("nama") ?? "",
-      id_kategori: Number(getParam("id_kategori")) || null,
-      harga_min: Number(getParam("harga_min")) || null,
-      harga_max: Number(getParam("harga_max")) || null,
-    };
-  });
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const params = new URLSearchParams();
-    for (const [key, value] of formData.entries()) {
-      if (value) params.set(key, value.toString());
-    }
-
-    router.push(`/dekorasi?${params.toString()}`);
-  };
+  const { filter, handleSubmit } = useProdukFilter();
 
   return (
     <form
