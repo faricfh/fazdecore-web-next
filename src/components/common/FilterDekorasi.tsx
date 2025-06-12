@@ -2,6 +2,7 @@
 
 import { useProdukFilter } from "@/hooks/ProdukFilterContext";
 import { Kategori } from "@/types/kategori";
+import InputRupiah from "../form/InputRupiah";
 
 interface FilterDekorasiProps {
   listKategori: Kategori[];
@@ -59,19 +60,16 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
             Harga (Rp)
           </label>
           <div className="flex justify-between gap-4 mt-1">
-            <input
+            <InputRupiah
               name="harga_min"
-              type="number"
-              id="harga"
-              defaultValue={filter.harga_min!}
               placeholder="Minimal"
+              defaultValue={filter.harga_min!}
               className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
-            <input
+            <InputRupiah
               name="harga_max"
-              type="number"
-              defaultValue={filter.harga_max!}
               placeholder="Maksimal"
+              defaultValue={filter.harga_max!}
               className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
           </div>

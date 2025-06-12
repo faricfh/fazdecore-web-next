@@ -8,13 +8,7 @@ import {
   FormEvent,
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-
-export interface ProdukFilter {
-  nama: string;
-  id_kategori: number | null;
-  harga_min: number | null;
-  harga_max: number | null;
-}
+import { ProdukFilter } from "@/types/produk";
 
 interface ProdukFilterContextType {
   filter: ProdukFilter;
@@ -28,10 +22,11 @@ const ProdukFilterContext = createContext<ProdukFilterContextType | undefined>(
 
 export function useProdukFilter() {
   const context = useContext(ProdukFilterContext);
-  if (!context)
+  if (!context) {
     throw new Error(
       "useProdukFilter must be used within a ProdukFilterProvider"
     );
+  }
   return context;
 }
 
@@ -39,24 +34,29 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [filter, setFilter] = useState<ProdukFilter>(() => {
-    const getParam = (key: string) => searchParams.get(key);
+  const allowedKeys = [
+    "nama",
+    "id_kategori",
+    "harga_min",
+    "harga_max",
+  ] as const;
+  type AllowedKey = (typeof allowedKeys)[number];
 
-    return {
-      nama: getParam("nama") ?? "",
-      id_kategori: Number(getParam("id_kategori")) || null,
-      harga_min: Number(getParam("harga_min")) || null,
-      harga_max: Number(getParam("harga_max")) || null,
-    };
-  });
+  const initialFilter: ProdukFilter = {
+    nama: searchParams.get("nama") ?? "",
+    id_kategori: Number(searchParams.get("id_kategori")) || null,
+    harga_min: Number(searchParams.get("harga_min")) || null,
+    harga_max: Number(searchParams.get("harga_max")) || null,
+  };
+
+  const [filter, setFilter] = useState<ProdukFilter>(initialFilter);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const params = new URLSearchParams();
 
-    const updatedFilter: ProdukFilter = {
+    const formData = new FormData(e.currentTarget);
+    const params = new URLSearchParams();
+    const updatedFilter: Record<AllowedKey, string | number | null> = {
       nama: "",
       id_kategori: null,
       harga_min: null,
@@ -64,12 +64,14 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
     };
 
     for (const [key, value] of formData.entries()) {
-      const strValue = value.toString().trim();
+      if (!allowedKeys.includes(key as AllowedKey)) continue;
 
+      const strValue = value.toString().trim();
       if (!strValue) continue;
+
       params.set(key, strValue);
 
-      switch (key) {
+      switch (key as AllowedKey) {
         case "nama":
           updatedFilter.nama = strValue;
           break;
@@ -85,7 +87,7 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    setFilter(updatedFilter);
+    setFilter(updatedFilter as ProdukFilter);
     router.push(`/dekorasi?${params.toString()}`);
   };
 
