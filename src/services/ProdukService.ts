@@ -1,6 +1,7 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Produk, ProdukFilter } from "@/types/produk";
+import { AxiosError } from "axios";
 
 export default class ProdukService {
   static token: string = "";
@@ -32,16 +33,28 @@ export default class ProdukService {
     return apiClient.get<Produk[]>(url);
   }
 
-  static async getDetailProduk(id: number): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/view/${id}`;
-    const { data } = await apiClient.get<Produk>(url);
-    return data;
+  static async getDetailProduk(id: number): Promise<Produk | null> {
+    try {
+      const url = `${process.env.baseUrl}/api/produk/view/${id}`;
+      const { data } = await apiClient.get<Produk>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == 404) return null;
+      throw error;
+    }
   }
 
-  static async getDetailProdukBySlug(slug: string): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/view-by-slug/${slug}`;
-    const { data } = await apiClient.get<Produk>(url);
-    return data;
+  static async getDetailProdukBySlug(slug: string): Promise<Produk | null> {
+    try {
+      const url = `${process.env.baseUrl}/api/produk/view-by-slug/${slug}`;
+      const { data } = await apiClient.get<Produk>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == 404) return null;
+      throw error;
+    }
   }
 
   static async save(body: FormData): Promise<Produk> {

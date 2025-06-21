@@ -14,6 +14,7 @@ import { SwiperOptions } from "swiper/types";
 
 interface SwiperProdukProps {
   listProduk: Produk[];
+  jumlahPlaceholder?: number;
   breakpoints?: {
     [width: number]: SwiperOptions;
     [ratio: string]: SwiperOptions;
@@ -24,6 +25,7 @@ interface SwiperProdukProps {
 
 export default function SwiperProduk({
   listProduk,
+  jumlahPlaceholder = 3,
   breakpoints = {
     640: { slidesPerView: 2 },
     1024: { slidesPerView: 3 },
@@ -39,7 +41,7 @@ export default function SwiperProduk({
 
   return !isMounted ? (
     <div className={classNameSkeleton}>
-      {Array(3)
+      {Array(jumlahPlaceholder)
         .fill(null)
         .map((_, index) => (
           <ProdukItemSkeleton key={index} />
