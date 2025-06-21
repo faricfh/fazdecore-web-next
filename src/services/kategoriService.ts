@@ -1,4 +1,4 @@
-import { httpClient } from "@/lib/httpClient";
+import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Kategori, KategoriFilter } from "@/types/kategori";
 
@@ -20,18 +20,18 @@ export default class KategoriService {
       queryString ? `?${queryString}` : ""
     }`;
 
-    return httpClient<Kategori[]>(url);
+    return apiClient.get<Kategori[]>(url);
   }
 
   static async getAllKategori(): Promise<Kategori[]> {
     const url = `${process.env.baseUrl}/api/kategori/all`;
-    const { data } = await httpClient<Kategori[]>(url);
+    const { data } = await apiClient.get<Kategori[]>(url);
     return data;
   }
 
   static async getDetailKategori(id: number): Promise<Kategori> {
     const url = `${process.env.baseUrl}/api/kategori/view/${id}`;
-    const { data } = await httpClient<Kategori>(url);
+    const { data } = await apiClient.get<Kategori>(url);
     return data;
   }
 
@@ -41,10 +41,10 @@ export default class KategoriService {
       ? `${process.env.baseUrl}/api/kategori/update/${id}`
       : `${process.env.baseUrl}/api/kategori/create`;
 
-    const { data } = await httpClient<Kategori>(url, {
-      method: "POST",
-      body,
-      token: this.token,
+    const { data } = await apiClient.post<Kategori>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;
@@ -52,9 +52,10 @@ export default class KategoriService {
 
   static async delete(id: number): Promise<Kategori> {
     const url = `${process.env.baseUrl}/api/kategori/delete/${id}`;
-    const { data } = await httpClient<Kategori>(url, {
-      method: "DELETE",
-      token: this.token,
+    const { data } = await apiClient.delete<Kategori>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
     return data;
   }

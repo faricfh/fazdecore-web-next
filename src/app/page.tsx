@@ -17,6 +17,8 @@ export default function Home() {
       <SliderProdukPopuler />
       <KategoriSection />
       <GaleriSection />
+      {/* Tambah Testimoni */}
+      {/* Map */}
     </>
   );
 }

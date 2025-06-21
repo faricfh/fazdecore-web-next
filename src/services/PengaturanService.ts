@@ -1,4 +1,4 @@
-import { httpClient } from "@/lib/httpClient";
+import apiClient from "@/lib/apiClient";
 import { Pengaturan } from "@/types/pengaturan";
 
 export default class PengaturanService {
@@ -6,7 +6,7 @@ export default class PengaturanService {
 
   static async getDetailPengaturanAll(): Promise<Pengaturan> {
     const url = `${process.env.baseUrl}/api/pengaturan/view-all`;
-    const { data } = await httpClient<Pengaturan>(url);
+    const { data } = await apiClient.get<Pengaturan>(url);
     return data;
   }
 

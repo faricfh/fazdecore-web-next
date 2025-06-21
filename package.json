@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@fancyapps/ui": "^5.0.36",
+    "@tanstack/react-query": "^5.80.7",
     "@types/aos": "^3.0.7",
     "aos": "^2.3.4",
+    "axios": "^1.10.0",
     "next": "15.3.3",
     "next-nprogress-bar": "^2.4.7",
     "react": "^19.0.0",

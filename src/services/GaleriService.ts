@@ -1,4 +1,4 @@
-import { httpClient } from "@/lib/httpClient";
+import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Galeri, GaleriFilter } from "@/types/galeri";
 
@@ -15,22 +15,20 @@ export default class GaleriService {
       queryParams.append("perPage", String(filter.perPage));
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/galeri${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `/galeri${queryString ? `?${queryString}` : ""}`;
 
-    return httpClient<Galeri[]>(url);
+    return apiClient.get<Galeri[]>(url);
   }
 
   static async getAllGaleri(): Promise<Galeri[]> {
     const url = `${process.env.baseUrl}/api/galeri/all`;
-    const { data } = await httpClient<Galeri[]>(url);
+    const { data } = await apiClient.get<Galeri[]>(url);
     return data;
   }
 
   static async getDetailGaleri(id: number): Promise<Galeri> {
     const url = `${process.env.baseUrl}/api/galeri/view/${id}`;
-    const { data } = await httpClient<Galeri>(url);
+    const { data } = await apiClient.get<Galeri>(url);
     return data;
   }
 
@@ -40,10 +38,10 @@ export default class GaleriService {
       ? `${process.env.baseUrl}/api/galeri/update/${id}`
       : `${process.env.baseUrl}/api/galeri/create`;
 
-    const { data } = await httpClient<Galeri>(url, {
-      method: "POST",
-      body,
-      token: this.token,
+    const { data } = await apiClient.post<Galeri>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;
@@ -51,9 +49,10 @@ export default class GaleriService {
 
   static async delete(id: number): Promise<Galeri> {
     const url = `${process.env.baseUrl}/api/galeri/delete/${id}`;
-    const { data } = await httpClient<Galeri>(url, {
-      method: "DELETE",
-      token: this.token,
+    const { data } = await apiClient.delete<Galeri>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
     return data;
   }
