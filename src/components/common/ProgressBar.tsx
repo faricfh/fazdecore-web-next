@@ -1,10 +1,10 @@
 "use client";
 
-import { AppProgressBar as NextNprogressBar } from "next-nprogress-bar";
+import { ProgressProvider } from '@bprogress/next/app';
 
 export default function ProgressBar() {
   return (
-    <NextNprogressBar
+    <ProgressProvider
       height="4px"
       color="#ceac6e"
       options={{ showSpinner: false }}

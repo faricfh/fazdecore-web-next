@@ -7,7 +7,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "FazDecore - Detail Dekorasi",
+  title: "Detail Dekorasi - FazDecore",
 };
 
 interface DekorasiDetailProps {

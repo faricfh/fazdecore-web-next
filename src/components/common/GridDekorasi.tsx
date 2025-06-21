@@ -13,7 +13,7 @@ export default function GridDekorasi() {
   const { filter } = useProdukFilter();
 
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const itemsPerPage = 12;
+  const itemsPerPage = 8;
 
   const {
     data,
@@ -56,7 +56,7 @@ export default function GridDekorasi() {
     <>
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {Array(8)
+          {Array(itemsPerPage)
             .fill(null)
             .map((_, index) => (
               <ProdukItemSkeleton key={index} />

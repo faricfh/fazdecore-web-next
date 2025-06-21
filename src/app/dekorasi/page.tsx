@@ -6,7 +6,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "FazDecore - Dekorasi",
+  title: "Dekorasi | FazDecore",
 };
 
 export default async function Dekorasi() {

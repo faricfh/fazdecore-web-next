@@ -3,7 +3,7 @@ import KategoriService from "@/services/KategoriService";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FazDecore - Kategori",
+  title: "Kategori",
 };
 
 export default async function Kategori() {

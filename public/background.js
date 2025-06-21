@@ -7,10 +7,17 @@ let height = (canvas.height = window.innerHeight);
 window.addEventListener("resize", () => {
   width = canvas.width = window.innerWidth;
   height = canvas.height = window.innerHeight;
+
+  particleCount = window.innerWidth < 768 ? 20 : 45;
+
+  particles.length = 0;
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
 });
 
 const particles = [];
-const particleCount = 45;
+let particleCount = window.innerWidth < 768 ? 20 : 45;
 const mouse = { x: width / 2, y: height / 2 };
 
 window.addEventListener("mousemove", (e) => {
