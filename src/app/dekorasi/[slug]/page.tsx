@@ -1,3 +1,4 @@
+import ShareButtons from "@/components/common/ShareButtons";
 import SwiperProduk from "@/components/widget/SwiperProduk";
 import ProdukService from "@/services/ProdukService";
 import { formatRupiah } from "@/utils/currency";
@@ -29,10 +30,12 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
     harga_max: produk.harga! * 1.5,
   });
 
+  await ProdukService.updateJumlahLihat(produk.id!);
+
   return (
     <>
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 py-10">
-        {/* <EnsureToUpdateJumlahLihat produkDto={produkDto} /> */}
+        {/* <EnsureToUpdateJumlahLihat produk={produk} /> */}
         <div className="lg:flex lg:space-x-10">
           {/* Gambar Produk */}
           <div className="lg:w-1/2 mb-8 lg:mb-0">
@@ -93,7 +96,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
             </a>
 
             {/* Tombol Share */}
-            {/* <ShareButtons produkDto={produkDto} /> */}
+            <ShareButtons produk={produk} />
           </div>
         </div>
 
