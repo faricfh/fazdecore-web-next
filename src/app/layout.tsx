@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AppLayout from "@/layouts/AppLayout";
+import { QueryProvider } from "@/providers/queryProvider";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Fazdecore",
@@ -15,7 +17,10 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <AppLayout>{children}</AppLayout>
+        <QueryProvider>
+          <AppLayout>{children}</AppLayout>
+        </QueryProvider>
+        <Script src="/background.js" strategy="lazyOnload" />
       </body>
     </html>
   );

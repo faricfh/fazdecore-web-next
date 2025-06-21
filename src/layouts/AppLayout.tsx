@@ -5,12 +5,15 @@ import Header from "@/components/layout/Header";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-dark-gray flex flex-col min-h-screen">
-      <Aos />
-      <Header />
-      {children}
-      <Footer />
-      <ProgressBar />
-    </div>
+    <>
+      <canvas id="bg"></canvas>
+      <div className="flex flex-col min-h-screen">
+        <Aos />
+        <Header />
+        {children}
+        <Footer />
+        <ProgressBar />
+      </div>
+    </>
   );
 }

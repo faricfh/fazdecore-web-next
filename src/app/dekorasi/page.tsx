@@ -2,7 +2,12 @@ import FilterDekorasi from "@/components/common/FilterDekorasi";
 import GridDekorasi from "@/components/common/GridDekorasi";
 import { ProdukFilterProvider } from "@/hooks/ProdukFilterContext";
 import KategoriService from "@/services/KategoriService";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+export const metadata: Metadata = {
+  title: "FazDecore - Dekorasi",
+};
 
 export default async function Dekorasi() {
   const listKategori = await KategoriService.getAllKategori();

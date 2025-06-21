@@ -10,7 +10,7 @@ export default async function Footer() {
     await PengaturanService.getDetailPengaturanAll();
 
   return (
-    <footer className="text-white bg-dark-gray mt-auto">
+    <footer className="text-white mt-auto">
       <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start mx-auto p-6 lg:p-12">
         {/* Logo dan Deskripsi */}
         <div className="flex flex-col items-start mb-8 lg:mb-0">

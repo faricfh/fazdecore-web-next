@@ -18,6 +18,7 @@ export default function GridDekorasi() {
   const {
     data,
     isLoading,
+    isError
   } = useQuery({
     queryKey: [
       "list-produk",
@@ -46,6 +47,10 @@ export default function GridDekorasi() {
 
   const listProduk = data?.data ?? [];
   const totalItems = data?.meta?.total ?? 0;
+
+  if (isError) {
+    return 'Terjadi Kesalahan'
+  }
 
   return (
     <>

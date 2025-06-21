@@ -11,7 +11,7 @@ export default async function HeroSection() {
   const remainingHeroText = words?.join(" ");
 
   return (
-    <div className="relative flex items-center justify-center min-h-screen bg-dark-gray overflow-hidden">
+    <div className="relative flex items-center justify-center min-h-screen overflow-hidden">
       {/* Background Animation */}
       <div className="absolute inset-0 z-10">
         {/* Lingkaran Animasi dengan Background Image */}

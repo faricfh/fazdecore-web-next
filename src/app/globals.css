@@ -63,3 +63,20 @@
   background: #ceac6e !important;
 }
 
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  background-color: var(--color-dark-gray);
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
