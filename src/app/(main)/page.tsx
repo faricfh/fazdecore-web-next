@@ -8,7 +8,7 @@ import SliderProdukTerbaru from "@/components/sections/SliderProdukTerbaru";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Beranda | Fazdecore",
+  title: "Beranda",
 };
 
 export default function Home() {
