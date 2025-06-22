@@ -19,7 +19,7 @@ export default async function Dekorasi() {
           Temukan <span className="text-gold">Dekorasi</span> Kami
         </h1>
 
-        <Suspense fallback={<p>Loading konten...</p>}>
+        <Suspense fallback={<p className="text-white">Memuat konten...</p>}>
           <ProdukFilterProvider>
             <FilterDekorasi listKategori={listKategori} />
             <GridDekorasi />
