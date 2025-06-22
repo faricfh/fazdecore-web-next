@@ -1,6 +1,6 @@
 export default function ProdukItemSkeleton() {
   return (
-    <div className="relative p-4 border rounded-lg shadow-lg bg-gray-200 animate-pulse h-96">
+    <div className="relative p-4 border rounded-lg shadow-lg bg-gray-200 animate-pulse aspect-[3/4]">
       {/* Teks skeleton */}
       <div className="absolute inset-0 flex flex-col justify-end p-4">
         <div

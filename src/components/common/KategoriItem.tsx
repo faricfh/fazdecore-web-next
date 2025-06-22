@@ -10,11 +10,10 @@ export default function KategoriItem({ kategori }: KategoriItemProps) {
   return (
     <Link
       href={`/dekorasi?id_kategori=${kategori.id}`}
-      className="relative group rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]"
+      className="relative group rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02] aspect-6/5"
     >
       <Image
-        width={300}
-        height={300}
+        fill
         src={kategori.url_gambar!}
         alt={kategori.nama!}
         className="w-full h-72 object-cover transition-opacity duration-300 group-hover:opacity-85"

@@ -55,7 +55,7 @@ export default function GridDekorasi() {
   return (
     <>
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {Array(itemsPerPage)
             .fill(null)
             .map((_, index) => (
@@ -64,7 +64,7 @@ export default function GridDekorasi() {
         </div>
       ) : listProduk.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {listProduk.map((produk: Produk, index: number) => (
               <ProdukItem key={index} produk={produk} />
             ))}
