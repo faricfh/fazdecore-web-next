@@ -1,4 +1,5 @@
 import TestimoniSection from "@/components/common/TestimoniSection";
+import CTASection from "@/components/sections/CTASection";
 import GaleriSection from "@/components/sections/GaleriSection";
 import HeroSection from "@/components/sections/HeroSection";
 import KategoriSection from "@/components/sections/KategoriSection";
@@ -19,7 +20,7 @@ export default function Home() {
       <KategoriSection />
       <GaleriSection />
       <TestimoniSection />
-      {/* Map */}
+      <CTASection />
     </>
   );
 }
