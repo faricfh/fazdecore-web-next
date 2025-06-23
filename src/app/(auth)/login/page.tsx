@@ -1,5 +1,10 @@
+import SignInForm from "@/components/auth/SignInForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Login",
+};
+
 export default function Login() {
-  return (
-    <div>ini adalah halaman login</div>
-  );
+  return <SignInForm/>;
 }
