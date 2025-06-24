@@ -1,14 +1,42 @@
 "use client";
+
 import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
-import React, { useState } from "react";
+import AuthService from "@/services/AuthService";
+import { useAuthStore } from "@/stores/useAuthStore";
+import { AppError } from "@/types/app";
+import { useRouter } from "next/navigation";
+import React, { FormEvent, useState } from "react";
 
 export default function SignInForm() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
+  const { login } = useAuthStore();
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const { access_token, user } = await AuthService.login(formData);
+      login({ token: access_token!, user: user! });
+
+      router.push("/dashboard");
+    } catch (err) {
+      const error = err as AppError;
+      if (error?.status == 422) {
+        console.log(error.data);
+      } else {
+        throw error;
+      }
+    }
+  };
 
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full">
@@ -33,13 +61,18 @@ export default function SignInForm() {
             </p>
           </div>
           <div>
-            <form>
+            <form onSubmit={handleSubmit}>
               <div className="space-y-6">
                 <div>
                   <Label>
-                    Email <span className="text-error-500">*</span>{" "}
+                    Username <span className="text-error-500">*</span>{" "}
                   </Label>
-                  <Input placeholder="info@gmail.com" type="email" />
+                  <Input
+                    name="username"
+                    placeholder="Masukkan username Anda"
+                    type="text"
+                    autoComplete="username"
+                  />
                 </div>
                 <div>
                   <Label>
@@ -47,8 +80,10 @@ export default function SignInForm() {
                   </Label>
                   <div className="relative">
                     <Input
+                      name="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="Masukkan kata sandi Anda"
+                      autoComplete="current-password"
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
