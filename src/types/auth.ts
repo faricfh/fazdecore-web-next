@@ -6,3 +6,11 @@ export interface AuthLogin {
   token_type?: string | null;
   expires_in?: number | null;
 }
+
+export interface AuthLoginError {
+  message?: string | null;
+  errors?: {
+    username?: Array<string> | null;
+    password?: Array<string> | null;
+  };
+}

@@ -5,5 +5,5 @@ export type AppError = {
 }
 
 export type AppErrorData = {
-  message?: string
+  message?: string,
 }

@@ -8,6 +8,8 @@ import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
 import AuthService from "@/services/AuthService";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
+import { AuthLogin, AuthLoginError } from "@/types/auth";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import React, { FormEvent, useState } from "react";
 
@@ -16,27 +18,55 @@ export default function SignInForm() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
+  const [errors, setErrors] = useState({
+    username: "",
+    password: "",
+  });
+
   const { login } = useAuthStore();
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     const formData = new FormData(event.currentTarget);
+    loginProcess(formData);
+  };
 
-    try {
-      const { access_token, user } = await AuthService.login(formData);
+  const { isPending, mutate: loginProcess } = useMutation({
+    mutationFn: async (formData: FormData) => {
+      const data = await AuthService.login(formData);
+      return data;
+    },
+    onSuccess: (data) => {
+      setErrors({
+        username: "",
+        password: "",
+      });
+
+      const _data = data as AuthLogin
+      const { access_token, user } = _data;
       login({ token: access_token!, user: user! });
 
       router.push("/dashboard");
-    } catch (err) {
-      const error = err as AppError;
-      if (error?.status == 422) {
-        console.log(error.data);
+      console.log(data);
+    },
+    onError: (error, variables, context) => {
+      const _error = error as AppError;
+      if (_error?.status == 422) {
+        const _errorData = _error.data as AuthLoginError;
+        setErrors({
+          username: _errorData.errors?.username?.[0] || "",
+          password: _errorData.errors?.password?.[0] || "",
+        });
+      } else if (_error?.status == 401) {
+        setErrors({
+          username: "",
+          password: _error.message || "",
+        });
       } else {
-        throw error;
+        throw _error;
       }
-    }
-  };
+    },
+  });
 
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full">
@@ -72,7 +102,11 @@ export default function SignInForm() {
                     placeholder="Masukkan username Anda"
                     type="text"
                     autoComplete="username"
+                    error={!!errors.username}
                   />
+                  <p className="text-theme-xs text-error-500 mt-1.5">
+                    {errors && errors.username}
+                  </p>
                 </div>
                 <div>
                   <Label>
@@ -84,6 +118,7 @@ export default function SignInForm() {
                       type={showPassword ? "text" : "password"}
                       placeholder="Masukkan kata sandi Anda"
                       autoComplete="current-password"
+                      error={!!errors.password}
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
@@ -96,6 +131,9 @@ export default function SignInForm() {
                       )}
                     </span>
                   </div>
+                  <p className="text-theme-xs text-error-500 mt-1.5">
+                    {errors && errors.password}
+                  </p>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -106,8 +144,8 @@ export default function SignInForm() {
                   </div>
                 </div>
                 <div>
-                  <Button className="w-full" size="sm">
-                    Masuk
+                  <Button className="w-full" size="sm" disabled={isPending}>
+                    {isPending ? "Memproses..." : "Masuk"}
                   </Button>
                 </div>
               </div>
