@@ -1,0 +1,41 @@
+import { useMutation } from "@tanstack/react-query";
+import AuthService from "@/services/AuthService";
+import { useAuthStore } from "@/stores/useAuthStore";
+import { AppError } from "@/types/app";
+import { AuthLogin, AuthLoginError } from "@/types/auth";
+import { useRouter } from "next/navigation";
+
+export function useLoginMutation(setErrors: React.Dispatch<React.SetStateAction<{ username: string; password: string }>>) {
+  const { login } = useAuthStore();
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: async (formData: FormData) => {
+      return await AuthService.login(formData);
+    },
+    onSuccess: (data) => {
+      setErrors({ username: "", password: "" });
+      const _data = data as AuthLogin;
+      const { access_token, user } = _data;
+      login({ token: access_token!, user: user! });
+      router.push("/dashboard");
+    },
+    onError: (error) => {
+      const _error = error as AppError;
+      if (_error?.status == 422) {
+        const _errorData = _error.data as AuthLoginError;
+        setErrors({
+          username: _errorData.errors?.username?.[0] || "",
+          password: _errorData.errors?.password?.[0] || "",
+        });
+      } else if (_error?.status == 401) {
+        setErrors({
+          username: "",
+          password: _error.message || "",
+        });
+      } else {
+        throw _error;
+      }
+    },
+  });
+}

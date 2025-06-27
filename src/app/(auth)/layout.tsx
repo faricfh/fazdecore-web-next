@@ -1,4 +1,4 @@
-import "./auth.css";
+import '@/styles/tailadmin.css'
 
 import GridShape from "@/components/common/GridShape";
 import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
