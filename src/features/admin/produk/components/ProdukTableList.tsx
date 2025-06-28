@@ -13,7 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 import useFetchProduk from "../hooks/useFetchProduk";
 
-export default function TableList() {
+export default function ProdukTableList() {
   const { listProduk, isLoading, isError } = useFetchProduk();
 
   if (isError) {
