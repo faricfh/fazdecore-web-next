@@ -7,7 +7,7 @@ import { Produk } from "@/types/produk";
 import ProdukItem from "./ProdukItem";
 import ProdukService from "@/services/ProdukService";
 import ProdukItemSkeleton from "./ProdukItemSkeleton";
-import { useProdukFilter } from "@/hooks/ProdukFilterContext";
+import { useProdukFilter } from "@/hooks/useProdukFilter";
 
 export default function GridDekorasi() {
   const { filter } = useProdukFilter();

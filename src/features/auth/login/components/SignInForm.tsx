@@ -5,20 +5,23 @@ import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
-import { useLoginMutation } from "@/mutations/auth/useLoginMutation";
-import React, { useState, FormEvent } from "react";
+import { useLogin } from "@/features/auth/login/hooks/useLogin";
+import React, { FormEvent } from "react";
+import { useLoginForm } from "../hooks/useLoginForm";
 
 export default function SignInForm() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  const [errors, setErrors] = useState({
-    username: "",
-    password: "",
-  });
+  const {
+    showPassword,
+    setShowPassword,
+    isChecked,
+    setIsChecked,
+    errors,
+    setErrors,
+    isRedirecting,
+    setIsRedirecting,
+  } = useLoginForm();
 
-  const [isRedirecting, setIsRedirecting] = useState(false);
-
-  const { isPending, mutate: loginProcess } = useLoginMutation(
+  const { isPending, mutate: loginProcess } = useLogin(
     setErrors,
     setIsRedirecting
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useProdukFilter } from "@/hooks/ProdukFilterContext";
+import { useProdukFilter } from "@/hooks/useProdukFilter";
 import { Kategori } from "@/types/kategori";
 import InputRupiah from "../form/InputRupiah";
 

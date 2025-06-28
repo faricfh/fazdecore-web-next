@@ -1,5 +1,5 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
-import Form from "@/features/produk/components/Form";
+import Form from "@/features/admin/produk/components/ProdukForm";
 
 import { Metadata } from "next";
 

@@ -6,7 +6,7 @@ import { AuthLogin, AuthLoginError } from "@/types/auth";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 
-export function useLoginMutation(
+export function useLogin(
   setErrors: React.Dispatch<
     React.SetStateAction<{ username: string; password: string }>
   >,

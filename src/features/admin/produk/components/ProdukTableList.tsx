@@ -8,23 +8,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EyeIcon, PencilIcon, TrashBinIcon } from "@/icons";
-import ProdukService from "@/services/ProdukService";
 import { formatRupiah } from "@/utils/currency";
-import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
+import useFetchProduk from "../hooks/useFetchProduk";
 
 export default function TableList() {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["admin-list-produk"],
-    queryFn: async () => {
-      const result = await ProdukService.getListProduk({});
-      return result;
-    },
-  });
-
-  const listProduk = data?.data ?? [];
-  // const totalItems = data?.meta?.total ?? 0;
+  const { listProduk, isLoading, isError } = useFetchProduk();
 
   if (isError) {
     return (

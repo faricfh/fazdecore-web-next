@@ -1,4 +1,4 @@
-import SignInForm from "@/components/auth/SignInForm";
+import SignInForm from "@/features/auth/login/components/SignInForm";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

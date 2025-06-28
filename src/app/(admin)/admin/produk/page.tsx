@@ -2,7 +2,7 @@ import ComponentCard from "@/components/common/ComponentCard";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import Button from "@/components/ui/button/Button";
 import { ROUTES } from "@/constants/routes";
-import TableList from "@/features/produk/components/TableList";
+import TableList from "@/features/admin/produk/components/ProdukTableList";
 import { PlusIcon } from "@/icons";
 import { Metadata } from "next";
 
