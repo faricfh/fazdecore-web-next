@@ -9,7 +9,6 @@ import { useLoginMutation } from "@/mutations/auth/useLoginMutation";
 import React, { useState, FormEvent } from "react";
 
 export default function SignInForm() {
-  
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [errors, setErrors] = useState({
@@ -17,7 +16,12 @@ export default function SignInForm() {
     password: "",
   });
 
-  const { isPending, mutate: loginProcess } = useLoginMutation(setErrors);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
+  const { isPending, mutate: loginProcess } = useLoginMutation(
+    setErrors,
+    setIsRedirecting
+  );
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -104,8 +108,16 @@ export default function SignInForm() {
             </span>
           </div>
 
-          <Button className="w-full" size="sm" disabled={isPending}>
-            {isPending ? "Memproses..." : "Masuk"}
+          <Button
+            className="w-full"
+            size="sm"
+            disabled={isPending || isRedirecting}
+          >
+            {isRedirecting
+              ? "Mengalihkan..."
+              : isPending
+              ? "Memproses..."
+              : "Masuk"}
           </Button>
         </form>
       </div>

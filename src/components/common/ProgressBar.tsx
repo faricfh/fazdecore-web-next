@@ -2,11 +2,15 @@
 
 import { ProgressProvider } from '@bprogress/next/app';
 
-export default function ProgressBar() {
+interface ProgressBarProps {
+  color?: string;
+}
+
+export default function ProgressBar({ color = "#ceac6e" }: ProgressBarProps) {
   return (
     <ProgressProvider
       height="4px"
-      color="#ceac6e"
+      color={color}
       options={{ showSpinner: false }}
       shallowRouting
     />

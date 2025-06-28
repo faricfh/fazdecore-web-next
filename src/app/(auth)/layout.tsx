@@ -6,6 +6,7 @@ import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
 import { ThemeProvider } from "@/context/ThemeContext";
 import Image from "next/image";
 import React from "react";
+import ProgressBar from '@/components/common/ProgressBar';
 
 export default function AuthLayout({
   children,
@@ -42,6 +43,7 @@ export default function AuthLayout({
             </div>
           </div>
         </ThemeProvider>
+        <ProgressBar color="#465fff" />
       </div>
     </>
   );

@@ -5,6 +5,7 @@ import AppSidebar from "@/components/layout/admin/Sidebar";
 import Backdrop from "@/components/layout/admin/Backdrop";
 import { useSidebar } from "@/context/SidebarContext";
 import React from "react";
+import ProgressBar from "@/components/common/ProgressBar";
 
 export default function AdminLayout({
   children,
@@ -36,6 +37,7 @@ export default function AdminLayout({
           {children}
         </div>
       </div>
+      <ProgressBar color="#465fff" />
     </div>
   );
 }

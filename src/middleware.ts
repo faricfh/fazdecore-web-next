@@ -7,9 +7,9 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get("token");
   const { pathname } = request.nextUrl;
 
-  // Jika pengguna mencoba mengakses /login dan ada token, arahkan ke /dashboard
+  // Jika pengguna mencoba mengakses /login dan ada token, arahkan ke /admin/dashboard
   if (pathname === "/login" && token) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/admin/dashboard", request.url));
   }
 
   // Lindungi semua rute /admin/* kecuali /login

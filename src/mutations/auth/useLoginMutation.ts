@@ -5,7 +5,12 @@ import { AppError } from "@/types/app";
 import { AuthLogin, AuthLoginError } from "@/types/auth";
 import { useRouter } from "next/navigation";
 
-export function useLoginMutation(setErrors: React.Dispatch<React.SetStateAction<{ username: string; password: string }>>) {
+export function useLoginMutation(
+  setErrors: React.Dispatch<
+    React.SetStateAction<{ username: string; password: string }>
+  >,
+  setIsRedirecting: React.Dispatch<React.SetStateAction<boolean>>
+) {
   const { login } = useAuthStore();
   const router = useRouter();
 
@@ -18,7 +23,12 @@ export function useLoginMutation(setErrors: React.Dispatch<React.SetStateAction<
       const _data = data as AuthLogin;
       const { access_token, user } = _data;
       login({ token: access_token!, user: user! });
-      router.push("/dashboard");
+
+      setIsRedirecting(true);
+
+      setTimeout(() => {
+        router.push("/admin/dashboard");
+      }, 2000);
     },
     onError: (error) => {
       const _error = error as AppError;
