@@ -6,6 +6,7 @@ export const ROUTES = {
     ROOT: "/admin",
     DASHBOARD: "/admin/dashboard",
     PRODUK: "/admin/produk",
+    PRODUK_CREATE: "/admin/produk/create",
     KATEGORI: "/admin/kategori",
     GALERI: "/admin/galeri",
     PENGATURAN: "/admin/pengaturan",

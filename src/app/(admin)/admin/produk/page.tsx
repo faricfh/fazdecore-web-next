@@ -1,6 +1,7 @@
 import ComponentCard from "@/components/common/ComponentCard";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import Button from "@/components/ui/button/Button";
+import { ROUTES } from "@/constants/routes";
 import TableList from "@/features/produk/components/TableList";
 import { PlusIcon } from "@/icons";
 import { Metadata } from "next";
@@ -16,7 +17,7 @@ export default function Page() {
       <div className="space-y-6">
         <ComponentCard
           title={
-            <Button size="sm" variant="primary" startIcon={<PlusIcon />}>
+            <Button href={ROUTES.ADMIN.PRODUK_CREATE} size="sm" variant="primary" startIcon={<PlusIcon />}>
               Tambah Produk
             </Button>
           }
