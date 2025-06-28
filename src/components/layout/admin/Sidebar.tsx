@@ -4,11 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  CalenderIcon,
+  BoxCubeIcon,
   ChevronDownIcon,
+  FolderIcon,
   GridIcon,
   HorizontaLDots,
-  UserCircleIcon,
+  ListIcon,
+  PlugInIcon,
+  UserIcon,
 } from "@/icons/index";
 import { useSidebar } from "@/context/SidebarContext";
 import { ROUTES } from "@/constants/routes";
@@ -27,17 +30,17 @@ const navItems: NavItem[] = [
     path: ROUTES.ADMIN.DASHBOARD,
   },
   {
-    icon: <CalenderIcon />,
+    icon: <BoxCubeIcon />,
     name: "Produk",
     path: ROUTES.ADMIN.PRODUK,
   },
   {
-    icon: <UserCircleIcon />,
+    icon: <ListIcon />,
     name: "Kategori",
     path: ROUTES.ADMIN.KATEGORI,
   },
   {
-    icon: <UserCircleIcon />,
+    icon: <FolderIcon />,
     name: "Galeri",
     path: ROUTES.ADMIN.GALERI,
   },
@@ -45,12 +48,12 @@ const navItems: NavItem[] = [
 
 const othersItems: NavItem[] = [
   {
-    icon: <GridIcon />,
+    icon: <PlugInIcon />,
     name: "Pengaturan",
     path: ROUTES.ADMIN.PENGATURAN,
   },
   {
-    icon: <GridIcon />,
+    icon: <UserIcon />,
     name: "Akun",
     path: ROUTES.ADMIN.USER,
   },

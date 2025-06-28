@@ -1,3 +1,4 @@
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,6 +7,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div>Ini adalah halaman pengaturan</div>
+    <>
+      <PageBreadcrumb pageTitle="Daftar Pengaturan" />
+    </>
   );
 }
