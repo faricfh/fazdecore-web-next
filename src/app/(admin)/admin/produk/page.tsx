@@ -1,0 +1,29 @@
+import ComponentCard from "@/components/common/ComponentCard";
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import Button from "@/components/ui/button/Button";
+import TableList from "@/features/produk/components/TableList";
+import { PlusIcon } from "@/icons";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Daftar Produk",
+};
+
+export default function Page() {
+  return (
+    <>
+      <PageBreadcrumb pageTitle="Daftar Produk" />
+      <div className="space-y-6">
+        <ComponentCard
+          title={
+            <Button size="sm" variant="primary" startIcon={<PlusIcon />}>
+              Tambah Produk
+            </Button>
+          }
+        >
+          <TableList/>
+        </ComponentCard>
+      </div>
+    </>
+  );
+}
