@@ -4,6 +4,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
 import { AuthLogin, AuthLoginError } from "@/types/auth";
 import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants/routes";
 
 export function useLoginMutation(
   setErrors: React.Dispatch<
@@ -27,7 +28,7 @@ export function useLoginMutation(
       setIsRedirecting(true);
 
       setTimeout(() => {
-        router.push("/admin/dashboard");
+        router.push(ROUTES.ADMIN.DASHBOARD);
       }, 2000);
     },
     onError: (error) => {

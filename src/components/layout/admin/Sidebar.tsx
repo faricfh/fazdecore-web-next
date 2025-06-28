@@ -11,6 +11,7 @@ import {
   UserCircleIcon,
 } from "@/icons/index";
 import { useSidebar } from "@/context/SidebarContext";
+import { ROUTES } from "@/constants/routes";
 
 type NavItem = {
   name: string;
@@ -23,22 +24,22 @@ const navItems: NavItem[] = [
   {
     icon: <GridIcon />,
     name: "Dashboard",
-    path: "/admin/dashboard",
+    path: ROUTES.ADMIN.DASHBOARD,
   },
   {
     icon: <CalenderIcon />,
     name: "Produk",
-    path: "/admin/produk",
+    path: ROUTES.ADMIN.PRODUK,
   },
   {
     icon: <UserCircleIcon />,
     name: "Kategori",
-    path: "/admin/kategori",
+    path: ROUTES.ADMIN.KATEGORI,
   },
   {
     icon: <UserCircleIcon />,
     name: "Galeri",
-    path: "/admin/galeri",
+    path: ROUTES.ADMIN.GALERI,
   },
 ];
 
@@ -46,12 +47,12 @@ const othersItems: NavItem[] = [
   {
     icon: <GridIcon />,
     name: "Pengaturan",
-    path: "/admin/pengaturan",
+    path: ROUTES.ADMIN.PENGATURAN,
   },
   {
     icon: <GridIcon />,
     name: "Akun",
-    path: "/admin/user",
+    path: ROUTES.ADMIN.USER,
   },
 ];
 
