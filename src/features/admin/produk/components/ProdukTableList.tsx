@@ -114,17 +114,17 @@ export default function ProdukTableList() {
                   </TableCell>
                   <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
                     <div className="flex items-center space-x-2">
-                      <Link href={"/admin/produk/update"}>
+                      <Link href={`/admin/produk/update?id=${produk.id}`}>
                         <div className="w-8 h-8 flex items-center justify-center bg-success-400 hover:bg-success-400/80 text-white rounded-sm duration-300">
                           <PencilIcon />
                         </div>
                       </Link>
-                      <Link href={"/admin/produk/read"}>
+                      <Link href={`/dekorasi/${produk.slug}`} target="_blank">
                         <div className="w-8 h-8 flex items-center justify-center bg-brand-400 hover:bg-brand-400/80 text-white rounded-sm duration-300">
                           <EyeIcon />
                         </div>
                       </Link>
-                      <Link href={"/admin/produk/delete"}>
+                      <Link href={`/admin/produk/delete?id=${produk.id}`}>
                         <div className="w-8 h-8 flex items-center justify-center bg-error-400 hover:bg-error-400/80 text-white rounded-sm duration-300">
                           <TrashBinIcon />
                         </div>

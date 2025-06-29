@@ -2,9 +2,17 @@ import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Produk, ProdukFilter } from "@/types/produk";
 import { AxiosError } from "axios";
+import { getCookie } from "cookies-next";
 
 export default class ProdukService {
   static token: string = "";
+
+  static async ensureToken() {
+    if (!this.token) {
+      const value = await getCookie("token");
+      this.token = value?.toString() || "";
+    }
+  }
 
   static async getListProduk(
     filter: ProdukFilter
@@ -63,6 +71,8 @@ export default class ProdukService {
       ? `${process.env.baseUrl}/api/produk/update/${id}`
       : `${process.env.baseUrl}/api/produk/create`;
 
+    await this.ensureToken();
+
     const { data } = await apiClient.post<Produk>(url, body, {
       headers: {
         Authorization: `Bearer ${this.token}`,
@@ -80,6 +90,7 @@ export default class ProdukService {
 
   static async delete(id: number): Promise<Produk> {
     const url = `${process.env.baseUrl}/api/produk/delete/${id}`;
+    await this.ensureToken();
     const { data } = await apiClient.delete<Produk>(url, {
       headers: {
         Authorization: `Bearer ${this.token}`,

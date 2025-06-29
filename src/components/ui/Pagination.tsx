@@ -34,7 +34,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={i}
-            className={`mx-1 px-3 py-1 rounded-lg ${
+            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
               currentPage === i
                 ? "bg-gold text-white"
                 : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -51,7 +51,7 @@ export function Pagination({
           pageNumbers.push(
             <button
               key={i}
-              className={`mx-1 px-3 py-1 rounded-lg ${
+              className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
                 currentPage === i
                   ? "bg-gold text-white"
                   : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -70,7 +70,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-lg ${
+            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
               currentPage === totalPages
                 ? "bg-gold text-white"
                 : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -84,7 +84,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={1}
-            className={`mx-1 px-3 py-1 rounded-lg ${
+            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
               currentPage === 1
                 ? "bg-gold text-white"
                 : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -116,7 +116,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-lg ${
+            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
               currentPage === totalPages
                 ? "bg-gold text-white"
                 : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -130,7 +130,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={1}
-            className={`mx-1 px-3 py-1 rounded-lg ${
+            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
               currentPage === 1
                 ? "bg-gold text-white"
                 : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -149,7 +149,7 @@ export function Pagination({
           pageNumbers.push(
             <button
               key={i}
-              className={`mx-1 px-3 py-1 rounded-lg ${
+              className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
                 currentPage === i
                   ? "bg-gold text-white"
                   : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -169,7 +169,7 @@ export function Pagination({
   return (
     <div className="flex justify-center items-center mt-8 flex-wrap">
       <button
-        className={`mx-1 px-3 py-1 rounded-lg ${
+        className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
           currentPage === 1
             ? "bg-gray-600 text-gray-400 cursor-not-allowed"
             : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
@@ -183,7 +183,7 @@ export function Pagination({
       {renderPageNumbers()}
 
       <button
-        className={`mx-1 px-3 py-1 rounded-lg ${
+        className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
           currentPage === totalPages
             ? "bg-gray-600 text-gray-400 cursor-not-allowed"
             : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
