@@ -10,39 +10,37 @@ import Button from "@/components/ui/button/Button";
 import { ROUTES } from "@/constants/routes";
 import { ChevronDownIcon } from "@/icons";
 import { Kategori } from "@/types/kategori";
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 import useSaveProduk from "../hooks/useSaveProduk";
-import { ProdukErrorsMessage } from "../types";
 import { Produk } from "@/types/produk";
+import useProdukForm from "../hooks/useProdukForm";
 interface ProdukFormProps {
   listKategori: Kategori[];
   produk?: Produk;
 }
 
 export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
-  const [message, setMessage] = useState(produk?.deskripsi ?? "");
-  const [idKategori, setIdKategori] = useState(produk?.id_kategori ?? "");
-  const [gambar, setGambar] = useState<File | null>(null);
-  const [errors, setErrors] = useState<ProdukErrorsMessage>();
+  const {
+    errors,
+    setErrors,
+    gambar,
+    handleFileChange,
+    idKategori,
+    setIdKategori,
+    message,
+    setMessage,
+  } = useProdukForm(produk);
 
   const { mutate: procesSave } = useSaveProduk(setErrors);
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setGambar(file);
-    } else {
-      setGambar(null);
-    }
-  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
+    formData.append("id_kategori", idKategori || "");
 
     if (produk?.id != null && produk?.id != undefined) {
-      formData.append("id", produk?.id.toString())
+      formData.append("id", produk?.id.toString());
     }
 
     if (gambar) {
@@ -67,12 +65,10 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
             type="text"
             placeholder="Masukan nama produk"
             defaultValue={produk?.nama ?? ""}
-            error={Boolean(errors?.nama)}
+            error={Boolean(errors.nama)}
           />
-          {errors?.nama && (
-            <p className="text-theme-xs text-error-500 mt-1.5">
-              {errors?.nama}
-            </p>
+          {errors.nama && (
+            <p className="text-theme-xs text-error-500 mt-1.5">{errors.nama}</p>
           )}
         </div>
         <div>
@@ -82,11 +78,11 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
             type="number"
             defaultValue={produk?.harga ?? ""}
             placeholder="Masukan harga produk"
-            error={Boolean(errors?.harga)}
+            error={Boolean(errors.harga)}
           />
-          {errors?.harga && (
+          {errors.harga && (
             <p className="text-theme-xs text-error-500 mt-1.5">
-              {errors?.harga}
+              {errors.harga}
             </p>
           )}
         </div>
@@ -98,17 +94,16 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
               placeholder="Pilih Kategori"
               onChange={(selectedOption) => setIdKategori(selectedOption)}
               className="dark:bg-dark-900"
-              error={Boolean(errors?.id_kategori)}
+              error={Boolean(errors.id_kategori)}
               defaultValue={produk?.id_kategori?.toString()}
             />
             <span className="absolute text-gray-500 -translate-y-1/2 pointer-events-none right-3 top-1/2 dark:text-gray-400">
               <ChevronDownIcon />
             </span>
           </div>
-          <Input name="id_kategori" type="hidden" value={idKategori}></Input>
-          {errors?.id_kategori && (
+          {errors.id_kategori && (
             <p className="text-theme-xs text-error-500 mt-1.5">
-              {errors?.id_kategori}
+              {errors.id_kategori}
             </p>
           )}
         </div>
@@ -120,20 +115,20 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
             onChange={(value) => setMessage(value)}
             rows={6}
             placeholder="Masukan deskripsi produk"
-            error={Boolean(errors?.deskripsi)}
+            error={Boolean(errors.deskripsi)}
           />
-          {errors?.deskripsi && (
+          {errors.deskripsi && (
             <p className="text-theme-xs text-error-500 mt-1.5">
-              {errors?.deskripsi}
+              {errors.deskripsi}
             </p>
           )}
         </div>
         <div>
           <Label>Gambar</Label>
           <FileInput onChange={handleFileChange} className="custom-class" />
-          {errors?.gambar && (
+          {errors.gambar && (
             <p className="text-theme-xs text-error-500 mt-1.5">
-              {errors?.gambar}
+              {errors.gambar}
             </p>
           )}
         </div>
