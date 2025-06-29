@@ -1,9 +1,9 @@
-export type AppError = {
-  status?: number
-  message?: string
-  data?: AppErrorData
-}
+export interface AppError<D = unknown> {
+  status?: number;
+  message?: string;
+  data?: D; // RESPONSE ERROR
+};
 
-export type AppErrorData = {
-  message?: string,
+export interface AppErrorData {
+  message: string;
 }

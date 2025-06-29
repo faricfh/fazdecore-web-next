@@ -32,12 +32,13 @@ export function useLogin(
       }, 2000);
     },
     onError: (error) => {
-      const _error = error as AppError;
+      const _error = error as AppError<AuthLoginError>;
+
       if (_error?.status == 422) {
-        const _errorData = _error.data as AuthLoginError;
+        const _errorData = _error.data;
         setErrors({
-          username: _errorData.errors?.username?.[0] || "",
-          password: _errorData.errors?.password?.[0] || "",
+          username: _errorData?.errors?.username?.[0] || "",
+          password: _errorData?.errors?.password?.[0] || "",
         });
       } else if (_error?.status == 401) {
         setErrors({

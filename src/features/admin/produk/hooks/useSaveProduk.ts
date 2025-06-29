@@ -17,11 +17,11 @@ export default function useSaveProduk(
     },
     onSuccess: () => router.push(ROUTES.ADMIN.PRODUK),
     onError: (error) => {
-      const _error = error as AppError;
+      const _error = error as AppError<ProdukError>;
 
       if (_error?.status == 422) {
-        const _errorData = _error.data as ProdukError;
-        setErrors(mapValidationErrors(_errorData.errors));
+        const _errorData = _error.data;
+        setErrors(mapValidationErrors(_errorData?.errors));
       } else {
         throw _error;
       }
