@@ -31,7 +31,7 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
     setMessage,
   } = useProdukForm(produk);
 
-  const { mutate: procesSave } = useSaveProduk(setErrors);
+  const { mutate: procesSave, isPending } = useSaveProduk(setErrors);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -133,16 +133,22 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
           )}
         </div>
         <div className="flex items-center gap-3 mt-1">
-          <Button type="submit" size="sm" variant="primary">
-            Simpan
+          <Button
+            type="submit"
+            size="sm"
+            variant="primary"
+            disabled={isPending}
+          >
+            {isPending ? "Menyimpan..." : "Simpan"}
           </Button>
           <Button
             href={ROUTES.ADMIN.PRODUK}
             type="submit"
             size="sm"
             variant="outline"
+            disabled={isPending}
           >
-            Batal
+            Kembali
           </Button>
         </div>
       </ComponentCard>

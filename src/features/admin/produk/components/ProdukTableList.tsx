@@ -12,9 +12,11 @@ import { formatRupiah } from "@/utils/currency";
 import Image from "next/image";
 import Link from "next/link";
 import useFetchProduk from "../hooks/useFetchProduk";
+import useDeleteProduk from "../hooks/useDeleteProduk";
 
 export default function ProdukTableList() {
-  const { listProduk, isLoading, isError } = useFetchProduk();
+  const { listProduk, isLoading, isError, refetch } = useFetchProduk();
+  const { mutate: handleDelete } = useDeleteProduk(refetch);
 
   if (isError) {
     return (
@@ -124,11 +126,19 @@ export default function ProdukTableList() {
                           <EyeIcon />
                         </div>
                       </Link>
-                      <Link href={`/admin/produk/delete?id=${produk.id}`}>
-                        <div className="w-8 h-8 flex items-center justify-center bg-error-400 hover:bg-error-400/80 text-white rounded-sm duration-300">
-                          <TrashBinIcon />
-                        </div>
-                      </Link>
+                      <div
+                        onClick={() => {
+                          const confirmDelete = window.confirm(
+                            "Apakah Anda yakin ingin menghapus data ini?"
+                          );
+                          if (confirmDelete) {
+                            handleDelete(produk.id!);
+                          }
+                        }}
+                        className="w-8 h-8 flex items-center justify-center bg-error-400 hover:bg-error-400/80 text-white rounded-sm duration-300 cursor-pointer"
+                      >
+                        <TrashBinIcon />
+                      </div>
                     </div>
                   </TableCell>
                 </TableRow>

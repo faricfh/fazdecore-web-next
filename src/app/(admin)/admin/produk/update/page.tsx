@@ -1,4 +1,5 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ProdukForm from "@/features/admin/produk/components/ProdukForm";
 import KategoriService from "@/services/KategoriService";
 import ProdukService from "@/services/ProdukService";
@@ -27,6 +28,7 @@ export default async function Update({ searchParams }: UpdateProps) {
   return (
     <>
       <PageBreadcrumb pageTitle="Edit Produk" />
+      <FlashAlert />
       <ProdukForm listKategori={listKategori} produk={produk} />
     </>
   );

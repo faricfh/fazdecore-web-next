@@ -1,4 +1,5 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ProdukForm from "@/features/admin/produk/components/ProdukForm";
 import KategoriService from "@/services/KategoriService";
 
@@ -14,6 +15,7 @@ export default async function Create() {
   return (
     <>
       <PageBreadcrumb pageTitle="Tambah Produk" />
+      <FlashAlert />
       <ProdukForm listKategori={listKategori} />
     </>
   );

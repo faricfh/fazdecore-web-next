@@ -5,24 +5,32 @@ import { useMutation } from "@tanstack/react-query";
 import { ProdukError, ProdukErrorsMessage } from "../types";
 import { useRouter } from "next/navigation";
 import { mapValidationErrors } from "@/utils/validation";
+import { useFlashStore } from "@/stores/useFlashStore";
 
 export default function useSaveProduk(
   setErrors: React.Dispatch<React.SetStateAction<ProdukErrorsMessage>>
 ) {
   const router = useRouter();
+  const { setFlash } = useFlashStore()
 
   return useMutation({
     mutationFn: async (formData: FormData) => {
       return await ProdukService.save(formData);
     },
-    onSuccess: () => router.push(ROUTES.ADMIN.PRODUK),
+    onSuccess: () => {
+      // useFlashStore.getState().setFlash("success", "Berhasil", "Data berhasil disimpan");
+      setFlash("success", "Berhasil", "Data berhasil disimpan");
+      router.push(ROUTES.ADMIN.PRODUK)
+    },
     onError: (error) => {
       const _error = error as AppError<ProdukError>;
 
       if (_error?.status == 422) {
         const _errorData = _error.data;
+        setFlash("error", "Validasi Gagal", "Periksa kembali data yang Anda masukkan");
         setErrors(mapValidationErrors(_errorData?.errors));
       } else {
+        setFlash("error", "Terjadi Kesalahan", _error.message || "Gagal memproses data.");
         throw _error;
       }
     },
