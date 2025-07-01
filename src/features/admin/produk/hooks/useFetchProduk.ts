@@ -1,14 +1,18 @@
 import ProdukService from "@/services/ProdukService";
 import { useQuery } from "@tanstack/react-query";
 
-export default function useFetchProduk() {
+export default function useFetchProduk(page: number = 1) {
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["admin-list-produk"],
-    queryFn: () => ProdukService.getListProduk({}),
+    queryKey: ["admin-list-produk", page],
+    queryFn: () =>
+      ProdukService.getListProduk({
+        page,
+      }),
   });
 
   const listProduk = data?.data ?? [];
-  const totalItems = data?.meta?.total ?? 0;
+  const totalPages = data?.meta?.last_page ?? 0;
+  const currentPage = data?.meta?.current_page ?? 0;
 
-  return { listProduk, totalItems, isLoading, isError, refetch }
+  return { listProduk, totalPages, currentPage, isLoading, isError, refetch };
 }
