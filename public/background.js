@@ -1,24 +1,31 @@
 const canvas = document.getElementById("bg");
 const ctx = canvas.getContext("2d");
 
-let width = (canvas.width = window.innerWidth);
-let height = (canvas.height = window.innerHeight);
+const particles = [];
+let particleCount = window.innerWidth < 768 ? 20 : 45;
+const mouse = { x: 0, y: 0 };
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = `${window.innerWidth}px`;
+  canvas.style.height = `${window.innerHeight}px`;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(dpr, dpr);
+}
+
+resizeCanvas();
 
 window.addEventListener("resize", () => {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
+  resizeCanvas();
 
   particleCount = window.innerWidth < 768 ? 20 : 45;
-
   particles.length = 0;
   for (let i = 0; i < particleCount; i++) {
     particles.push(new Particle());
   }
 });
-
-const particles = [];
-let particleCount = window.innerWidth < 768 ? 20 : 45;
-const mouse = { x: width / 2, y: height / 2 };
 
 window.addEventListener("mousemove", (e) => {
   mouse.x = e.clientX;
@@ -31,8 +38,8 @@ class Particle {
   }
 
   reset() {
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
+    this.x = Math.random() * window.innerWidth;
+    this.y = Math.random() * window.innerHeight;
     this.radius = 1 + Math.random() * 3;
     this.opacity = 0.3 + Math.random() * 0.5;
     this.speedX = (Math.random() - 0.5) * 0.4;
@@ -44,10 +51,8 @@ class Particle {
     this.y += this.speedY;
 
     if (
-      this.x < 0 ||
-      this.x > width ||
-      this.y < 0 ||
-      this.y > height
+      this.x < 0 || this.x > window.innerWidth ||
+      this.y < 0 || this.y > window.innerHeight
     ) {
       this.reset();
     }
@@ -68,7 +73,7 @@ for (let i = 0; i < particleCount; i++) {
 }
 
 function animate() {
-  ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   particles.forEach((p) => {
     p.update();
     p.draw();
