@@ -1,9 +1,17 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Kategori, KategoriFilter } from "@/types/kategori";
+import { getCookie } from "cookies-next";
 
 export default class KategoriService {
   static token: string = "";
+
+  static async ensureToken() {
+    if (!this.token) {
+      const value = await getCookie("token");
+      this.token = value?.toString() || "";
+    }
+  }
 
   static async getListKategori(
     filter: KategoriFilter
@@ -41,6 +49,8 @@ export default class KategoriService {
       ? `${process.env.baseUrl}/api/kategori/update/${id}`
       : `${process.env.baseUrl}/api/kategori/create`;
 
+    await this.ensureToken();
+
     const { data } = await apiClient.post<Kategori>(url, body, {
       headers: {
         Authorization: `Bearer ${this.token}`,
@@ -52,6 +62,7 @@ export default class KategoriService {
 
   static async delete(id: number): Promise<Kategori> {
     const url = `${process.env.baseUrl}/api/kategori/delete/${id}`;
+    await this.ensureToken();
     const { data } = await apiClient.delete<Kategori>(url, {
       headers: {
         Authorization: `Bearer ${this.token}`,

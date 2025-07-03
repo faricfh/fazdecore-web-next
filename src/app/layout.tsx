@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: "/images/logo/logo-dark.png",
         width: 1200,
         height: 630,
-        alt: "Contoh Dekorasi Fazdecore",
+        alt: "Dekorasi Fazdecore",
       },
     ],
   },

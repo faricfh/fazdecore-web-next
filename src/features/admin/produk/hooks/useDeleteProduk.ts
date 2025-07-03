@@ -17,7 +17,7 @@ export default function useDeleteProduk(onDeleted?: () => void) {
     },
     onError: (error) => {
       const _error = error as AppError<ProdukError>;
-      setFlash("success", "Gagal", "Data gagal dihapus");
+      setFlash("error", "Gagal", "Data gagal dihapus");
       throw _error;
     },
   });

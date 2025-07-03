@@ -11,7 +11,7 @@ export default function useSaveProduk(
   setErrors: React.Dispatch<React.SetStateAction<ProdukErrorsMessage>>
 ) {
   const router = useRouter();
-  const { setFlash } = useFlashStore()
+  const { setFlash } = useFlashStore();
 
   return useMutation({
     mutationFn: async (formData: FormData) => {
@@ -20,17 +20,25 @@ export default function useSaveProduk(
     onSuccess: () => {
       // useFlashStore.getState().setFlash("success", "Berhasil", "Data berhasil disimpan");
       setFlash("success", "Berhasil", "Data berhasil disimpan");
-      router.push(ROUTES.ADMIN.PRODUK)
+      router.push(ROUTES.ADMIN.PRODUK);
     },
     onError: (error) => {
       const _error = error as AppError<ProdukError>;
 
       if (_error?.status == 422) {
         const _errorData = _error.data;
-        setFlash("error", "Validasi Gagal", "Periksa kembali data yang Anda masukkan");
+        setFlash(
+          "error",
+          "Validasi Gagal",
+          "Periksa kembali data yang Anda masukkan"
+        );
         setErrors(mapValidationErrors(_errorData?.errors));
       } else {
-        setFlash("error", "Terjadi Kesalahan", _error.message || "Gagal memproses data.");
+        setFlash(
+          "error",
+          "Terjadi Kesalahan",
+          _error.message || "Gagal memproses data."
+        );
         throw _error;
       }
     },

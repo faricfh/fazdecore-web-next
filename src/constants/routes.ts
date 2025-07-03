@@ -8,6 +8,7 @@ export const ROUTES = {
     PRODUK: "/admin/produk",
     PRODUK_CREATE: "/admin/produk/create",
     KATEGORI: "/admin/kategori",
+    KATEGORI_CREATE: "/admin/kategori/create",
     GALERI: "/admin/galeri",
     PENGATURAN: "/admin/pengaturan",
     USER: "/admin/user",

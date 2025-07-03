@@ -1,0 +1,32 @@
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import FlashAlert from "@/components/ui/alert/FlashAlert";
+import KategoriForm from "@/features/admin/kategori/components/KategoriForm";
+import KategoriService from "@/services/KategoriService";
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Edit Kategori",
+};
+
+interface UpdateProps {
+  searchParams: Promise<{ id: string }>;
+}
+
+export default async function Update({ searchParams }: UpdateProps) {
+  const { id } = await searchParams;
+
+  const Kategori = await KategoriService.getDetailKategori(Number(id));
+
+  if (!Kategori) {
+    notFound();
+  }
+
+  return (
+    <>
+      <PageBreadcrumb pageTitle="Edit Kategori" />
+      <FlashAlert />
+      <KategoriForm kategori={Kategori} />
+    </>
+  );
+}
