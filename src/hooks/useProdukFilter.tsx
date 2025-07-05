@@ -34,17 +34,12 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const allowedKeys = [
-    "nama",
-    "id_kategori",
-    "harga_min",
-    "harga_max",
-  ] as const;
+  const allowedKeys = ["nama", "kategori", "harga_min", "harga_max"] as const;
   type AllowedKey = (typeof allowedKeys)[number];
 
   const initialFilter: ProdukFilter = {
     nama: searchParams.get("nama") ?? "",
-    id_kategori: Number(searchParams.get("id_kategori")) || null,
+    kategori: searchParams.get("kategori") ?? "",
     harga_min: Number(searchParams.get("harga_min")) || null,
     harga_max: Number(searchParams.get("harga_max")) || null,
   };
@@ -58,7 +53,7 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
     const params = new URLSearchParams();
     const updatedFilter: Record<AllowedKey, string | number | null> = {
       nama: "",
-      id_kategori: null,
+      kategori: null,
       harga_min: null,
       harga_max: null,
     };
@@ -75,8 +70,8 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
         case "nama":
           updatedFilter.nama = strValue;
           break;
-        case "id_kategori":
-          updatedFilter.id_kategori = Number(strValue) || null;
+        case "kategori":
+          updatedFilter.kategori = strValue;
           break;
         case "harga_min":
           updatedFilter.harga_min = Number(strValue) || null;

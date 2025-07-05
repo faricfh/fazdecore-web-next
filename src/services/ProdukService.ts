@@ -25,6 +25,7 @@ export default class ProdukService {
     if (filter.id_kategori != null)
       queryParams.append("id_kategori", String(filter.id_kategori));
     if (filter.nama != null) queryParams.append("nama", filter.nama);
+    if (filter.kategori != null) queryParams.append("kategori", filter.kategori);
     if (filter.harga_min != null)
       queryParams.append("harga_min", String(filter.harga_min));
     if (filter.harga_max != null)

@@ -34,20 +34,20 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
         </div>
 
         <div>
-          <label htmlFor="id_kategori" className="text-gray-300">
+          <label htmlFor="kategori" className="text-gray-300">
             Kategori
           </label>
           <select
-            name="id_kategori"
-            id="id_kategori"
-            defaultValue={filter.id_kategori!}
+            name="kategori"
+            id="kategori"
+            defaultValue={filter.kategori!}
             className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
           >
             <option value="">Semua Kategori</option>
             {listKategori &&
               listKategori.map((kategori, index) => {
                 return (
-                  <option key={index} value={kategori.id!}>
+                  <option key={index} value={kategori.slug!}>
                     {kategori.nama}
                   </option>
                 );

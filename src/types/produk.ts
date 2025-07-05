@@ -18,6 +18,7 @@ export interface ProdukFilter {
   perPage?: number | null;
   id_kategori?: number | null;
   nama?: string;
+  kategori?: string;
   harga_min?: number | null;
   harga_max?: number | null;
   id_not_in?: number | null;

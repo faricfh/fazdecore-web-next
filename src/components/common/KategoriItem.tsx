@@ -9,7 +9,7 @@ export interface KategoriItemProps {
 export default function KategoriItem({ kategori }: KategoriItemProps) {
   return (
     <Link
-      href={`/dekorasi?id_kategori=${kategori.id}`}
+      href={`/dekorasi?kategori=${kategori.slug}`}
       className="relative group rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02] aspect-6/5"
     >
       <Image

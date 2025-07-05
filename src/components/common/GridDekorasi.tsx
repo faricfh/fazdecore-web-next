@@ -15,16 +15,12 @@ export default function GridDekorasi() {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 8;
 
-  const {
-    data,
-    isLoading,
-    isError
-  } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: [
       "list-produk",
       currentPage,
       filter.nama,
-      filter.id_kategori,
+      filter.kategori,
       filter.harga_min,
       filter.harga_max,
     ],
@@ -33,7 +29,7 @@ export default function GridDekorasi() {
         perPage: itemsPerPage,
         page: currentPage,
         nama: filter.nama,
-        id_kategori: filter.id_kategori,
+        kategori: filter.kategori,
         harga_min: filter.harga_min,
         harga_max: filter.harga_max,
       });
@@ -49,7 +45,7 @@ export default function GridDekorasi() {
   const totalItems = data?.meta?.total ?? 0;
 
   if (isError) {
-    return 'Terjadi Kesalahan'
+    return "Terjadi Kesalahan";
   }
 
   return (
