@@ -64,12 +64,12 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
             </p>
 
             {/* Deskripsi Produk */}
-            <p
+            <div
               className="text-light-gray lg:text-lg mb-8 leading-relaxed"
               dangerouslySetInnerHTML={{
-                __html: produk.deskripsi!.replace(/\n/g, "<br />"),
+                __html: produk.deskripsi!,
               }}
-            ></p>
+            ></div>
 
             {/* Jumlah Dilihat dan Like */}
             <div className="flex items-center space-x-6 mb-8">
@@ -105,17 +105,23 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
           <h2 className="text-xl lg:text-2xl font-semibold text-white mb-6">
             <span className="text-gold">Rekomendasi</span> untuk anda
           </h2>
-          <SwiperProduk
-            listProduk={listProdukRekomendasi}
-            jumlahPlaceholder={4}
-            breakpoints={{
-              480: { slidesPerView: 2 },
-              640: { slidesPerView: 3 },
-              1024: { slidesPerView: 4 },
-            }}
-            classNameSwiper="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-            classNameSkeleton="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-rows-1 gap-5"
-          />
+          {listProdukRekomendasi.length > 0 ? (
+            <SwiperProduk
+              listProduk={listProdukRekomendasi}
+              jumlahPlaceholder={4}
+              breakpoints={{
+                480: { slidesPerView: 2 },
+                640: { slidesPerView: 3 },
+                1024: { slidesPerView: 4 },
+              }}
+              classNameSwiper="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+              classNameSkeleton="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-rows-1 gap-5"
+            />
+          ) : (
+            <p className="text-white text-base italic">
+              Belum ada rekomendasi untuk dekorasi ini.
+            </p>
+          )}
         </div>
       </div>
     </>

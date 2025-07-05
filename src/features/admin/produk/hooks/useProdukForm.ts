@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ProdukErrorsMessage } from "../types";
 
 export default function useProdukForm(produk?: Produk) {
-  const [message, setMessage] = useState(produk?.deskripsi ?? "");
+  const [deskripsi, setDesksipsi] = useState(produk?.deskripsi ?? "");
   const [idKategori, setIdKategori] = useState(produk?.id_kategori?.toString());
   const [gambar, setGambar] = useState<File | null>(null);
   const [errors, setErrors] = useState<ProdukErrorsMessage>({});
@@ -15,8 +15,8 @@ export default function useProdukForm(produk?: Produk) {
   };
 
   return {
-    message,
-    setMessage,
+    deskripsi,
+    setDesksipsi,
     idKategori,
     setIdKategori,
     gambar,

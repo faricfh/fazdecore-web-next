@@ -3,7 +3,6 @@
 import ComponentCard from "@/components/common/ComponentCard";
 import FileInput from "@/components/form/input/FileInput";
 import Input from "@/components/form/input/InputField";
-import TextArea from "@/components/form/input/TextArea";
 import Label from "@/components/form/Label";
 import Select from "@/components/form/Select";
 import Button from "@/components/ui/button/Button";
@@ -14,6 +13,7 @@ import { FormEvent } from "react";
 import useSaveProduk from "../hooks/useSaveProduk";
 import { Produk } from "@/types/produk";
 import useProdukForm from "../hooks/useProdukForm";
+import RichEditor from "@/components/form/RichEditor";
 interface ProdukFormProps {
   listKategori: Kategori[];
   produk?: Produk;
@@ -27,8 +27,8 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
     handleFileChange,
     idKategori,
     setIdKategori,
-    message,
-    setMessage,
+    deskripsi,
+    setDesksipsi,
   } = useProdukForm(produk);
 
   const { mutate: procesSave, isPending } = useSaveProduk(setErrors);
@@ -109,13 +109,11 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
         </div>
         <div>
           <Label>Deskripsi</Label>
-          <TextArea
+          <RichEditor
             name="deskripsi"
-            value={message}
-            onChange={(value) => setMessage(value)}
-            rows={6}
+            value={deskripsi}
+            onChange={(val) => setDesksipsi(val)}
             placeholder="Masukan deskripsi produk"
-            error={Boolean(errors.deskripsi)}
           />
           {errors.deskripsi && (
             <p className="text-theme-xs text-error-500 mt-1.5">
