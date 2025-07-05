@@ -1,5 +1,6 @@
 export interface Kategori {
   id?: number | null;
+  slug?: string | null;
   nama?: string | null;
   deskripsi?: string | null;
   gambar?: string | null;

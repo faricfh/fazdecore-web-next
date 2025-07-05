@@ -10,7 +10,7 @@ import {
 import Pagination from "@/components/ui/table/Pagination";
 import { useState } from "react";
 import useFetchKategori from "../hooks/useFetchKategori";
-import { EyeIcon, PencilIcon, TrashBinIcon } from "@/icons";
+import { PencilIcon, TrashBinIcon } from "@/icons";
 import Link from "next/link";
 import Image from "next/image";
 import useDeleteKategori from "../hooks/useDeleteKategori";
