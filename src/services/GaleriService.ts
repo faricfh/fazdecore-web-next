@@ -1,9 +1,17 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Galeri, GaleriFilter } from "@/types/galeri";
+import { getCookie } from "cookies-next";
 
 export default class GaleriService {
   static token: string = "";
+  
+  static async ensureToken() {
+    if (!this.token) {
+      const value = await getCookie("token");
+      this.token = value?.toString() || "";
+    }
+  }
 
   static async getListGaleri(
     filter?: GaleriFilter
@@ -15,7 +23,7 @@ export default class GaleriService {
       queryParams.append("perPage", String(filter.perPage));
 
     const queryString = queryParams.toString();
-    const url = `/galeri${queryString ? `?${queryString}` : ""}`;
+    const url = `${process.env.baseUrl}/api/galeri${queryString ? `?${queryString}` : ""}`;
 
     return apiClient.get<Galeri[]>(url);
   }
@@ -38,6 +46,8 @@ export default class GaleriService {
       ? `${process.env.baseUrl}/api/galeri/update/${id}`
       : `${process.env.baseUrl}/api/galeri/create`;
 
+    await this.ensureToken();
+
     const { data } = await apiClient.post<Galeri>(url, body, {
       headers: {
         Authorization: `Bearer ${this.token}`,
@@ -49,6 +59,7 @@ export default class GaleriService {
 
   static async delete(id: number): Promise<Galeri> {
     const url = `${process.env.baseUrl}/api/galeri/delete/${id}`;
+    await this.ensureToken();
     const { data } = await apiClient.delete<Galeri>(url, {
       headers: {
         Authorization: `Bearer ${this.token}`,

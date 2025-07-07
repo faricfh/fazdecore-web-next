@@ -3,7 +3,7 @@ import AuthService from "@/services/AuthService";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
 import { AuthLogin, AuthLoginError } from "@/types/auth";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 
 export function useLogin(
@@ -13,7 +13,7 @@ export function useLogin(
   setIsRedirecting: React.Dispatch<React.SetStateAction<boolean>>
 ) {
   const { login } = useAuthStore();
-  const router = useRouter();
+  // const router = useRouter();
 
   return useMutation({
     mutationFn: async (formData: FormData) => {
@@ -28,7 +28,8 @@ export function useLogin(
       setIsRedirecting(true);
 
       setTimeout(() => {
-        router.push(ROUTES.ADMIN.DASHBOARD);
+        window.location.href = ROUTES.ADMIN.DASHBOARD;
+        // router.push(ROUTES.ADMIN.DASHBOARD);
       }, 2000);
     },
     onError: (error) => {

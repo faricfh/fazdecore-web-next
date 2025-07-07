@@ -2,7 +2,9 @@ import GaleriService from "@/services/GaleriService";
 import GridGaleri from "../common/GridGaleri";
 
 export default async function GaleriSection() {
-  const listGaleri = await GaleriService.getAllGaleri();
+  const { data: listGaleri } = await GaleriService.getListGaleri({
+    perPage: 10
+  });
 
   return (
     <section className="py-12">

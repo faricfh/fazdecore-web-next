@@ -11,7 +11,8 @@ interface ButtonProps {
   disabled?: boolean;
   className?: string;
   type?: "button" | "submit" | "reset";
-  href?: string; // ✅ untuk link button
+  href?: string;
+  fullWidth?: boolean; // ✅ tambahan
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -24,7 +25,8 @@ const Button: React.FC<ButtonProps> = ({
   className = "",
   disabled = false,
   type = "button",
-  href, // ✅ untuk link button
+  href,
+  fullWidth = false, // ✅ default false
 }) => {
   const sizeClasses = {
     sm: "px-4 py-2.5 text-sm",
@@ -42,9 +44,8 @@ const Button: React.FC<ButtonProps> = ({
     sizeClasses[size]
   } ${variantClasses[variant]} ${
     disabled ? "cursor-not-allowed opacity-50" : ""
-  } ${className}`;
+  } ${fullWidth ? "w-full" : ""} ${className}`;
 
-  // ✅ Jika href diberikan, gunakan Link
   if (href) {
     return (
       <Link href={href} className={baseClass}>
@@ -55,7 +56,6 @@ const Button: React.FC<ButtonProps> = ({
     );
   }
 
-  // ✅ Default sebagai tombol biasa
   return (
     <button
       type={type}

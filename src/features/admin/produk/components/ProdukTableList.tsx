@@ -24,7 +24,7 @@ export default function ProdukTableList() {
 
   if (isError) {
     return (
-      <div className="p-4 text-red-500">
+      <div className="text-red-500">
         Terjadi kesalahan saat memuat data.
       </div>
     );

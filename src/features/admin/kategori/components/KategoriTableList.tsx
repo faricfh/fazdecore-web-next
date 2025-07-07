@@ -23,7 +23,7 @@ export default function KategoriTableList() {
 
   if (isError) {
     return (
-      <div className="p-4 text-red-500">Terjadi kesalahan saat memuat data</div>
+      <div className="text-red-500">Terjadi kesalahan saat memuat data</div>
     );
   }
 
