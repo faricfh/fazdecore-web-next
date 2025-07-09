@@ -5,16 +5,23 @@ import { useState } from "react";
 import { TrashBinIcon } from "@/icons";
 import useFetchGaleri from "../hooks/useFetchGaleri";
 import Pagination from "@/components/ui/table/Pagination";
+import useDeleteGaleri from "../hooks/useDeleteGaleri";
 
 export default function GaleriGridList() {
   const [page, setPage] = useState(1);
   const [perPage] = useState(12);
-  const { listGaleri, totalPages, currentPage, isError, isLoading } =
+  const { listGaleri, totalPages, currentPage, isError, isLoading, refetch } =
     useFetchGaleri(page, perPage);
 
+  const { mutate: processDelete } = useDeleteGaleri(refetch);
+
   const handleDelete = (id: number) => {
-    // TODO: Implementasi penghapusan gambar
-    console.log("Hapus galeri dengan ID:", id);
+    const confirmed = window.confirm(
+      "Apakah Anda yakin ingin menghapus data ini?"
+    );
+    if (confirmed) {
+      processDelete(id);
+    }
   };
 
   if (isError) {

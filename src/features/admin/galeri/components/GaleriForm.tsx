@@ -16,6 +16,7 @@ export default function GaleriForm() {
     onSuccessCallback: () => {
       formRef.current?.reset();
       setGambar(null);
+      setErrors({})
     },
   });
 
