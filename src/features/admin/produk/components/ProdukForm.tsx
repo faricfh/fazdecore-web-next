@@ -31,7 +31,7 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
     setDesksipsi,
   } = useProdukForm(produk);
 
-  const { mutate: procesSave, isPending } = useSaveProduk(setErrors);
+  const { mutate: processSave, isPending } = useSaveProduk(setErrors);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -47,7 +47,7 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
       formData.append("gambar", gambar);
     }
 
-    procesSave(formData);
+    processSave(formData);
   };
 
   const options = listKategori.map((kategori) => ({

@@ -5,6 +5,6 @@ export interface GaleriErrorsMessage {
 export interface GaleriError {
   message?: string | null;
   errors?: {
-    gambar?: Array<string> | null;
+    gambar?: string[] | null;
   };
 }

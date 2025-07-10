@@ -12,7 +12,7 @@ export default function GaleriForm() {
   const { errors, setErrors, gambar, setGambar, handleFileChange } =
     useGaleriForm();
 
-  const { mutate: procesSave, isPending } = useSaveGaleri(setErrors, {
+  const { mutate: processSave, isPending } = useSaveGaleri(setErrors, {
     onSuccessCallback: () => {
       formRef.current?.reset();
       setGambar(null);
@@ -29,7 +29,7 @@ export default function GaleriForm() {
       formData.append("gambar", gambar);
     }
 
-    procesSave(formData);
+    processSave(formData);
   };
 
   return (

@@ -17,7 +17,7 @@ interface KategoriFormProps {
 
 export default function KategoriForm({ kategori }: KategoriFormProps) {
   const { errors, setErrors, gambar, handleFileChange } = useKategoriForm();
-  const { mutate: procesSave, isPending } = useSaveKategori(setErrors);
+  const { mutate: processSave, isPending } = useSaveKategori(setErrors);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -32,7 +32,7 @@ export default function KategoriForm({ kategori }: KategoriFormProps) {
       formData.append("gambar", gambar);
     }
 
-    procesSave(formData);
+    processSave(formData);
   };
 
   return (

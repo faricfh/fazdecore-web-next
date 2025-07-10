@@ -18,7 +18,7 @@ export default function useSaveKategori(
       return await KategoriService.save(formData);
     },
     onSuccess: () => {
-      setFlash("success", "Berhasil", "Data berhasil disimpan");
+      setFlash("success", "Berhasil", "Kategori berhasil disimpan");
       router.push(ROUTES.ADMIN.KATEGORI);
     },
     onError: (error) => {

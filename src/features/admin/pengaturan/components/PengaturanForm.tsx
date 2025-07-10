@@ -7,13 +7,21 @@ import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
 import { Pengaturan } from "@/types/pengaturan";
 import { FormEvent, useState } from "react";
+import { pengaturanSchema } from "../../galeri/validations/pengaturanSchema";
+import useSavePengaturan from "../hooks/useSavePengaturan";
+import { mapZodErrors } from "@/utils/zodErrorHelper";
 
 interface PengaturanProps {
   pengaturan?: Pengaturan;
 }
 
 export default function PengaturanForm({ pengaturan }: PengaturanProps) {
-  const isPending = false;
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof Pengaturan, string>>
+  >({});
+
+  const { mutate: processSave, isPending } = useSavePengaturan(setErrors);
+
   const [heroContent, setHeroContent] = useState(
     pengaturan?.hero_content ?? ""
   );
@@ -22,6 +30,20 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+
+    const data = Object.fromEntries(formData.entries());
+    const result = pengaturanSchema.safeParse(data);
+
+    if (!result.success) {
+      const zodErrors = mapZodErrors<Pengaturan>(result.error);
+      setErrors(zodErrors);
+      return;
+    }
+
+    setErrors({});
+    processSave(formData);
   };
 
   return (
@@ -36,7 +58,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="text"
               placeholder="Masukkan nomor WhatsApp"
               defaultValue={pengaturan?.no_whatsapp ?? ""}
+              error={Boolean(errors.no_whatsapp)}
             />
+            {errors.no_whatsapp && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.no_whatsapp}
+              </p>
+            )}
           </div>
         </div>
       </ComponentCard>
@@ -51,7 +79,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="text"
               placeholder="Masukkan teks hero"
               defaultValue={pengaturan?.hero_text ?? ""}
+              error={Boolean(errors.hero_text)}
             />
+            {errors.hero_text && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.hero_text}
+              </p>
+            )}
           </div>
           <div>
             <Label>Hero Konten</Label>
@@ -61,7 +95,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               rows={3}
               value={heroContent}
               onChange={(val) => setHeroContent(val)}
+              error={Boolean(errors.hero_content)}
             />
+            {errors.hero_content && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.hero_content}
+              </p>
+            )}
           </div>
         </div>
       </ComponentCard>
@@ -77,7 +117,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               rows={3}
               value={deskripsi}
               onChange={(val) => setDeskripsi(val)}
+              error={Boolean(errors.deskripsi)}
             />
+            {errors.deskripsi && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.deskripsi}
+              </p>
+            )}
           </div>
           <div>
             <Label>Alamat</Label>
@@ -87,7 +133,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               rows={3}
               value={alamat}
               onChange={(val) => setAlamat(val)}
+              error={Boolean(errors.alamat)}
             />
+            {errors.alamat && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.alamat}
+              </p>
+            )}
           </div>
           <div>
             <Label>Email</Label>
@@ -96,7 +148,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="email"
               placeholder="Masukkan email"
               defaultValue={pengaturan?.email ?? ""}
+              error={Boolean(errors.email)}
             />
+            {errors.email && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.email}
+              </p>
+            )}
           </div>
           <div>
             <Label>Telepon</Label>
@@ -105,7 +163,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="text"
               placeholder="Masukkan nomor telepon"
               defaultValue={pengaturan?.telepon ?? ""}
+              error={Boolean(errors.telepon)}
             />
+            {errors.telepon && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.telepon}
+              </p>
+            )}
           </div>
           <div>
             <Label>Facebook</Label>
@@ -114,7 +178,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="text"
               placeholder="Link Facebook"
               defaultValue={pengaturan?.facebook ?? ""}
+              error={Boolean(errors.facebook)}
             />
+            {errors.facebook && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.facebook}
+              </p>
+            )}
           </div>
           <div>
             <Label>Instagram</Label>
@@ -123,7 +193,13 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
               type="text"
               placeholder="Link Instagram"
               defaultValue={pengaturan?.instagram ?? ""}
+              error={Boolean(errors.instagram)}
             />
+            {errors.instagram && (
+              <p className="text-theme-xs text-error-500 mt-1.5">
+                {errors.instagram}
+              </p>
+            )}
           </div>
         </div>
       </ComponentCard>

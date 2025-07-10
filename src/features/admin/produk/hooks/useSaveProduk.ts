@@ -18,8 +18,8 @@ export default function useSaveProduk(
       return await ProdukService.save(formData);
     },
     onSuccess: () => {
-      // useFlashStore.getState().setFlash("success", "Berhasil", "Data berhasil disimpan");
-      setFlash("success", "Berhasil", "Data berhasil disimpan");
+      // useFlashStore.getState().setFlash("success", "Berhasil", "Produk berhasil disimpan");
+      setFlash("success", "Berhasil", "Produk berhasil disimpan");
       router.push(ROUTES.ADMIN.PRODUK);
     },
     onError: (error) => {

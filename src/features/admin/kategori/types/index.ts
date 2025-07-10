@@ -6,7 +6,7 @@ export interface KategoriErrorsMessage {
 export interface KategoriError {
   message?: string | null;
   errors?: {
-    gambar?: Array<string> | null;
-    nama?: Array<string> | null;
+    gambar?: string[] | null;
+    nama?: string[] | null;
   };
 }

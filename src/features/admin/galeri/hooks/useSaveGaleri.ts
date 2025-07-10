@@ -35,14 +35,14 @@ export default function useSaveGaleri(
         setFlash(
           "error",
           "Validasi Gagal",
-          "Periksa kembali data galeri yang Anda masukkan"
+          "Periksa kembali data yang Anda masukkan"
         );
         setErrors(mapValidationErrors(_errorData?.errors));
       } else {
         setFlash(
           "error",
           "Terjadi Kesalahan",
-          _error.message || "Gagal menyimpan data galeri."
+          _error.message || "Gagal memproses data."
         );
         throw _error;
       }

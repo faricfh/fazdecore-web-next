@@ -9,10 +9,10 @@ export interface ProdukErrorsMessage {
 export interface ProdukError {
   message?: string | null;
   errors?: {
-    nama?: Array<string> | null;
-    harga?: Array<string> | null;
-    id_kategori?: Array<string> | null;
-    deskripsi?: Array<string> | null;
-    gambar?: Array<string> | null;
+    nama?: string[] | null;
+    harga?: string[] | null;
+    id_kategori?: string[] | null;
+    deskripsi?: string[] | null;
+    gambar?: string[] | null;
   };
 }

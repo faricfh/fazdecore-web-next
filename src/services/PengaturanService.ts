@@ -1,8 +1,16 @@
 import apiClient from "@/lib/apiClient";
 import { Pengaturan } from "@/types/pengaturan";
+import { getCookie } from "cookies-next";
 
 export default class PengaturanService {
-  // static token: string = getCookie("token") || ""
+  static token: string = "";
+  
+  static async ensureToken() {
+    if (!this.token) {
+      const value = await getCookie("token");
+      this.token = value?.toString() || "";
+    }
+  }
 
   static async getDetailPengaturanAll(): Promise<Pengaturan> {
     const url = `${process.env.baseUrl}/api/pengaturan/view-all`;
@@ -10,29 +18,16 @@ export default class PengaturanService {
     return data;
   }
 
-  /*
   static async updateAll(body: FormData) {
-    console.log("PengaturanService.updateAll()")
-
-    let url = `${process.env.baseUrlApi}/pengaturan/update-all`
-
-    const response = await fetch(url, {
-      method: "POST",
-      body: body,
+    const url = `${process.env.baseUrl}/api/pengaturan/update-all`
+    console.log(url)
+    await this.ensureToken();
+    const { data } = await apiClient.post<Pengaturan>(url, body, {
       headers: {
         Authorization: `Bearer ${this.token}`,
       },
-    })
-    const data = await response.json()
+    });
 
-    if (response.status !== 200) {
-      throw {
-        code: response.status,
-        ...data,
-      }
-    }
-
-    return data
+    return data;
   }
-  */
 }
