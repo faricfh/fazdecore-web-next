@@ -12,5 +12,6 @@ export const ROUTES = {
     GALERI: "/admin/galeri",
     PENGATURAN: "/admin/pengaturan",
     USER: "/admin/user",
+    USER_CREATE: "/admin/user/create",
   },
 };

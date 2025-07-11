@@ -4,3 +4,11 @@ export interface User {
   username?: string | null;
   id_user_role?: string | null;
 }
+
+export interface UserFilter {
+  page?: number | null;
+  perPage?: number | null;
+  nama?: string | null;
+  username?: string | null;
+  id_user_role?: string | null;
+}

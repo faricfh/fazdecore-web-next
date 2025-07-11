@@ -1,0 +1,90 @@
+import apiClient from "@/lib/apiClient";
+import { ApiResponse } from "@/types/api";
+import { User, UserFilter } from "@/types/user";
+import { getCookie } from "cookies-next";
+
+export default class UserService {
+  static token: string = "";
+
+  static async ensureToken() {
+    if (!this.token) {
+      const value = await getCookie("token");
+      this.token = value?.toString() || "";
+    }
+  }
+
+  static async getListUser(filter: UserFilter): Promise<ApiResponse<User[]>> {
+    const queryParams = new URLSearchParams();
+
+    if (filter.page != null) queryParams.append("page", String(filter.page));
+    if (filter.perPage != null)
+      queryParams.append("perPage", String(filter.perPage));
+    if (filter.nama != null) queryParams.append("nama", filter.nama);
+    if (filter.username != null)
+      queryParams.append("username", filter.username);
+    if (filter.id_user_role != null)
+      queryParams.append("id_user_role", filter.id_user_role);
+
+    const queryString = queryParams.toString();
+    const url = `${process.env.baseUrl}/api/user${
+      queryString ? `?${queryString}` : ""
+    }`;
+
+    await this.ensureToken();
+    return apiClient.get<User[]>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+  }
+
+  static async getAllUser(): Promise<User[]> {
+    const url = `${process.env.baseUrl}/api/user/all`;
+    await this.ensureToken();
+    const { data } = await apiClient.get<User[]>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+    return data;
+  }
+
+  static async getDetailUser(id: number): Promise<User> {
+    const url = `${process.env.baseUrl}/api/user/view/${id}`;
+    await this.ensureToken();
+    const { data } = await apiClient.get<User>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+    return data;
+  }
+
+  static async save(body: FormData): Promise<User> {
+    const id = body.get("id");
+    const url = id
+      ? `${process.env.baseUrl}/api/user/update/${id}`
+      : `${process.env.baseUrl}/api/user/create`;
+
+    await this.ensureToken();
+
+    const { data } = await apiClient.post<User>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+
+    return data;
+  }
+
+  static async delete(id: number): Promise<User> {
+    const url = `${process.env.baseUrl}/api/user/delete/${id}`;
+    await this.ensureToken();
+    const { data } = await apiClient.delete<User>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+    return data;
+  }
+}
