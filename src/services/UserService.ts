@@ -1,15 +1,15 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { User, UserFilter } from "@/types/user";
-import { getCookie } from "cookies-next";
+import { AxiosError } from "axios";
+import { TokenService } from "./TokenService";
 
 export default class UserService {
   static token: string = "";
 
-  static async ensureToken() {
+  static ensureToken() {
     if (!this.token) {
-      const value = await getCookie("token");
-      this.token = value?.toString() || "";
+      this.token = TokenService.getToken();
     }
   }
 
@@ -49,15 +49,21 @@ export default class UserService {
     return data;
   }
 
-  static async getDetailUser(id: number): Promise<User> {
-    const url = `${process.env.baseUrl}/api/user/view/${id}`;
-    await this.ensureToken();
-    const { data } = await apiClient.get<User>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
-    });
-    return data;
+  static async getDetailUser(id: number): Promise<User | null> {
+    try {
+      const url = `${process.env.baseUrl}/api/user/view/${id}`;
+      await this.ensureToken();
+      const { data } = await apiClient.get<User>(url, {
+        headers: {
+          Authorization: `Bearer ${this.token}`,
+        },
+      });
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == 404) return null;
+      throw error;
+    }
   }
 
   static async save(body: FormData): Promise<User> {

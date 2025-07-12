@@ -16,9 +16,9 @@ interface UpdateProps {
 export default async function Update({ searchParams }: UpdateProps) {
   const { id } = await searchParams;
 
-  const Kategori = await KategoriService.getDetailKategori(Number(id));
+  const kategori = await KategoriService.getDetailKategori(Number(id));
 
-  if (!Kategori) {
+  if (!kategori) {
     notFound();
   }
 
@@ -26,7 +26,7 @@ export default async function Update({ searchParams }: UpdateProps) {
     <>
       <PageBreadcrumb pageTitle="Edit Kategori" />
       <FlashAlert />
-      <KategoriForm kategori={Kategori} />
+      <KategoriForm kategori={kategori} />
     </>
   );
 }

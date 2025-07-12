@@ -1,14 +1,13 @@
 import apiClient from "@/lib/apiClient";
 import { Pengaturan } from "@/types/pengaturan";
-import { getCookie } from "cookies-next";
+import { TokenService } from "./TokenService";
 
 export default class PengaturanService {
   static token: string = "";
-  
+
   static async ensureToken() {
     if (!this.token) {
-      const value = await getCookie("token");
-      this.token = value?.toString() || "";
+      this.token = TokenService.getToken();
     }
   }
 
@@ -19,8 +18,8 @@ export default class PengaturanService {
   }
 
   static async updateAll(body: FormData) {
-    const url = `${process.env.baseUrl}/api/pengaturan/update-all`
-    console.log(url)
+    const url = `${process.env.baseUrl}/api/pengaturan/update-all`;
+    console.log(url);
     await this.ensureToken();
     const { data } = await apiClient.post<Pengaturan>(url, body, {
       headers: {

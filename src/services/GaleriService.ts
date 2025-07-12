@@ -1,15 +1,14 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Galeri, GaleriFilter } from "@/types/galeri";
-import { getCookie } from "cookies-next";
+import { TokenService } from "./TokenService";
 
 export default class GaleriService {
   static token: string = "";
-  
+
   static async ensureToken() {
     if (!this.token) {
-      const value = await getCookie("token");
-      this.token = value?.toString() || "";
+      this.token = TokenService.getToken();
     }
   }
 
@@ -23,7 +22,9 @@ export default class GaleriService {
       queryParams.append("perPage", String(filter.perPage));
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/galeri${queryString ? `?${queryString}` : ""}`;
+    const url = `${process.env.baseUrl}/api/galeri${
+      queryString ? `?${queryString}` : ""
+    }`;
 
     return apiClient.get<Galeri[]>(url);
   }

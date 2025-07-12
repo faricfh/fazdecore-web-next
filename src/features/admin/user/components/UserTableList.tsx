@@ -10,7 +10,7 @@ import {
 import Pagination from "@/components/ui/table/Pagination";
 import { useState } from "react";
 import useFetchUser from "../hooks/useFetchUser";
-import { PencilIcon, TrashBinIcon } from "@/icons";
+import { LockIcon, PencilIcon, TrashBinIcon } from "@/icons";
 import Link from "next/link";
 
 export default function UserTableList() {
@@ -19,8 +19,8 @@ export default function UserTableList() {
     useFetchUser(page);
 
   const handleDelete = (id: number) => {
-    console.log(id)
-    refetch()
+    console.log(id);
+    refetch();
   };
 
   if (isError) {
@@ -57,7 +57,7 @@ export default function UserTableList() {
                 </TableCell>
                 <TableCell
                   isHeader
-                  className="px-5 py-3 w-[140px] text-start text-gray-500 font-medium text-theme-xs dark:text-gray-400"
+                  className="px-5 py-3 w-[180px] text-start text-gray-500 font-medium text-theme-xs dark:text-gray-400"
                 >
                   Aksi
                 </TableCell>
@@ -97,6 +97,11 @@ export default function UserTableList() {
                     </TableCell>
                     <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
                       <div className="flex items-center space-x-2">
+                        <Link href={`/admin/user/set-password?id=${user.id}`}>
+                          <div className="w-8 h-8 flex items-center justify-center bg-warning-400 hover:bg-warning-400/80 text-white rounded-sm duration-300">
+                            <LockIcon />
+                          </div>
+                        </Link>
                         <Link href={`/admin/user/update?id=${user.id}`}>
                           <div className="w-8 h-8 flex items-center justify-center bg-success-400 hover:bg-success-400/80 text-white rounded-sm duration-300">
                             <PencilIcon />

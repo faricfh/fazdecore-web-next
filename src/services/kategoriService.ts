@@ -1,15 +1,15 @@
 import apiClient from "@/lib/apiClient";
 import { ApiResponse } from "@/types/api";
 import { Kategori, KategoriFilter } from "@/types/kategori";
-import { getCookie } from "cookies-next";
+import { AxiosError } from "axios";
+import { TokenService } from "./TokenService";
 
 export default class KategoriService {
   static token: string = "";
 
   static async ensureToken() {
     if (!this.token) {
-      const value = await getCookie("token");
-      this.token = value?.toString() || "";
+      this.token = TokenService.getToken();
     }
   }
 
@@ -37,10 +37,16 @@ export default class KategoriService {
     return data;
   }
 
-  static async getDetailKategori(id: number): Promise<Kategori> {
-    const url = `${process.env.baseUrl}/api/kategori/view/${id}`;
-    const { data } = await apiClient.get<Kategori>(url);
-    return data;
+  static async getDetailKategori(id: number): Promise<Kategori | null> {
+    try {
+      const url = `${process.env.baseUrl}/api/kategori/view/${id}`;
+      const { data } = await apiClient.get<Kategori>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == 404) return null;
+      throw error;
+    }
   }
 
   static async save(body: FormData): Promise<Kategori> {
