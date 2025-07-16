@@ -7,9 +7,9 @@ import { TokenService } from "./TokenService";
 export default class UserService {
   static token: string = "";
 
-  static ensureToken() {
+  static async ensureToken() {
     if (!this.token) {
-      this.token = TokenService.getToken();
+      this.token = await TokenService.getToken();
     }
   }
 

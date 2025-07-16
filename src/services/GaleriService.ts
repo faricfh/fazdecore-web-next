@@ -8,7 +8,7 @@ export default class GaleriService {
 
   static async ensureToken() {
     if (!this.token) {
-      this.token = TokenService.getToken();
+      this.token = await TokenService.getToken();
     }
   }
 
