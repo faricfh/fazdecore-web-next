@@ -12,16 +12,13 @@ import { useState } from "react";
 import useFetchUser from "../hooks/useFetchUser";
 import { LockIcon, PencilIcon, TrashBinIcon } from "@/icons";
 import Link from "next/link";
+import useDeleteUser from "../hooks/useDeleteUser";
 
 export default function UserTableList() {
   const [page, setPage] = useState(1);
   const { listUser, totalPages, currentPage, isLoading, isError, refetch } =
     useFetchUser(page);
-
-  const handleDelete = (id: number) => {
-    console.log(id);
-    refetch();
-  };
+  const { mutate: handleDelete } = useDeleteUser(refetch);
 
   if (isError) {
     return (
@@ -87,10 +84,10 @@ export default function UserTableList() {
                 listUser.map((user) => (
                   <TableRow key={user.id}>
                     <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                      {user.username}
+                      {user.nama}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                      {user.nama}
+                      {user.username}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
                       Admin

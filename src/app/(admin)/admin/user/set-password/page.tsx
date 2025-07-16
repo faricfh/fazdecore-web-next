@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Set Password User",
+  title: "Atur Ulang Password User",
 };
 
 interface SetPasswordProps {
@@ -23,7 +23,7 @@ export default async function SetPassword({ searchParams }: SetPasswordProps) {
 
   return (
     <>
-      <PageBreadcrumb pageTitle="Set Password User" />
+      <PageBreadcrumb pageTitle="Atur Ulang Password User" />
       <FlashAlert />
     </>
   );
