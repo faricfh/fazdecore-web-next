@@ -14,3 +14,12 @@ export interface AuthLoginError {
     password?: Array<string> | null;
   };
 }
+
+export interface AuthLogout {
+  success?: boolean | null;
+  message?: string | null;
+}
+
+export interface AuthLogoutError {
+  message?: string | null;
+}

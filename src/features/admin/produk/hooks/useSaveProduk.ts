@@ -6,6 +6,7 @@ import { ProdukError, ProdukErrorsMessage } from "../types";
 import { useRouter } from "next/navigation";
 import { mapValidationErrors } from "@/utils/validation";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default function useSaveProduk(
   setErrors: React.Dispatch<React.SetStateAction<ProdukErrorsMessage>>
@@ -25,7 +26,7 @@ export default function useSaveProduk(
     onError: (error) => {
       const _error = error as AppError<ProdukError>;
 
-      if (_error?.status == 422) {
+      if (_error?.status == StatusCode.UNPROCESSABLE_ENTITY) {
         const _errorData = _error.data;
         setFlash(
           "error",

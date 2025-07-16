@@ -5,6 +5,7 @@ import GaleriService from "@/services/GaleriService";
 // import { ROUTES } from "@/constants/routes";
 import { AppError } from "@/types/app";
 import { mapValidationErrors } from "@/utils/validation";
+import { StatusCode } from "@/constants/statusCodes";
 // import { useRouter } from "next/navigation";
 
 export default function useSaveGaleri(
@@ -30,7 +31,7 @@ export default function useSaveGaleri(
     onError: (error) => {
       const _error = error as AppError<GaleriError>;
 
-      if (_error?.status === 422) {
+      if (_error?.status === StatusCode.UNPROCESSABLE_ENTITY) {
         const _errorData = _error.data;
         setFlash(
           "error",

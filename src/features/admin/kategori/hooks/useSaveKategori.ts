@@ -6,6 +6,7 @@ import { ROUTES } from "@/constants/routes";
 import { AppError } from "@/types/app";
 import { mapValidationErrors } from "@/utils/validation";
 import { useRouter } from "next/navigation";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default function useSaveKategori(
   setErrors: React.Dispatch<React.SetStateAction<KategoriErrorsMessage>>
@@ -24,7 +25,7 @@ export default function useSaveKategori(
     onError: (error) => {
       const _error = error as AppError<KategoriError>;
 
-      if (_error?.status == 422) {
+      if (_error?.status == StatusCode.UNPROCESSABLE_ENTITY) {
         const _errorData = _error.data;
         setFlash(
           "error",

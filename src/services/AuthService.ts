@@ -1,5 +1,5 @@
 import apiClient from "@/lib/apiClient";
-import { AuthLogin } from "@/types/auth";
+import { AuthLogin, AuthLogout } from "@/types/auth";
 import { TokenService } from "./TokenService";
 
 export default class AuthService {
@@ -21,7 +21,7 @@ export default class AuthService {
     });
 
     if (data?.access_token && data?.expires_in) {
-      TokenService.setToken(data.access_token, {
+      await TokenService.setToken(data.access_token, {
         path: "/",
         maxAge: data?.expires_in,
       });
@@ -33,11 +33,15 @@ export default class AuthService {
   static async logout() {
     const url = `${process.env.baseUrl}/api/auth/logout`;
     await this.ensureToken();
-    const { data } = await apiClient.post(url, null, {
+    const data: AuthLogout = await apiClient.post(url, null, {
       headers: {
         Authorization: `Bearer ${this.token}`,
       },
     });
+
+    if (data?.success) {
+      await TokenService.clearToken();
+    }
 
     return data;
   }

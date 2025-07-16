@@ -7,6 +7,7 @@ import { ValidationError } from "@/types/validation";
 import { parseValidationErrors } from "@/utils/validation";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default function useSaveUser(
   setErrors: React.Dispatch<Partial<Record<keyof User, string>>>
@@ -25,7 +26,7 @@ export default function useSaveUser(
     onError: (error) => {
       const _error = error as AppError<ValidationError<User>>;
 
-      if (_error?.status === 422) {
+      if (_error?.status === StatusCode.UNPROCESSABLE_ENTITY) {
         setFlash(
           "error",
           "Validasi Gagal",

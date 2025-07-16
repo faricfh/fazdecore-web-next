@@ -5,6 +5,7 @@ import { AppError } from "@/types/app";
 import { AuthLogin, AuthLoginError } from "@/types/auth";
 // import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
+import { StatusCode } from "@/constants/statusCodes";
 
 export function useLogin(
   setErrors: React.Dispatch<
@@ -35,13 +36,13 @@ export function useLogin(
     onError: (error) => {
       const _error = error as AppError<AuthLoginError>;
 
-      if (_error?.status == 422) {
+      if (_error?.status == StatusCode.UNPROCESSABLE_ENTITY) {
         const _errorData = _error.data;
         setErrors({
           username: _errorData?.errors?.username?.[0] || "",
           password: _errorData?.errors?.password?.[0] || "",
         });
-      } else if (_error?.status == 401) {
+      } else if (_error?.status == StatusCode.UNAUTHORIZED) {
         setErrors({
           username: "",
           password: _error.message || "",

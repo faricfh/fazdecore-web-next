@@ -3,6 +3,7 @@ import { ApiResponse } from "@/types/api";
 import { Kategori, KategoriFilter } from "@/types/kategori";
 import { AxiosError } from "axios";
 import { TokenService } from "./TokenService";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default class KategoriService {
   static token: string = "";
@@ -44,7 +45,7 @@ export default class KategoriService {
       return data;
     } catch (e) {
       const error = e as AxiosError;
-      if (error.status == 404) return null;
+      if (error.status == StatusCode.NOT_FOUND) return null;
       throw error;
     }
   }

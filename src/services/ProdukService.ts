@@ -3,6 +3,7 @@ import { ApiResponse } from "@/types/api";
 import { Produk, ProdukFilter } from "@/types/produk";
 import { AxiosError } from "axios";
 import { TokenService } from "./TokenService";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default class ProdukService {
   static token: string = "";
@@ -49,7 +50,7 @@ export default class ProdukService {
       return data;
     } catch (e) {
       const error = e as AxiosError;
-      if (error.status == 404) return null;
+      if (error.status == StatusCode.NOT_FOUND) return null;
       throw error;
     }
   }
@@ -61,7 +62,7 @@ export default class ProdukService {
       return data;
     } catch (e) {
       const error = e as AxiosError;
-      if (error.status == 404) return null;
+      if (error.status == StatusCode.NOT_FOUND) return null;
       throw error;
     }
   }

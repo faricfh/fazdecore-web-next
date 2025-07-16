@@ -5,6 +5,7 @@ import { AppError } from "@/types/app";
 import { Pengaturan } from "@/types/pengaturan";
 import { ValidationError } from "@/types/validation";
 import { parseValidationErrors } from "@/utils/validation";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default function useSavePengaturan(
   setErrors: React.Dispatch<Partial<Record<keyof Pengaturan, string>>>,
@@ -25,7 +26,7 @@ export default function useSavePengaturan(
     onError: (error) => {
       const _error = error as AppError<ValidationError<Pengaturan>>;
 
-      if (_error?.status === 422) {
+      if (_error?.status === StatusCode.UNPROCESSABLE_ENTITY) {
         setFlash(
           "error",
           "Validasi Gagal",

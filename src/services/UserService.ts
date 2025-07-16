@@ -3,6 +3,7 @@ import { ApiResponse } from "@/types/api";
 import { User, UserFilter } from "@/types/user";
 import { AxiosError } from "axios";
 import { TokenService } from "./TokenService";
+import { StatusCode } from "@/constants/statusCodes";
 
 export default class UserService {
   static token: string = "";
@@ -61,7 +62,7 @@ export default class UserService {
       return data;
     } catch (e) {
       const error = e as AxiosError;
-      if (error.status == 404) return null;
+      if (error.status == StatusCode.NOT_FOUND) return null;
       throw error;
     }
   }
