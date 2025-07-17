@@ -94,4 +94,19 @@ export default class UserService {
     });
     return data;
   }
+
+  static async setPassword(body: FormData): Promise<User> {
+    const id = body.get("id");
+    const url = `${process.env.baseUrl}/api/user/set-password/${id}`
+
+    await this.ensureToken();
+
+    const { data } = await apiClient.post<User>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+
+    return data;
+  }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Checkbox from "@/components/form/input/Checkbox";
+// import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
@@ -13,8 +13,8 @@ export default function SignInForm() {
   const {
     showPassword,
     setShowPassword,
-    isChecked,
-    setIsChecked,
+    // isChecked,
+    // setIsChecked,
     errors,
     setErrors,
     isRedirecting,
@@ -51,7 +51,7 @@ export default function SignInForm() {
             Masuk
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Masukkan email dan kata sandi Anda untuk masuk.
+            Masukkan username dan password anda untuk masuk.
           </p>
         </div>
 
@@ -76,13 +76,13 @@ export default function SignInForm() {
 
           <div>
             <Label>
-              Kata Sandi <span className="text-error-500">*</span>
+              Password <span className="text-error-500">*</span>
             </Label>
             <div className="relative">
               <Input
                 name="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Masukkan kata sandi Anda"
+                placeholder="Masukkan password Anda"
                 autoComplete="current-password"
                 error={Boolean(errors.password)}
               />
@@ -104,12 +104,12 @@ export default function SignInForm() {
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3">
             <Checkbox checked={isChecked} onChange={setIsChecked} />
             <span className="block font-normal text-gray-700 text-theme-sm dark:text-gray-400">
               Ingatkan saya
             </span>
-          </div>
+          </div> */}
 
           <Button
             type="submit"

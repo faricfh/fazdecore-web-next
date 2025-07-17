@@ -1,5 +1,6 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
+import UserSetPasswordForm from "@/features/admin/user/components/UserSetPasswordForm";
 import UserService from "@/services/UserService";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -25,6 +26,7 @@ export default async function SetPassword({ searchParams }: SetPasswordProps) {
     <>
       <PageBreadcrumb pageTitle="Atur Ulang Password User" />
       <FlashAlert />
+      <UserSetPasswordForm user={user} />
     </>
   );
 }
