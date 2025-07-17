@@ -13,5 +13,6 @@ export const ROUTES = {
     PENGATURAN: "/admin/pengaturan",
     USER: "/admin/user",
     USER_CREATE: "/admin/user/create",
+    USER_CHANGE_PASSWORD: "/admin/user/change-password",
   },
 };
