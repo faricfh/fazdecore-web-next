@@ -11,18 +11,19 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
   return (
     <Link
       href={`/dekorasi/${produk.slug}`}
-      className="relative bg-neutral-900 rounded-lg shadow-md overflow-hidden group cursor-pointer"
+      aria-label={`Lihat detail dekorasi ${produk.nama}`}
+      className="relative rounded-xl overflow-hidden group cursor-pointer border border-white/10 transition duration-300 hover:-translate-y-1"
     >
       {/* Gambar Produk */}
-      <div className="relative rounded-lg shadow-lg w-full aspect-[3/4] overflow-hidden">
+      <div className="relative w-full aspect-[3/4] overflow-hidden">
         <Image
           fill
           src={produk.url_gambar!}
           alt={`Gambar ${produk.nama}`}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         {/* Overlay Gradien */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
 
         {/* Nama Produk dan Harga */}
         <div className="absolute bottom-4 left-4 text-white transition-transform duration-300 group-hover:translate-y-[-60px]">
@@ -36,15 +37,15 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
       </div>
 
       {/* Nama Kategori */}
-      <div className="absolute top-4 left-4 bg-gold text-white px-3 py-1 rounded-md text-xs sm:text-sm shadow-md">
+      <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm border border-white/10 text-white px-3 py-1 rounded-full text-xs sm:text-sm">
         {produk.nama_kategori || "Tanpa Kategori"}
       </div>
 
       {/* Tombol Lihat Detail */}
       <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 transform translate-y-full transition duration-300 delay-75 ease-in-out group-hover:translate-y-0">
-        <div className="inline-block px-4 sm:px-5 py-2 text-sm sm:text-base bg-gold text-white rounded-lg shadow-md hover:shadow-lg">
-            Lihat Detail
-          </div>
+        <div className="inline-block px-4 sm:px-5 py-2 text-sm sm:text-base bg-gold text-white rounded-full shadow-[var(--shadow-elevated)]">
+          Lihat Detail
+        </div>
       </div>
     </Link>
   );

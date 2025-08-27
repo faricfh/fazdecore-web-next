@@ -34,10 +34,10 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={i}
-            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
               currentPage === i
-                ? "bg-gold text-white"
-                : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
             }`}
             onClick={() => handleClick(i)}
           >
@@ -51,16 +51,16 @@ export function Pagination({
           pageNumbers.push(
             <button
               key={i}
-              className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
-                currentPage === i
-                  ? "bg-gold text-white"
-                  : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
-              }`}
-              onClick={() => handleClick(i)}
-            >
-              {i}
-            </button>
-          );
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
+              currentPage === i
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
+            }`}
+            onClick={() => handleClick(i)}
+          >
+            {i}
+          </button>
+        );
         }
         pageNumbers.push(
           <span key="ellipsis" className="mx-1 px-3 py-1 text-gray-500">
@@ -70,10 +70,10 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
               currentPage === totalPages
-                ? "bg-gold text-white"
-                : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
             }`}
             onClick={() => handleClick(totalPages)}
           >
@@ -84,10 +84,10 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={1}
-            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
               currentPage === 1
-                ? "bg-gold text-white"
-                : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
             }`}
             onClick={() => handleClick(1)}
           >
@@ -102,7 +102,7 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={currentPage}
-            className="mx-1 px-3 py-1 rounded-lg bg-gold text-white"
+            className="mx-1 px-3 py-1 rounded-full bg-gold text-white border border-transparent"
             onClick={() => handleClick(currentPage)}
           >
             {currentPage}
@@ -116,10 +116,10 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
               currentPage === totalPages
-                ? "bg-gold text-white"
-                : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
             }`}
             onClick={() => handleClick(totalPages)}
           >
@@ -130,10 +130,10 @@ export function Pagination({
         pageNumbers.push(
           <button
             key={1}
-            className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
               currentPage === 1
-                ? "bg-gold text-white"
-                : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                ? "bg-gold text-white border-transparent"
+                : "border-white/10 text-gray-300 hover:bg-white/5"
             }`}
             onClick={() => handleClick(1)}
           >
@@ -149,10 +149,10 @@ export function Pagination({
           pageNumbers.push(
             <button
               key={i}
-              className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+              className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
                 currentPage === i
-                  ? "bg-gold text-white"
-                  : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+                  ? "bg-gold text-white border-transparent"
+                  : "border-white/10 text-gray-300 hover:bg-white/5"
               }`}
               onClick={() => handleClick(i)}
             >
@@ -169,10 +169,10 @@ export function Pagination({
   return (
     <div className="flex justify-center items-center mt-8 flex-wrap">
       <button
-        className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
           currentPage === 1
-            ? "bg-gray-600 text-gray-400 cursor-not-allowed"
-            : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+            ? "border-white/10 text-gray-500 cursor-not-allowed"
+            : "border-white/10 text-gray-300 hover:bg-white/5"
         }`}
         onClick={() => handleClick(currentPage - 1)}
         disabled={currentPage === 1}
@@ -183,10 +183,10 @@ export function Pagination({
       {renderPageNumbers()}
 
       <button
-        className={`mx-1 px-3 py-1 rounded-lg cursor-pointer ${
+        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
           currentPage === totalPages
-            ? "bg-gray-600 text-gray-400 cursor-not-allowed"
-            : "bg-dark-gray-200 hover:bg-gray-600 text-gray-300"
+            ? "border-white/10 text-gray-500 cursor-not-allowed"
+            : "border-white/10 text-gray-300 hover:bg-white/5"
         }`}
         onClick={() => handleClick(currentPage + 1)}
         disabled={currentPage === totalPages}
