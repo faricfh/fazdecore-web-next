@@ -34,7 +34,8 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
 
   return (
     <>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 py-10">
+      <div className="py-12">
+        <div className="container-section">
         {/* <EnsureToUpdateJumlahLihat produk={produk} /> */}
         <div className="lg:flex lg:space-x-10">
           {/* Gambar Produk */}
@@ -44,7 +45,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
               height={700}
               src={produk.url_gambar!}
               alt={produk.nama!}
-              className="w-full h-auto max-h-[700px] rounded-lg shadow-lg object-cover transition-transform duration-300 transform hover:scale-105"
+              className="w-full h-auto max-h-[700px] rounded-xl object-cover transition-transform duration-300 transform hover:scale-105 border border-white/10"
             />
           </div>
 
@@ -90,7 +91,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
             <a
               href={produk?.link_hubungi_wa || ""}
               target="_blank"
-              className="bg-gold text-white py-3 px-8 rounded-lg text-lg hover:bg-opacity-80 transition duration-300 ease-in-out"
+              className="bg-gold text-white py-3 px-8 rounded-full text-lg hover:bg-gold/80 transition duration-300 ease-in-out shadow-[var(--shadow-elevated)]"
             >
               Hubungi Sekarang
             </a>
@@ -103,7 +104,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         {/* Produk Terkait */}
         <div className="mt-12">
           <h2 className="text-xl lg:text-2xl font-semibold text-white mb-6">
-            <span className="text-gold">Rekomendasi</span> untuk anda
+            <span className="heading-gradient">Rekomendasi</span> untuk anda
           </h2>
           {listProdukRekomendasi.length > 0 ? (
             <SwiperProduk
@@ -122,6 +123,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
               Belum ada rekomendasi untuk dekorasi ini.
             </p>
           )}
+        </div>
         </div>
       </div>
     </>

@@ -14,9 +14,11 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-dark-gray-200 p-6 rounded-lg shadow-md mb-8"
+      className="glass-panel p-6 rounded-xl mb-8 border border-white/10"
     >
-      <h2 className="text-xl text-white mb-4">Filter Dekorasi</h2>
+      <h2 className="text-xl text-white mb-4">
+        <span className="heading-gradient">Filter</span> Dekorasi
+      </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
@@ -29,7 +31,7 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
             id="nama"
             defaultValue={filter.nama}
             placeholder="Masukkan nama dekorasi"
-            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
           />
         </div>
 
@@ -41,7 +43,7 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
             name="kategori"
             id="kategori"
             defaultValue={filter.kategori!}
-            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
           >
             <option value="">Semua Kategori</option>
             {listKategori &&
@@ -64,13 +66,13 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
               name="harga_min"
               placeholder="Minimal"
               defaultValue={filter.harga_min!}
-              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
             <InputRupiah
               name="harga_max"
               placeholder="Maksimal"
               defaultValue={filter.harga_max!}
-              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-dark-gray-400 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
           </div>
         </div>
@@ -78,7 +80,7 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
 
       <button
         type="submit"
-        className="mt-6 w-full bg-gold text-white py-2 rounded-lg font-bold hover:bg-gold/80 transition duration-300 cursor-pointer"
+        className="mt-6 w-full bg-gold text-white py-2 rounded-full font-bold hover:bg-gold/80 transition duration-300 cursor-pointer shadow-[var(--shadow-elevated)]"
       >
         Terapkan Filter
       </button>
