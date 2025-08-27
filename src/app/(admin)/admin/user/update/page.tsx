@@ -1,7 +1,7 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import UserForm from "@/features/admin/user/components/UserForm";
-import UserService from "@/services/UserService";
+import UserService from "@features/admin/user/api/user.service";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 

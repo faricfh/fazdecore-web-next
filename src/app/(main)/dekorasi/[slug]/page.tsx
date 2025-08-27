@@ -1,6 +1,6 @@
 import ShareButtons from "@/components/common/ShareButtons";
 import SwiperProduk from "@/components/widget/SwiperProduk";
-import ProdukService from "@/services/ProdukService";
+import ProdukService from "@features/admin/produk/api/produk.service";
 import { formatRupiah } from "@/utils/currency";
 import { Metadata } from "next";
 import Image from "next/image";

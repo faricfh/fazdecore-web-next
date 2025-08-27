@@ -1,4 +1,4 @@
-import ProdukService from "@/services/ProdukService";
+import ProdukService from "@features/admin/produk/api/produk.service";
 import SwiperProduk from "../widget/SwiperProduk";
 
 export default async function SliderProdukPopuler() {

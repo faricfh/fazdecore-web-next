@@ -1,7 +1,7 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import KategoriForm from "@/features/admin/kategori/components/KategoriForm";
-import KategoriService from "@/services/KategoriService";
+import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 

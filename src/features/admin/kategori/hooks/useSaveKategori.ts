@@ -1,7 +1,7 @@
 import { KategoriError, KategoriErrorsMessage } from "../types";
 import { useFlashStore } from "@/stores/useFlashStore";
 import { useMutation } from "@tanstack/react-query";
-import KategoriService from "@/services/KategoriService";
+import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { ROUTES } from "@/constants/routes";
 import { AppError } from "@/types/app";
 import { mapValidationErrors } from "@/utils/validation";

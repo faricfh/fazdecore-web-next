@@ -1,5 +1,5 @@
 import KategoriItem from "@/components/common/KategoriItem";
-import KategoriService from "@/services/KategoriService";
+import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

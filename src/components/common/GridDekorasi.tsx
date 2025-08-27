@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Pagination } from "../ui/Pagination";
 import { Produk } from "@/types/produk";
 import ProdukItem from "./ProdukItem";
-import ProdukService from "@/services/ProdukService";
+import ProdukService from "@features/admin/produk/api/produk.service";
 import ProdukItemSkeleton from "./ProdukItemSkeleton";
 import { useProdukFilter } from "@/hooks/useProdukFilter";
 

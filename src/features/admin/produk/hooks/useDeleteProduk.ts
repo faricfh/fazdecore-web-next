@@ -1,4 +1,4 @@
-import ProdukService from "@/services/ProdukService";
+import ProdukService from "@features/admin/produk/api/produk.service";
 import { AppError } from "@/types/app";
 import { useMutation } from "@tanstack/react-query";
 import { ProdukError } from "../types";

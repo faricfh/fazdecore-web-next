@@ -1,7 +1,7 @@
 import FilterDekorasi from "@/components/common/FilterDekorasi";
 import GridDekorasi from "@/components/common/GridDekorasi";
 import { ProdukFilterProvider } from "@/hooks/useProdukFilter";
-import KategoriService from "@/services/KategoriService";
+import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 import { Suspense } from "react";
 

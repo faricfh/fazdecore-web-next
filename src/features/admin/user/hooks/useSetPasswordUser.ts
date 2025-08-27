@@ -1,6 +1,6 @@
 import { useFlashStore } from "@/stores/useFlashStore";
 import { useMutation } from "@tanstack/react-query";
-import UserService from "@/services/UserService";
+import UserService from "@features/admin/user/api/user.service";
 import { AppError } from "@/types/app";
 import { User } from "@/types/user";
 import { ValidationError } from "@/types/validation";

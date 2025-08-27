@@ -1,7 +1,7 @@
 import { GaleriError, GaleriErrorsMessage } from "../types";
 import { useFlashStore } from "@/stores/useFlashStore";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import GaleriService from "@/services/GaleriService";
+import GaleriService from "@features/admin/galeri/api/galeri.service";
 // import { ROUTES } from "@/constants/routes";
 import { AppError } from "@/types/app";
 import { mapValidationErrors } from "@/utils/validation";

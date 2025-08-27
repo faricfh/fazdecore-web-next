@@ -1,4 +1,4 @@
-import GaleriService from "@/services/GaleriService";
+import GaleriService from "@features/admin/galeri/api/galeri.service";
 import GridGaleri from "../common/GridGaleri";
 
 export default async function GaleriSection() {

@@ -1,4 +1,4 @@
-import GaleriService from "@/services/GaleriService";
+import GaleriService from "@features/admin/galeri/api/galeri.service";
 import { useQuery } from "@tanstack/react-query";
 
 export default function useFetchGaleri(page: number = 1, perPage: number = 10) {

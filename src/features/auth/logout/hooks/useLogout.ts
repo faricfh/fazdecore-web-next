@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import AuthService from "@/services/AuthService";
+import AuthService from "@features/auth/api/auth.service";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
 import { AuthLogoutError } from "@/types/auth";

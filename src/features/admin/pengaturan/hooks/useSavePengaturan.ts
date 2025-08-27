@@ -1,6 +1,6 @@
 import { useFlashStore } from "@/stores/useFlashStore";
 import { useMutation } from "@tanstack/react-query";
-import PengaturanService from "@/services/PengaturanService";
+import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import { AppError } from "@/types/app";
 import { Pengaturan } from "@/types/pengaturan";
 import { ValidationError } from "@/types/validation";

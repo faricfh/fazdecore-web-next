@@ -1,4 +1,4 @@
-import PengaturanService from "@/services/PengaturanService";
+import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import Link from "next/link";
 import FacebookIcon from "../icons/FacebookIcon";
 import InstagramIcon from "../icons/InstagramIcon";

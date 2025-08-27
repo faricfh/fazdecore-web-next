@@ -1,0 +1,81 @@
+import apiClient from "@/lib/apiClient";
+import { ApiResponse } from "@/types/api";
+import { Kategori, KategoriFilter } from "@/types/kategori";
+import { AxiosError } from "axios";
+import { TokenService } from "@shared/auth/token.service";
+import { StatusCode } from "@/constants/statusCodes";
+
+export default class KategoriService {
+  static token: string = "";
+
+  static async ensureToken() {
+    if (!this.token) {
+      this.token = await TokenService.getToken();
+    }
+  }
+
+  static async getListKategori(
+    filter: KategoriFilter
+  ): Promise<ApiResponse<Kategori[]>> {
+    const queryParams = new URLSearchParams();
+
+    if (filter.page != null) queryParams.append("page", String(filter.page));
+    if (filter.perPage != null)
+      queryParams.append("perPage", String(filter.perPage));
+    if (filter.nama != null) queryParams.append("nama", filter.nama);
+
+    const queryString = queryParams.toString();
+    const url = `${process.env.baseUrl}/api/kategori${
+      queryString ? `?${queryString}` : ""
+    }`;
+
+    return apiClient.get<Kategori[]>(url);
+  }
+
+  static async getAllKategori(): Promise<Kategori[]> {
+    const url = `${process.env.baseUrl}/api/kategori/all`;
+    const { data } = await apiClient.get<Kategori[]>(url);
+    return data;
+  }
+
+  static async getDetailKategori(id: number): Promise<Kategori | null> {
+    try {
+      const url = `${process.env.baseUrl}/api/kategori/view/${id}`;
+      const { data } = await apiClient.get<Kategori>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == StatusCode.NOT_FOUND) return null;
+      throw error;
+    }
+  }
+
+  static async save(body: FormData): Promise<Kategori> {
+    const id = body.get("id");
+    const url = id
+      ? `${process.env.baseUrl}/api/kategori/update/${id}`
+      : `${process.env.baseUrl}/api/kategori/create`;
+
+    await this.ensureToken();
+
+    const { data } = await apiClient.post<Kategori>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+
+    return data;
+  }
+
+  static async delete(id: number): Promise<Kategori> {
+    const url = `${process.env.baseUrl}/api/kategori/delete/${id}`;
+    await this.ensureToken();
+    const { data } = await apiClient.delete<Kategori>(url, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+    return data;
+  }
+}
+
