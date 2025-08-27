@@ -35,7 +35,7 @@ export default function GridGaleri({ listGaleri }: GridGaleriProps) {
           href={galeri.url_gambar!}
           data-fancybox="gallery"
           data-caption={`Gambar ${index + 1}`}
-          className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300"
+          className="relative group overflow-hidden rounded-xl transition duration-300 border border-white/10 hover:border-gold/60"
         >
           <Image
             width={350}

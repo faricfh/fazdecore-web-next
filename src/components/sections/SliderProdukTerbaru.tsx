@@ -7,15 +7,15 @@ export default async function SliderProdukTerbaru() {
   });
 
   return (
-    <div className="px-6 lg:px-12 py-10">
-      <div className="flex flex-col lg:flex-row items-start">
+    <div className="py-12">
+      <div className="container-section flex flex-col lg:flex-row items-start">
         {/* Bagian Judul dan Deskripsi */}
         <div className="lg:w-1/3 mb-8 lg:mb-0">
           <h2 className="text-3xl lg:text-4xl font-semibold mb-2">
-            <span className="text-gold">Dekorasi</span>{" "}
+            <span className="heading-gradient">Dekorasi</span>{" "}
             <span className="text-white">Terbaru</span>
           </h2>
-          <div className="w-1/2 lg:w-1/4 border-t-2 border-gold mb-4"></div>
+          <div className="w-24 h-[2px] bg-gold/80 mb-4 rounded-full"></div>
           <p className="text-sm text-light-gray lg:text-base">
             Jelajahi pilihan dekorasi terbaru yang baru saja kami tambahkan ke
             dalam koleksi FazDecore. Pilih dari rangkaian dekorasi terkini untuk

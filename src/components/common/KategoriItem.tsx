@@ -10,18 +10,19 @@ export default function KategoriItem({ kategori }: KategoriItemProps) {
   return (
     <Link
       href={`/dekorasi?kategori=${kategori.slug}`}
-      className="relative group rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02] aspect-6/5"
+      aria-label={`Lihat kategori ${kategori.nama}`}
+      className="relative group rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.02] aspect-6/5 border border-white/10"
     >
       <Image
         fill
         src={kategori.url_gambar!}
         alt={kategori.nama!}
-        className="w-full h-72 object-cover transition-opacity duration-300 group-hover:opacity-85"
+        className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
       <div className="absolute bottom-0 w-full p-4">
-        <div className="bg-black/40 backdrop-blur-sm rounded-md p-2">
-          <h4 className="text-white text-lg lg:text-xl font-semibold text-center drop-shadow-md">
+        <div className="bg-black/35 backdrop-blur-sm rounded-md p-2 border border-white/10">
+          <h4 className="text-white text-lg lg:text-xl font-semibold text-center drop-shadow">
             {kategori.nama}
           </h4>
         </div>

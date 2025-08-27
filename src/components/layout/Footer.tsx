@@ -10,8 +10,8 @@ export default async function Footer() {
     await PengaturanService.getDetailPengaturanAll();
 
   return (
-    <footer className="text-white mt-auto">
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start mx-auto p-6 lg:p-12">
+    <footer className="text-white mt-auto border-t border-white/10">
+      <div className="container-section flex flex-col lg:flex-row lg:justify-between lg:items-start py-10">
         {/* Logo dan Deskripsi */}
         <div className="flex flex-col items-start mb-8 lg:mb-0">
           <Image
@@ -22,7 +22,7 @@ export default async function Footer() {
             className="mb-4"
           />
           <h1 className="text-2xl font-bold text-gold mb-2">FazDecore</h1>
-          <p className="ext-center lg:text-left lg:max-w-lg">
+          <p className="ext-center lg:text-left lg:max-w-lg text-gray-300">
             {pengaturan?.deskripsi}
           </p>
         </div>
@@ -32,7 +32,7 @@ export default async function Footer() {
           {/* Navigasi Footer */}
           <div className="mb-8 lg:mb-0">
             <h4 className="text-lg font-semibold text-gold mb-4">Navigasi</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-gray-300">
               <li>
                 <Link href={"/"} className="hover:text-gold">
                   Beranda
@@ -63,7 +63,7 @@ export default async function Footer() {
                 pengaturan?.no_whatsapp || ""
               }?text=Halo%20Fazdecore%2C%20saya%20tertarik%20dengan%20dekorasi%20yang%20Anda%20tawarkan.%20Mohon%20informasi%20lebih%20lanjut%20mengenai%20pemesanan...`}
             ></input>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-gray-300">
               <li>{pengaturan?.alamat}</li>
               <li>
                 Email:{" "}
@@ -106,7 +106,7 @@ export default async function Footer() {
       </div>
 
       {/* Hak Cipta */}
-      <div className="border-t border-light-gray p-4 text-center">
+      <div className="border-t border-white/10 p-4 text-center">
         <p className="text-sm text-white">
           &copy; {new Date().getFullYear()} FazDecore. All rights reserved.
         </p>

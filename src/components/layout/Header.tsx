@@ -14,8 +14,10 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-dark-gray transition-shadow duration-300 ${
-        isScrolled ? "shadow-lg" : ""
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        isScrolled
+          ? "backdrop-blur-md bg-dark-gray/75 border-b border-white/10"
+          : "bg-dark-gray/60 backdrop-blur-sm"
       }`}
     >
       <nav className="px-6 lg:px-12 py-3 text-gold">
@@ -34,7 +36,7 @@ export default function Header() {
           </Link>
           <div className="flex items-center lg:order-2">
             <HubungiButton
-              className="text-white bg-gold hover:bg-gold/80 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 duration-300 focus:outline-none cursor-pointer"
+              className="text-white bg-gold hover:bg-gold/80 font-medium rounded-full text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 duration-300 focus:outline-none cursor-pointer shadow-[var(--shadow-elevated)]"
             >
               Hubungi
             </HubungiButton>
