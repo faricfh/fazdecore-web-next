@@ -46,7 +46,7 @@ export default async function HeroSection() {
       </div>
 
       {/* Text and Button */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/40 via-black/20 to-black/40" aria-hidden></div>
+      <div className="absolute inset-0 z-10" aria-hidden></div>
       <div className="relative z-20 text-center px-6 lg:px-12 py-14 lg:py-0 max-w-5xl mx-auto">
         <h1
           className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight"
