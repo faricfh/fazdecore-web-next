@@ -30,8 +30,8 @@ export default function SwiperProduk({
     640: { slidesPerView: 2 },
     1024: { slidesPerView: 3 },
   },
-  classNameSwiper = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3",
-  classNameSkeleton = "grid grid-cols-1 sm:grid-cols-2 grid-rows-1 lg:grid-cols-3 gap-5",
+  classNameSwiper = "w-full",
+  classNameSkeleton = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
 }: SwiperProdukProps) {
   const [isMounted, setIsMounted] = useState(false);
 
@@ -60,7 +60,7 @@ export default function SwiperProduk({
       }}
       modules={[Pagination, Navigation]}
       className={classNameSwiper}
-      style={{ display: "grid" }}
+      style={{}}
     >
       {listProduk &&
         listProduk.map((produk, index) => {

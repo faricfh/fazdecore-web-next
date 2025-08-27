@@ -12,7 +12,7 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
     <Link
       href={`/dekorasi/${produk.slug}`}
       aria-label={`Lihat detail dekorasi ${produk.nama}`}
-      className="relative rounded-xl overflow-hidden group cursor-pointer border border-white/10 transition duration-300 hover:-translate-y-1"
+      className="block relative rounded-xl overflow-hidden group cursor-pointer border border-white/10 transition duration-300 hover:-translate-y-1"
     >
       {/* Gambar Produk */}
       <div className="relative w-full aspect-[3/4] overflow-hidden">
