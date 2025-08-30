@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Auth-only theme tokens. Do not modify globals.css */
+:root {
+  --background: #ffffff;
+  --foreground: #101828; /* gray-900 */
+
+  /* Map primary to brand color */
+  --primary: #465fff; /* brand-500 */
+  --primary-foreground: #ffffff;
+
+  /* Secondary & accent (subtle background) */
+  --secondary: #ecf3ff; /* brand-50 */
+  --secondary-foreground: #252dae; /* brand-800 */
+  --accent: #ecf3ff;
+  --accent-foreground: #252dae;
+
+  /* Muted (template compatible) */
+  --muted: #f2f4f7; /* gray-100 */
+  --muted-foreground: #667085; /* gray-500 */
+
+  /* Form & borders */
+  --border: #e4e7ec; /* gray-200 */
+  --input: #e4e7ec; /* gray-200 */
+  --ring: #465fff; /* focus ring aligns to primary */
+
+  /* Feedback */
+  --destructive: #f04438; /* error-500 */
+}
+
+.dark {
+  --background: #0c111d; /* gray-950 */
+  --foreground: #f9fafb; /* gray-50 */
+
+  --primary: #dde9ff; /* brand-100 for contrast */
+  --primary-foreground: #161950; /* brand-950 */
+
+  --secondary: #262e89; /* brand-900 */
+  --secondary-foreground: #dde9ff;
+  --accent: #161950; /* brand-950 */
+  --accent-foreground: #dde9ff;
+
+  --muted: #1d2939; /* gray-800 */
+  --muted-foreground: #98a2b3; /* gray-400 */
+
+  --border: #1f2937; /* approx gray-800 */
+  --input: #1f2937; /* darker input */
+  --ring: #9cb9ff; /* brand-300 */
+
+  --destructive: #d92d20; /* error-600 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}

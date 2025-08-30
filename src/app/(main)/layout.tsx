@@ -1,3 +1,5 @@
+import '@/styles/main.css'
+
 import AppLayout from "@/layouts/AppLayout";
 import Script from "next/script";
 

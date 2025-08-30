@@ -1,50 +1,42 @@
-import '@/styles/tailadmin.css'
+import '@/styles/shadcn/index.css'
 
-import GridShape from "@/components/common/GridShape";
-// import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
-
-import { ThemeProvider } from "@/context/ThemeContext";
-import Image from "next/image";
 import React from "react";
-import ProgressBar from '@/components/common/ProgressBar';
 
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className="relative p-6 bg-white z-1 dark:bg-gray-900 sm:p-0">
-        <ThemeProvider>
-          <div className="relative flex lg:flex-row w-full h-screen justify-center flex-col  dark:bg-gray-900 sm:p-0">
-            {children}
-            <div className="lg:w-1/2 w-full h-full bg-brand-950 dark:bg-white/5 lg:grid items-center hidden">
-              <div className="relative items-center justify-center  flex z-1">
-                {/* <!-- ===== Common Grid Shape Start ===== --> */}
-                <GridShape />
-                <div className="flex flex-col items-center max-w-xs">
-                  <div className="block mb-4">
-                    <Image
-                      width={231}
-                      height={48}
-                      src="./images/logo/logo.svg"
-                      alt="Logo"
-                    />
-                  </div>
-                  <p className="text-center text-gray-400 dark:text-white/60">
-                    Kelola pesanan dekorasi dengan cara yang simpel dan cepat.
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* <div className="fixed bottom-6 right-6 z-50 hidden sm:block">
-              <ThemeTogglerTwo />
-            </div> */}
-          </div>
-        </ThemeProvider>
-        <ProgressBar color="#465fff" />
+    <div className="relative container grid h-svh flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
+      <div className="bg-muted relative hidden h-full flex-col p-10 text-white lg:flex dark:border-e">
+        <div className="absolute inset-0 bg-zinc-900" />
+        <div className="relative z-20 flex items-center text-lg font-medium">
+          {/* <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="me-2 h-6 w-6"
+          >
+            <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+          </svg>
+          Shadcn Auth */}
+        </div>
+
+        <img
+          src="/images/logo.png"
+          className="relative m-auto"
+          width={220}
+          height={60}
+          alt="FazDecore"
+        />
+
+        <div className="relative z-20 mt-auto space-y-2">
+          <p className="text-lg">“Kelola dekorasi dengan cepat dan simpel.”</p>
+          <footer className="text-sm">FazDecore</footer>
+        </div>
       </div>
-    </>
+      <div className="lg:p-8">{children}</div>
+    </div>
   );
 }
