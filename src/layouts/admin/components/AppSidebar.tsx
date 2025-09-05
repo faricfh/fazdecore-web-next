@@ -3,19 +3,17 @@
 import * as React from "react"
 import {
   AudioWaveform,
-  BookOpen,
-  Bot,
   Command,
-  Frame,
   GalleryVerticalEnd,
-  Map,
-  PieChart,
-  Settings2,
-  SquareTerminal,
+  Images,
+  LayoutDashboard,
+  Package,
+  Settings,
+  Tags,
+  Users,
 } from "lucide-react"
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
-import { NavProjects } from "@/layouts/admin/components/NavProjects"
 import { NavUser } from "@/layouts/admin/components/NavUser"
 import { TeamSwitcher } from "@/layouts/admin/components/TeamSwitcher"
 import {
@@ -25,8 +23,8 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/Sidebar"
+import { ROUTES } from "@/constants/routes"
 
-// This is sample data.
 const data = {
   user: {
     name: "shadcn",
@@ -52,106 +50,36 @@ const data = {
   ],
   navMain: [
     {
-      title: "Playground",
-      url: "#",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "History",
-          url: "#",
-        },
-        {
-          title: "Starred",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
-      ],
+      name: "Dashboard",
+      url: ROUTES.ADMIN.DASHBOARD,
+      icon: LayoutDashboard,
     },
     {
-      title: "Models",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
+      name: "Produk",
+      url: ROUTES.ADMIN.PRODUK,
+      icon: Package,
     },
     {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
+      name: "Kategori",
+      url: ROUTES.ADMIN.KATEGORI,
+      icon: Tags,
     },
     {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
+      name: "Galeri",
+      url: ROUTES.ADMIN.GALERI,
+      icon: Images,
     },
   ],
   projects: [
     {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
+      name: "Pengaturan",
+      url: ROUTES.ADMIN.PENGATURAN,
+      icon: Settings,
     },
     {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
+      name: "User",
+      url: ROUTES.ADMIN.USER,
+      icon: Users,
     },
   ],
 }
@@ -163,8 +91,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <TeamSwitcher teams={data.teams} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        <NavMain title="Menu Utama" items={data.navMain} />
+        <NavMain title="Menu Lainnya" items={data.projects} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
