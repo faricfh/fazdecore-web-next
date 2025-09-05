@@ -47,9 +47,8 @@ export function LoginForm({
     try {
       await loginProcess(formData);
       router.replace(ROUTES.ADMIN.DASHBOARD);
-    } catch {
-      // Errors already pushed to form by useLogin.onError via handleFormError
-      // Avoid rethrow to prevent unhandled rejection UI error
+    } catch (e) {
+      console.log(e)
     }
   };
 
@@ -106,8 +105,10 @@ export function LoginForm({
                 />
                 <div className="flex flex-col gap-3">
                   <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                    {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-                    {form.formState.isSubmitting ? "Memproses..." : "Masuk"}
+                    {form.formState.isSubmitting || form.formState.isSubmitSuccessful ? <Loader2Icon className="animate-spin" /> : null}
+                    {form.formState.isSubmitting ? "Memproses..." : null}
+                    {form.formState.isSubmitSuccessful ? "Mengalihkan..." : null}
+                    {!form.formState.isSubmitting && !form.formState.isSubmitSuccessful ? "Masuk" : null}
                   </Button>
                 </div>
               </div>
