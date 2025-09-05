@@ -3,12 +3,14 @@ import '@/styles/shadcn/main.css'
 
 import React from "react";
 
-export default function MainLayout({
+export default function Layout({
   children,
+  breadcrumbs,
 }: {
   children: React.ReactNode;
+  breadcrumbs: React.ReactNode;
 }) {
   return (
-    <AdminLayout>{children}</AdminLayout>
+    <AdminLayout breadcrumbs={breadcrumbs}>{children}</AdminLayout>
   );
 }
