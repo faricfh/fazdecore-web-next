@@ -3,7 +3,7 @@ import AuthService from "@features/auth/api/auth.service";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
 import { AuthLogin, AuthLoginError } from "@/types/auth";
-import { StatusCode } from "@/constants/statusCodes";
+// import { StatusCode } from "@/constants/statusCodes";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 

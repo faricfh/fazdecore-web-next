@@ -18,6 +18,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 
+type LoginFormValues = { username: string; password: string; root?: string };
+
 export function LoginForm({
   className,
   ...props
@@ -30,8 +32,8 @@ export function LoginForm({
     // setIsChecked,
   } = useLoginForm();
 
-  const form = useForm<{ username: string; password: string }>({
-    defaultValues: { username: "", password: "" },
+  const form = useForm<LoginFormValues>({
+    defaultValues: { username: "", password: "", root: "" },
     mode: "onSubmit",
   });
 
@@ -45,7 +47,7 @@ export function LoginForm({
     try {
       await loginProcess(formData);
       router.replace(ROUTES.ADMIN.DASHBOARD);
-    } catch (_) {
+    } catch {
       // Errors already pushed to form by useLogin.onError via handleFormError
       // Avoid rethrow to prevent unhandled rejection UI error
     }
@@ -65,6 +67,17 @@ export function LoginForm({
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <div className="flex flex-col gap-6">
+                {form.formState.errors.root ? (
+                  <FormField
+                    control={form.control}
+                    name="root"
+                    render={() => (
+                      <FormItem>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                ) : null}
                 <FormField
                   control={form.control}
                   name="username"
