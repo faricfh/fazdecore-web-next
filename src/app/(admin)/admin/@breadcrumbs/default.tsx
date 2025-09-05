@@ -11,7 +11,7 @@ export default function Default() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem className="hidden md:block">
-          <BreadcrumbPage>Admin</BreadcrumbPage>
+          <BreadcrumbPage>Home</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

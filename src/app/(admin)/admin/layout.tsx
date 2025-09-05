@@ -1,5 +1,6 @@
 import AdminLayout from '@/layouts/admin/AdminLayout';
 import '@/styles/shadcn/main.css'
+import NextTopLoader from 'nextjs-toploader';
 
 import React from "react";
 
@@ -11,6 +12,9 @@ export default function Layout({
   breadcrumbs: React.ReactNode;
 }) {
   return (
-    <AdminLayout breadcrumbs={breadcrumbs}>{children}</AdminLayout>
+    <AdminLayout breadcrumbs={breadcrumbs}>
+      <NextTopLoader showSpinner={false} color='var(--primary)' />
+      {children}
+    </AdminLayout>
   );
 }
