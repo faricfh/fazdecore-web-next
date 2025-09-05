@@ -15,6 +15,8 @@ import { useForm } from "react-hook-form";
 import { useLoginForm } from "../hooks/useLoginForm";
 import { Loader2Icon } from "lucide-react";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants/routes";
 
 export function LoginForm({
   className,
@@ -26,8 +28,6 @@ export function LoginForm({
     // setShowPassword,
     // isChecked,
     // setIsChecked,
-    isRedirecting,
-    setIsRedirecting,
   } = useLoginForm();
 
   const form = useForm<{ username: string; password: string }>({
@@ -35,16 +35,20 @@ export function LoginForm({
     mode: "onSubmit",
   });
 
-  const { isPending, mutate: loginProcess } = useLogin(
-    form,
-    setIsRedirecting
-  );
+  const router = useRouter();
+  const { mutateAsync: loginProcess } = useLogin(form);
 
-  const onSubmit = (values: { username: string; password: string }) => {
+  const onSubmit = async (values: { username: string; password: string }) => {
     const formData = new FormData();
     formData.append("username", values.username);
     formData.append("password", values.password);
-    loginProcess(formData);
+    try {
+      await loginProcess(formData);
+      router.replace(ROUTES.ADMIN.DASHBOARD);
+    } catch (_) {
+      // Errors already pushed to form by useLogin.onError via handleFormError
+      // Avoid rethrow to prevent unhandled rejection UI error
+    }
   };
 
 
@@ -88,9 +92,9 @@ export function LoginForm({
                   )}
                 />
                 <div className="flex flex-col gap-3">
-                  <Button type="submit" className="w-full" disabled={isPending || isRedirecting}>
-                    {isRedirecting || isPending ? <Loader2Icon className="animate-spin" /> : null}
-                    {isRedirecting ? "Mengalihkan..." : isPending ? "Memproses..." : "Masuk"}
+                  <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                    {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
+                    {form.formState.isSubmitting ? "Memproses..." : "Masuk"}
                   </Button>
                 </div>
               </div>

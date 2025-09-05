@@ -1,10 +1,13 @@
 // src/lib/applyFormErrors.ts
-import { AppError } from "@/types/app";
+import type { AppError } from "@/types/app";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 
-export function applyFormErrors<TFieldValues extends FieldValues>(
+export function applyFormErrors<
+  TFieldValues extends FieldValues,
+  D extends { errors?: Partial<Record<string, string[] | null>> | undefined; message?: string | null }
+>(
   form: UseFormReturn<TFieldValues>,
-  error: AppError,
+  error: AppError<D>,
   opts?: {
     fieldMap?: Partial<Record<string, Path<TFieldValues>>>;
     rootKey?: "root" | Path<TFieldValues>;
@@ -22,8 +25,8 @@ export function applyFormErrors<TFieldValues extends FieldValues>(
 
   // 1. Laravel validation errors (422)
   if (status === 422 && data?.errors) {
-    Object.entries(data.errors).forEach(([serverField, msgs]) => {
-      const message = msgs[0] ?? "Tidak valid";
+    Object.entries(data.errors as Record<string, string[] | null>).forEach(([serverField, msgs]) => {
+      const message = Array.isArray(msgs) ? (msgs[0] ?? "Tidak valid") : "Tidak valid";
       const formField =
         (fieldMap[serverField] ?? serverField) as Path<TFieldValues>;
 
