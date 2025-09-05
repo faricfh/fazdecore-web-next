@@ -6,14 +6,14 @@ import {
   TableCell,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table-lama";
 import { EyeIcon, PencilIcon, TrashBinIcon } from "@/icons";
 import { formatRupiah } from "@/utils/currency";
 import Image from "next/image";
 import Link from "next/link";
 import useFetchProduk from "../hooks/useFetchProduk";
 import useDeleteProduk from "../hooks/useDeleteProduk";
-import Pagination from "@/components/ui/table/Pagination";
+import Pagination from "@/components/ui/table-lama/Pagination";
 import { useState } from "react";
 
 export default function ProdukTableList() {

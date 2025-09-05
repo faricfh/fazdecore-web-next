@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { TrashBinIcon } from "@/icons";
 import useFetchGaleri from "../hooks/useFetchGaleri";
-import Pagination from "@/components/ui/table/Pagination";
+import Pagination from "@/components/ui/table-lama/Pagination";
 import useDeleteGaleri from "../hooks/useDeleteGaleri";
 
 export default function GaleriGridList() {

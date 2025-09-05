@@ -6,8 +6,8 @@ import {
   TableCell,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import Pagination from "@/components/ui/table/Pagination";
+} from "@/components/ui/table-lama";
+import Pagination from "@/components/ui/table-lama/Pagination";
 import { useState } from "react";
 import useFetchUser from "../hooks/useFetchUser";
 import { LockIcon, PencilIcon, TrashBinIcon } from "@/icons";
