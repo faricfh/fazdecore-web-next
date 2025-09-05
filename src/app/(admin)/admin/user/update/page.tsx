@@ -1,4 +1,3 @@
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import UserForm from "@/features/admin/user/components/UserForm";
 import UserService from "@features/admin/user/api/user.service";
@@ -24,7 +23,6 @@ export default async function Update({ searchParams }: UpdateProps) {
 
   return (
     <>
-      <PageBreadcrumb pageTitle="Edit User" />
       <FlashAlert />
       <UserForm user={user} />
     </>

@@ -1,5 +1,4 @@
 import ComponentCard from "@/components/common/ComponentCard";
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import Button from "@/components/ui/button/Button";
 import { ROUTES } from "@/constants/routes";
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageBreadcrumb pageTitle="Daftar User" />
       <FlashAlert />
       <div className="space-y-6">
         <ComponentCard

@@ -1,4 +1,3 @@
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import UserSetPasswordForm from "@/features/admin/user/components/UserSetPasswordForm";
 import UserService from "@features/admin/user/api/user.service";
@@ -24,7 +23,6 @@ export default async function SetPassword({ searchParams }: SetPasswordProps) {
 
   return (
     <>
-      <PageBreadcrumb pageTitle="Atur Ulang Password User" />
       <FlashAlert />
       <UserSetPasswordForm user={user} />
     </>

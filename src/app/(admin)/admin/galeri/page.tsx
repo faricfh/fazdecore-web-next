@@ -1,4 +1,3 @@
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ComponentCard from "@/components/common/ComponentCard";
 import GaleriForm from "@/features/admin/galeri/components/GaleriForm";
@@ -12,7 +11,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageBreadcrumb pageTitle="Galeri" />
       <FlashAlert />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Form di sebelah kiri */}

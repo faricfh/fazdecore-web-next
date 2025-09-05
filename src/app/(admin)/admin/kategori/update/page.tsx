@@ -1,4 +1,3 @@
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
 import KategoriForm from "@/features/admin/kategori/components/KategoriForm";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
@@ -24,7 +23,6 @@ export default async function Update({ searchParams }: UpdateProps) {
 
   return (
     <>
-      <PageBreadcrumb pageTitle="Edit Kategori" />
       <FlashAlert />
       <KategoriForm kategori={kategori} />
     </>
