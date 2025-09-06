@@ -1,10 +1,6 @@
-import { Button } from "@/components/ui/Button";
-import { ROUTES } from "@/constants/routes";
 import ProdukTableList from "@/features/admin/produk/components/ProdukTableList";
 import ProdukService from "@features/admin/produk/api/produk.service";
-import { Plus } from "lucide-react";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Daftar Produk",
@@ -37,14 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <h2 className="text-2xl font-bold tracking-tight">Produk</h2>
             <p className="text-muted-foreground">Berikut daftar produk dekorasi yang sudah ditambahkan ke katalog.</p>
           </div>
-          <div>
-            <Button asChild>
-              <Link href={ROUTES.ADMIN.PRODUK_CREATE}>
-                Tambah
-                <Plus />
-              </Link>
-            </Button>
-          </div>
+          <div />
         </div>
         <ProdukTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
       </div>

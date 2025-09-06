@@ -9,6 +9,8 @@ import { Produk } from "@/types/produk";
 import DeleteProdukButton from "./DeleteProdukButton";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
 import ProdukTableSearch from "./ProdukTableSearch";
+import CreateProdukDialogButton from "./CreateProdukDialogButton";
+import EditProdukDialogButton from "./EditProdukDialogButton";
 
 type Props = {
   data: Produk[];
@@ -53,9 +55,7 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
       className: "w-[200px]",
       render: (p) => (
         <div className="flex items-center gap-2">
-          <Link href={`/admin/produk/update?id=${p.id}`}>
-            <span className="underline text-primary">Ubah</span>
-          </Link>
+          {p ? <EditProdukDialogButton produk={p} /> : null}
           <Link href={`/dekorasi/${p.slug}`} target="_blank">
             <span className="underline">Lihat</span>
           </Link>
@@ -69,6 +69,7 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
     <div className="w-full space-y-4">
       <div className="flex items-center justify-between gap-2">
         <ProdukTableSearch queryKeys={{ page: "page", search: "q" }} placeholder="Cari nama produk..." />
+        <CreateProdukDialogButton />
       </div>
 
       <DataTable

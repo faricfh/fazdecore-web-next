@@ -1,6 +1,17 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/AlertDialog";
 import useDeleteProduk from "@/features/admin/produk/hooks/useDeleteProduk";
 import { useRouter } from "next/navigation";
 
@@ -12,16 +23,28 @@ export default function DeleteProdukButton({ id }: Props) {
     router.refresh();
   });
 
-  const onDelete = () => {
-    const confirmDelete = window.confirm("Apakah Anda yakin ingin menghapus data ini?");
-    if (!confirmDelete) return;
-    mutate(id);
-  };
-
   return (
-    <Button variant="destructive" size="icon" onClick={onDelete} disabled={isPending}>
-      Hapus
-    </Button>
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive" size="icon" disabled={isPending}>
+          Hapus
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Hapus Produk?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Tindakan ini tidak dapat dibatalkan. Data produk akan dihapus secara permanen.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Batal</AlertDialogCancel>
+          <AlertDialogAction onClick={() => mutate(id)} disabled={isPending}>
+            {isPending ? "Menghapus..." : "Hapus"}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 
