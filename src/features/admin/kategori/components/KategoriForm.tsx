@@ -4,8 +4,7 @@ import ComponentCard from "@/components/common/ComponentCard";
 import FileInput from "@/components/form/input/FileInput";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
-import Button from "@/components/ui/button/Button";
-import { ROUTES } from "@/constants/routes";
+import { Button } from "@/components/ui/Button";
 import useKategoriForm from "../hooks/useKategoriForm";
 import useSaveKategori from "../hooks/useSaveKategori";
 import { FormEvent } from "react";
@@ -64,17 +63,17 @@ export default function KategoriForm({ kategori }: KategoriFormProps) {
           <Button
             type="submit"
             size="sm"
-            variant="primary"
             disabled={isPending}
           >
             {isPending ? "Menyimpan..." : "Simpan"}
           </Button>
           <Button
-            href={ROUTES.ADMIN.KATEGORI}
+            // href={ROUTES.ADMIN.KATEGORI}
             type="submit"
             size="sm"
             variant="outline"
             disabled={isPending}
+            // asChild
           >
             Kembali
           </Button>

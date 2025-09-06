@@ -1,9 +1,6 @@
 import ComponentCard from "@/components/common/ComponentCard";
 import FlashAlert from "@/components/ui/alert/FlashAlert";
-import Button from "@/components/ui/button/Button";
-import { ROUTES } from "@/constants/routes";
 import KategoriTableList from "@/features/admin/kategori/components/KategoriTableList";
-import { PlusIcon } from "@/icons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,16 +13,7 @@ export default function Page() {
       <FlashAlert />
       <div className="space-y-6">
         <ComponentCard
-          title={
-            <Button
-              href={ROUTES.ADMIN.KATEGORI_CREATE}
-              size="sm"
-              variant="primary"
-              startIcon={<PlusIcon />}
-            >
-              Tambah Kategori
-            </Button>
-          }
+          title={"Daftar Kategori"}
         >
           <KategoriTableList />
         </ComponentCard>

@@ -4,7 +4,7 @@ import ComponentCard from "@/components/common/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import TextArea from "@/components/form/input/TextArea";
 import Label from "@/components/form/Label";
-import Button from "@/components/ui/button/Button";
+import { Button } from "@/components/ui/Button";
 import { Pengaturan } from "@/types/pengaturan";
 import { FormEvent, useState } from "react";
 import { pengaturanSchema } from "../../galeri/validations/pengaturanSchema";
@@ -209,7 +209,6 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
         <Button
           type="submit"
           size="sm"
-          variant="primary"
           disabled={isPending}
           className="w-full sm:w-36"
         >

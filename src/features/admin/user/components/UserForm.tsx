@@ -4,8 +4,7 @@ import ComponentCard from "@/components/common/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Select from "@/components/form/Select";
-import Button from "@/components/ui/button/Button";
-import { ROUTES } from "@/constants/routes";
+import { Button } from "@/components/ui/Button";
 import { ChevronDownIcon } from "@/icons";
 import { User } from "@/types/user";
 import { FormEvent } from "react";
@@ -108,13 +107,12 @@ export default function UserForm({ user }: UserFormProps) {
           <Button
             type="submit"
             size="sm"
-            variant="primary"
             disabled={isPending}
           >
             {isPending ? "Menyimpan..." : "Simpan"}
           </Button>
           <Button
-            href={ROUTES.ADMIN.USER}
+            // href={ROUTES.ADMIN.USER}
             type="submit"
             size="sm"
             variant="outline"

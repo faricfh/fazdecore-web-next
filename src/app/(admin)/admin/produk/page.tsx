@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 import ProdukTableList from "@/features/admin/produk/components/ProdukTableList";
@@ -47,7 +46,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </Button>
           </div>
         </div>
-        <FlashAlert />
         <ProdukTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
       </div>
     </>

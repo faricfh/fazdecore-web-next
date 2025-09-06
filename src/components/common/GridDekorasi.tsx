@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Pagination } from "../ui/Pagination";
 import { Produk } from "@/types/produk";
 import ProdukItem from "./ProdukItem";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import ProdukItemSkeleton from "./ProdukItemSkeleton";
 import { useProdukFilter } from "@/hooks/useProdukFilter";
+import DataTablePagination from "../data-table/DataTablePagination";
 
 export default function GridDekorasi() {
   const { filter } = useProdukFilter();
 
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [currentPage] = useState<number>(1);
   const itemsPerPage = 8;
 
   const { data, isLoading, isError } = useQuery({
@@ -37,9 +37,9 @@ export default function GridDekorasi() {
     },
   });
 
-  const handleChangePage = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-  };
+  // const handleChangePage = (pageNumber: number) => {
+  //   setCurrentPage(pageNumber);
+  // };
 
   const listProduk = data?.data ?? [];
   const totalItems = data?.meta?.total ?? 0;
@@ -66,11 +66,11 @@ export default function GridDekorasi() {
             ))}
           </div>
 
-          <Pagination
-            totalItems={totalItems}
-            itemsPerPage={itemsPerPage}
-            currentPage={currentPage}
-            onPageChange={handleChangePage}
+          <DataTablePagination
+            total={totalItems}
+            perPage={itemsPerPage}
+            page={currentPage}
+            // onPageChange={handleChangePage}
           />
         </>
       ) : (

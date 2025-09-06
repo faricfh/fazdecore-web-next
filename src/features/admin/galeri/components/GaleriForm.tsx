@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useRef } from "react";
-import Button from "@/components/ui/button/Button";
+import { Button } from "@/components/ui/Button";
 import ComponentCard from "@/components/common/ComponentCard";
 import FileInput from "@/components/form/input/FileInput";
 import useGaleriForm from "../hooks/useGaleriForm";
@@ -47,9 +47,7 @@ export default function GaleriForm() {
           <Button
             type="submit"
             size="sm"
-            variant="primary"
             disabled={isPending}
-            fullWidth
           >
             {isPending ? "Menyimpan..." : "Simpan"}
           </Button>

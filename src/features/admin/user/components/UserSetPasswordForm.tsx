@@ -1,8 +1,7 @@
 "use client";
 
-import Button from "@/components/ui/button/Button";
+import { Button } from "@/components/ui/Button";
 import useUserSetPasswordForm from "../hooks/useUserSetPasswordForm";
-import { ROUTES } from "@/constants/routes";
 import ComponentCard from "@/components/common/ComponentCard";
 import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
@@ -63,13 +62,12 @@ export default function UserSetPasswordForm({ user }: UserSetPasswordForm) {
           <Button
             type="submit"
             size="sm"
-            variant="primary"
             disabled={isPending}
           >
             {isPending ? "Menyimpan..." : "Simpan"}
           </Button>
           <Button
-            href={ROUTES.ADMIN.USER}
+            // href={ROUTES.ADMIN.USER}
             type="submit"
             size="sm"
             variant="outline"

@@ -47,8 +47,8 @@ export function LoginForm({
     try {
       await loginProcess(formData);
       router.replace(ROUTES.ADMIN.DASHBOARD);
-    } catch (e) {
-      console.log(e)
+    } catch {
+      // console.table(e)
     }
   };
 
@@ -84,7 +84,7 @@ export function LoginForm({
                     <FormItem>
                       <FormLabel>Username</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} autoComplete="username" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -97,7 +97,7 @@ export function LoginForm({
                     <FormItem>
                       <FormLabel>Password</FormLabel>
                       <FormControl>
-                        <Input type="password" {...field} />
+                        <Input type="password" {...field} autoComplete="current-password" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

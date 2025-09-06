@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/utils/currency";
 import { SimpleColumn } from "@/components/data-table/types";
-import DataTableServer from "@/components/data-table/DataTableServer";
+import DataTable from "@/components/data-table/DataTable";
 import { Produk } from "@/types/produk";
 import DeleteProdukButton from "./DeleteProdukButton";
+import DataTableSearch from "@/components/data-table/DataTableSearch";
+import DataTablePagination from "@/components/data-table/DataTablePagination";
 
 type Props = {
   data: Produk[];
@@ -64,14 +66,24 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
   ];
 
   return (
-    <DataTableServer
-      data={data}
-      columns={columns}
-      page={page}
-      perPage={perPage}
-      total={total}
-      queryKeys={{ page: "page", perPage: "perPage", search: "q", sort: "sort", order: "order" }}
-      searchPlaceholder="Cari nama produk..."
-    />
+    <div className="w-full space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <DataTableSearch queryKeys={{ page: "page", search: "q" }} placeholder="Cari nama produk..." />
+      </div>
+
+      <DataTable
+        data={data}
+        columns={columns}
+        queryKeys={{ page: "page", perPage: "perPage", search: "q", sort: "sort", order: "order" }}
+      />
+
+      <DataTablePagination
+        page={page}
+        perPage={perPage}
+        total={total}
+        queryKeys={{ page: "page", perPage: "perPage" }}
+      />
+    </div>
+
   );
 }

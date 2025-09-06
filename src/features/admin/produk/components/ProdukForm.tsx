@@ -5,8 +5,7 @@ import FileInput from "@/components/form/input/FileInput";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Select from "@/components/form/Select";
-import Button from "@/components/ui/button/Button";
-import { ROUTES } from "@/constants/routes";
+import { Button } from "@/components/ui/Button";
 import { ChevronDownIcon } from "@/icons";
 import { Kategori } from "@/types/kategori";
 import { FormEvent } from "react";
@@ -134,13 +133,12 @@ export default function ProdukForm({ listKategori, produk }: ProdukFormProps) {
           <Button
             type="submit"
             size="sm"
-            variant="primary"
             disabled={isPending}
           >
             {isPending ? "Menyimpan..." : "Simpan"}
           </Button>
           <Button
-            href={ROUTES.ADMIN.PRODUK}
+            // href={ROUTES.ADMIN.PRODUK}
             type="submit"
             size="sm"
             variant="outline"
