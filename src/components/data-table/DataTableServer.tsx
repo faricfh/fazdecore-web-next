@@ -145,24 +145,24 @@ export default function DataTableServer<T extends object>({
                 return (
                   <TableHead
                     key={idx}
-                    className={(col.className ? col.className + " " : "") + "h-11 select-none"}
+                    className={(col.className ? col.className + " " : "") + "select-none"}
                   >
                     {col.sortable ? (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
-                            className="inline-flex items-center gap-1 text-left"
+                            className="h-10 w-full -mx-2 px-2 inline-flex items-center gap-2 text-left justify-start rounded cursor-pointer transition-colors hover:bg-accent data-[state=open]:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground"
                             aria-haspopup="menu"
                             aria-expanded={false}
                           >
                             <span className="truncate">{col.header}</span>
                             {isAsc ? (
-                              <ArrowUpIcon className="shrink-0 opacity-80" size={14} aria-hidden="true" />
+                              <ArrowUpIcon className="shrink-0 self-center opacity-80" size={14} aria-hidden="true" />
                             ) : isDesc ? (
-                              <ArrowDownIcon className="shrink-0 opacity-80" size={14} aria-hidden="true" />
+                              <ArrowDownIcon className="shrink-0 self-center opacity-80" size={14} aria-hidden="true" />
                             ) : (
-                              <ChevronsUpDownIcon className="shrink-0 opacity-60" size={14} aria-hidden="true" />
+                              <ChevronsUpDownIcon className="shrink-0 self-center opacity-60" size={14} aria-hidden="true" />
                             )}
                           </button>
                         </DropdownMenuTrigger>
