@@ -10,8 +10,8 @@ type Props = {
 export default function CreateProdukDialog({ open, onOpenChange }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
+      <DialogContent size="lg">
+        <DialogHeader className="-mx-6 -mt-6 px-6 py-4 border-b flex flex-row items-center">
           <DialogTitle>Tambah Produk</DialogTitle>
         </DialogHeader>
         <ProdukDialogForm onClosed={() => onOpenChange(false)} />

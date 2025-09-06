@@ -85,7 +85,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         {form.formState.errors.root ? (
           <FormField
             control={form.control}
@@ -186,7 +186,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
           )}
         />
 
-        <DialogFooter>
+        <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
           <Button type="button" variant="outline" onClick={onClosed} disabled={isPending}>
             Batal
           </Button>
