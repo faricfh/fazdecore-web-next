@@ -9,12 +9,20 @@ import { Label } from "@/components/ui/Label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/DropdownMenu";
+import {
   ChevronFirstIcon,
   ChevronLastIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronsUpDownIcon,
+  ArrowUpIcon,
+  ArrowDownIcon,
+  RotateCcwIcon,
 } from "lucide-react";
 
 type Props<T> = {
@@ -92,28 +100,22 @@ export default function DataTableServer<T extends object>({
     goTo({ [qk.page]: String(nextPage) });
   };
 
-  const toggleSort = (col: SimpleColumn<T>) => {
+  const setSort = (
+    col: SimpleColumn<T>,
+    mode: "asc" | "desc" | "default"
+  ) => {
     if (!col.sortable) return;
-    const currentSort = searchParams.get(qk.sort) ?? "";
-    const currentOrder = (searchParams.get(qk.order) ?? "asc").toLowerCase();
     const sortKey = col.sortKey || String(col.key);
-
-    let nextOrder: "asc" | "desc" = "asc";
-    if (currentSort === sortKey) {
-      nextOrder = currentOrder === "asc" ? "desc" : "asc";
+    if (mode === "default") {
+      goTo({ [qk.sort]: null, [qk.order]: null, [qk.page]: "1" });
+    } else if (mode === "asc") {
+      goTo({ [qk.sort]: sortKey, [qk.order]: null, [qk.page]: "1" });
+    } else {
+      goTo({ [qk.sort]: `-${sortKey}`, [qk.order]: null, [qk.page]: "1" });
     }
-
-    goTo({ [qk.sort]: sortKey, [qk.order]: nextOrder, [qk.page]: "1" });
   };
 
-  const getHeaderSortState = (col: SimpleColumn<T>) => {
-    if (!col.sortable) return undefined;
-    const currentSort = searchParams.get(qk.sort);
-    const currentOrder = searchParams.get(qk.order);
-    const sortKey = col.sortKey || String(col.key);
-    if (currentSort !== sortKey) return undefined;
-    return currentOrder === "desc" ? "desc" : "asc";
-  };
+  // no-op: sorting state will be derived inline where needed
 
   return (
     <div className="w-full space-y-4">
@@ -135,30 +137,50 @@ export default function DataTableServer<T extends object>({
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               {columns.map((col, idx) => {
-                const sortState = getHeaderSortState(col);
+                const currentSort = searchParams.get(qk.sort) || "";
+                const sortKey = col.sortKey || String(col.key);
+                const isAsc = currentSort === sortKey;
+                const isDesc = currentSort === `-${sortKey}`;
+
                 return (
                   <TableHead
                     key={idx}
-                    className={(col.className ? col.className + " " : "") + "h-11" + (col.sortable ? " cursor-pointer select-none" : "")}
-                    onClick={() => toggleSort(col)}
-                    onKeyDown={(e) => {
-                      if (!col.sortable) return;
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggleSort(col);
-                      }
-                    }}
-                    tabIndex={col.sortable ? 0 : -1}
+                    className={(col.className ? col.className + " " : "") + "h-11 select-none"}
                   >
                     {col.sortable ? (
-                      <div className="flex h-full items-center justify-between gap-2">
-                        {col.header}
-                        {sortState === "asc" ? (
-                          <ChevronUpIcon className="shrink-0 opacity-60" size={16} aria-hidden="true" />
-                        ) : sortState === "desc" ? (
-                          <ChevronDownIcon className="shrink-0 opacity-60" size={16} aria-hidden="true" />
-                        ) : null}
-                      </div>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <button
+                            type="button"
+                            className="inline-flex items-center gap-1 text-left"
+                            aria-haspopup="menu"
+                            aria-expanded={false}
+                          >
+                            <span className="truncate">{col.header}</span>
+                            {isAsc ? (
+                              <ArrowUpIcon className="shrink-0 opacity-80" size={14} aria-hidden="true" />
+                            ) : isDesc ? (
+                              <ArrowDownIcon className="shrink-0 opacity-80" size={14} aria-hidden="true" />
+                            ) : (
+                              <ChevronsUpDownIcon className="shrink-0 opacity-60" size={14} aria-hidden="true" />
+                            )}
+                          </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start" className="min-w-36">
+                          <DropdownMenuItem onClick={() => setSort(col, "asc")}> 
+                            <ArrowUpIcon className="text-muted-foreground" size={16} />
+                            <span>Asc</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => setSort(col, "desc")}>
+                            <ArrowDownIcon className="text-muted-foreground" size={16} />
+                            <span>Desc</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => setSort(col, "default")}>
+                            <RotateCcwIcon className="text-muted-foreground" size={16} />
+                            <span>Default</span>
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     ) : (
                       col.header
                     )}
