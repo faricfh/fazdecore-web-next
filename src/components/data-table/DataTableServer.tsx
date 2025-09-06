@@ -152,7 +152,7 @@ export default function DataTableServer<T extends object>({
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
-                            className="h-10 w-full -mx-2 px-2 inline-flex items-center gap-2 text-left justify-start rounded cursor-pointer transition-colors hover:bg-accent data-[state=open]:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground"
+                            className="px-2 h-8 text-xs inline-flex items-center gap-2 text-left justify-start rounded-md cursor-pointer transition-colors hover:bg-accent data-[state=open]:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground"
                             aria-haspopup="menu"
                             aria-expanded={false}
                           >
