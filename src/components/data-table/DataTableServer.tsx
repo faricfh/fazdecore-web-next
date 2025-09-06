@@ -119,7 +119,7 @@ export default function DataTableServer<T extends object>({
 
   return (
     <div className="w-full space-y-4">
-      <div className="flex items-center justify-between gap-2 py-2">
+      <div className="flex items-center justify-between gap-2">
         {searchable ? (
           <form onSubmit={onSearchSubmit} className="flex items-center gap-2">
             <Input
