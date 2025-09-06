@@ -126,8 +126,9 @@ export default function DataTableServer<T extends object>({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
+              className="w-[150px] lg:w-[250px]"
             />
-            <Button type="submit" disabled={isPending}>Cari</Button>
+            <Button type="submit" disabled={isPending} className="cursor-pointer">Cari</Button>
           </form>
         ) : <div />}
       </div>
@@ -152,7 +153,7 @@ export default function DataTableServer<T extends object>({
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
-                            className="px-2 h-8 text-xs inline-flex items-center gap-2 text-left justify-start rounded-md cursor-pointer transition-colors hover:bg-accent data-[state=open]:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground"
+                            className="-ml-2 px-2 h-8 text-xs inline-flex items-center gap-2 text-left justify-start rounded-md cursor-pointer transition-colors hover:bg-accent data-[state=open]:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground"
                             aria-haspopup="menu"
                             aria-expanded={false}
                           >
