@@ -1,16 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { formatRupiah } from "@/utils/currency";
 import { SimpleColumn } from "@/components/data-table/types";
 import DataTable from "@/components/data-table/DataTable";
 import { Produk } from "@/types/produk";
-import DeleteProdukButton from "./DeleteProdukButton";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
 import ProdukTableSearch from "./ProdukTableSearch";
 import CreateProdukDialogButton from "./CreateProdukDialogButton";
-import EditProdukDialogButton from "./EditProdukDialogButton";
+import ProdukRowActions from "./ProdukRowActions";
 
 type Props = {
   data: Produk[];
@@ -52,14 +50,10 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
     {
       key: "aksi",
       header: "Aksi",
-      className: "w-[200px]",
+      className: "w-[80px] text-center",
       render: (p) => (
-        <div className="flex items-center gap-2">
-          {p ? <EditProdukDialogButton produk={p} /> : null}
-          <Link href={`/dekorasi/${p.slug}`} target="_blank">
-            <span className="underline">Lihat</span>
-          </Link>
-          {p.id ? <DeleteProdukButton id={p.id} /> : null}
+        <div className="flex justify-center">
+          <ProdukRowActions produk={p} />
         </div>
       ),
     },

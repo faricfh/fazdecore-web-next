@@ -1,0 +1,26 @@
+"use client";
+
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/Dialog";
+import type { Produk } from "@/types/produk";
+import ProdukDialogForm from "./ProdukDialogForm";
+
+type Props = {
+  produk: Produk;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSaved?: () => void;
+};
+
+export default function EditProdukDialog({ produk, open, onOpenChange }: Props) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Ubah Produk</DialogTitle>
+        </DialogHeader>
+        <ProdukDialogForm produk={produk} onClosed={() => onOpenChange(false)} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
