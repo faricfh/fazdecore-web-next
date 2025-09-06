@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { DialogFooter } from "@/components/ui/Dialog";
+import { DialogFooter } from "@/components/ui/AppDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import { useQuery } from "@tanstack/react-query";
 import KategoriService from "@/services/KategoriService";
