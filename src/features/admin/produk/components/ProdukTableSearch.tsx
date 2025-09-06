@@ -2,9 +2,9 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ServerTableQueryKeys } from "./types";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { ServerTableQueryKeys } from "@/components/data-table/types";
 
 type Props = {
   queryKeys?: ServerTableQueryKeys;
@@ -12,7 +12,7 @@ type Props = {
   className?: string;
 };
 
-export default function DataTableSearch({ queryKeys, placeholder = "Cari...", className }: Props) {
+export default function ProdukTableSearch({ queryKeys, placeholder = "Cari...", className }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

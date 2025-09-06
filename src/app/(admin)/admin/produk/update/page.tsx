@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ProdukForm from "@/features/admin/produk/components/ProdukForm";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import ProdukService from "@features/admin/produk/api/produk.service";
@@ -26,7 +25,6 @@ export default async function Update({ searchParams }: UpdateProps) {
 
   return (
     <>
-      <FlashAlert />
       <ProdukForm listKategori={listKategori} produk={produk} />
     </>
   );

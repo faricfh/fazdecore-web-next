@@ -7,8 +7,8 @@ import { SimpleColumn } from "@/components/data-table/types";
 import DataTable from "@/components/data-table/DataTable";
 import { Produk } from "@/types/produk";
 import DeleteProdukButton from "./DeleteProdukButton";
-import DataTableSearch from "@/components/data-table/DataTableSearch";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
+import ProdukTableSearch from "./ProdukTableSearch";
 
 type Props = {
   data: Produk[];
@@ -68,7 +68,7 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
   return (
     <div className="w-full space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <DataTableSearch queryKeys={{ page: "page", search: "q" }} placeholder="Cari nama produk..." />
+        <ProdukTableSearch queryKeys={{ page: "page", search: "q" }} placeholder="Cari nama produk..." />
       </div>
 
       <DataTable

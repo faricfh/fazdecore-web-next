@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import UserForm from "@/features/admin/user/components/UserForm";
 import UserService from "@features/admin/user/api/user.service";
 import { Metadata } from "next";
@@ -23,7 +22,6 @@ export default async function Update({ searchParams }: UpdateProps) {
 
   return (
     <>
-      <FlashAlert />
       <UserForm user={user} />
     </>
   );

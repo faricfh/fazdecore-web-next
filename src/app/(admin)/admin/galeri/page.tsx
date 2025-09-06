@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ComponentCard from "@/components/common/ComponentCard";
 import GaleriForm from "@/features/admin/galeri/components/GaleriForm";
 import GaleriGridList from "@/features/admin/galeri/components/GaleriGridList";
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <FlashAlert />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Form di sebelah kiri */}
         <div className="md:col-span-1">

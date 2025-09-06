@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import KategoriForm from "@/features/admin/kategori/components/KategoriForm";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
@@ -23,7 +22,6 @@ export default async function Update({ searchParams }: UpdateProps) {
 
   return (
     <>
-      <FlashAlert />
       <KategoriForm kategori={kategori} />
     </>
   );

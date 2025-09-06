@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import UserSetPasswordForm from "@/features/admin/user/components/UserSetPasswordForm";
 import UserService from "@features/admin/user/api/user.service";
 import { Metadata } from "next";
@@ -23,7 +22,6 @@ export default async function SetPassword({ searchParams }: SetPasswordProps) {
 
   return (
     <>
-      <FlashAlert />
       <UserSetPasswordForm user={user} />
     </>
   );

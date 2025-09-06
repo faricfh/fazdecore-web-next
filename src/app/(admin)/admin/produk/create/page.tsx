@@ -1,4 +1,3 @@
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import ProdukForm from "@/features/admin/produk/components/ProdukForm";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 
@@ -13,7 +12,6 @@ export default async function Create() {
 
   return (
     <>
-      <FlashAlert />
       <ProdukForm listKategori={listKategori} />
     </>
   );
