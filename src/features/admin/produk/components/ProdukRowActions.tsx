@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { MoreHorizontal, Pencil, Eye, Trash } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { Produk } from "@/types/produk";
 import EditProdukDialog from "./EditProdukDialog";
 import DeleteProdukDialog from "./DeleteProdukDialog";
@@ -21,7 +20,6 @@ type Props = { produk: Produk };
 export default function ProdukRowActions({ produk }: Props) {
   const [openEdit, setOpenEdit] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
-  const router = useRouter();
 
   return (
     <>
@@ -55,7 +53,7 @@ export default function ProdukRowActions({ produk }: Props) {
 
       <EditProdukDialog produk={produk} open={openEdit} onOpenChange={setOpenEdit} />
 
-      <DeleteProdukDialog id={produk.id} open={openDelete} onOpenChange={setOpenDelete} onDeleted={() => router.refresh()} />
+      <DeleteProdukDialog id={produk.id} open={openDelete} onOpenChange={setOpenDelete} />
     </>
   );
 }
