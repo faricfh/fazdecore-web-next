@@ -7,7 +7,6 @@ import DataTable from "@/components/data-table/DataTable";
 import { Produk } from "@/types/produk";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
 import ProdukTableSearch from "./ProdukTableSearch";
-import CreateProdukDialogButton from "./CreateProdukDialogButton";
 import ProdukRowActions from "./ProdukRowActions";
 
 type Props = {
@@ -18,6 +17,7 @@ type Props = {
 };
 
 export default function ProdukTableList({ data, page, perPage, total }: Props) {
+  
   const columns: SimpleColumn<Produk>[] = [
     {
       key: "url_gambar",
@@ -63,7 +63,6 @@ export default function ProdukTableList({ data, page, perPage, total }: Props) {
     <div className="w-full space-y-4">
       <div className="flex items-center justify-between gap-2">
         <ProdukTableSearch queryKeys={{ page: "page", search: "q" }} placeholder="Cari nama produk..." />
-        <CreateProdukDialogButton />
       </div>
 
       <DataTable
