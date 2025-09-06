@@ -1,198 +1,127 @@
-import React from "react";
+import * as React from "react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from "lucide-react"
 
-interface PaginationProps {
-  totalItems: number;
-  itemsPerPage: number;
-  currentPage: number;
-  onPageChange: (pageNumber: number) => void;
+import { cn } from "@/lib/utils"
+import { Button, buttonVariants } from "@/components/ui/button"
+
+function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+  return (
+    <nav
+      role="navigation"
+      aria-label="pagination"
+      data-slot="pagination"
+      className={cn("mx-auto flex w-full justify-center", className)}
+      {...props}
+    />
+  )
 }
 
-export function Pagination({
-  totalItems,
-  itemsPerPage,
-  currentPage,
-  onPageChange,
-}: PaginationProps) {
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
-
-  const handleClick = (pageNumber: number) => {
-    if (
-      pageNumber !== currentPage &&
-      pageNumber > 0 &&
-      pageNumber <= totalPages
-    ) {
-      onPageChange(pageNumber);
-    }
-  };
-
-  const renderPageNumbers = () => {
-    const pageNumbers = [];
-    const maxPageNumbersToShow = 5;
-
-    if (totalPages <= maxPageNumbersToShow) {
-      for (let i = 1; i <= totalPages; i++) {
-        pageNumbers.push(
-          <button
-            key={i}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === i
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(i)}
-          >
-            {i}
-          </button>
-        );
-      }
-    } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 3; i++) {
-          pageNumbers.push(
-            <button
-              key={i}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === i
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(i)}
-          >
-            {i}
-          </button>
-        );
-        }
-        pageNumbers.push(
-          <span key="ellipsis" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === totalPages
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        );
-      } else if (currentPage > 3 && currentPage < totalPages - 2) {
-        pageNumbers.push(
-          <button
-            key={1}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === 1
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(1)}
-          >
-            1
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis1" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={currentPage}
-            className="mx-1 px-3 py-1 rounded-full bg-gold text-white border border-transparent"
-            onClick={() => handleClick(currentPage)}
-          >
-            {currentPage}
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis2" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === totalPages
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        );
-      } else {
-        pageNumbers.push(
-          <button
-            key={1}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === 1
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(1)}
-          >
-            1
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        for (let i = totalPages - 2; i <= totalPages; i++) {
-          pageNumbers.push(
-            <button
-              key={i}
-              className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-                currentPage === i
-                  ? "bg-gold text-white border-transparent"
-                  : "border-white/10 text-gray-300 hover:bg-white/5"
-              }`}
-              onClick={() => handleClick(i)}
-            >
-              {i}
-            </button>
-          );
-        }
-      }
-    }
-
-    return pageNumbers;
-  };
-
+function PaginationContent({
+  className,
+  ...props
+}: React.ComponentProps<"ul">) {
   return (
-    <div className="flex justify-center items-center mt-8 flex-wrap">
-      <button
-        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-          currentPage === 1
-            ? "border-white/10 text-gray-500 cursor-not-allowed"
-            : "border-white/10 text-gray-300 hover:bg-white/5"
-        }`}
-        onClick={() => handleClick(currentPage - 1)}
-        disabled={currentPage === 1}
-      >
-        Sebelumnya
-      </button>
+    <ul
+      data-slot="pagination-content"
+      className={cn("flex flex-row items-center gap-1", className)}
+      {...props}
+    />
+  )
+}
 
-      {renderPageNumbers()}
+function PaginationItem({ ...props }: React.ComponentProps<"li">) {
+  return <li data-slot="pagination-item" {...props} />
+}
 
-      <button
-        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-          currentPage === totalPages
-            ? "border-white/10 text-gray-500 cursor-not-allowed"
-            : "border-white/10 text-gray-300 hover:bg-white/5"
-        }`}
-        onClick={() => handleClick(currentPage + 1)}
-        disabled={currentPage === totalPages}
-      >
-        Berikutnya
-      </button>
-    </div>
-  );
+type PaginationLinkProps = {
+  isActive?: boolean
+} & Pick<React.ComponentProps<typeof Button>, "size"> &
+  React.ComponentProps<"a">
+
+function PaginationLink({
+  className,
+  isActive,
+  size = "icon",
+  ...props
+}: PaginationLinkProps) {
+  return (
+    <a
+      aria-current={isActive ? "page" : undefined}
+      data-slot="pagination-link"
+      data-active={isActive}
+      className={cn(
+        buttonVariants({
+          variant: isActive ? "outline" : "ghost",
+          size,
+        }),
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function PaginationPrevious({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to previous page"
+      size="default"
+      className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
+      {...props}
+    >
+      <ChevronLeftIcon />
+      <span className="hidden sm:block">Previous</span>
+    </PaginationLink>
+  )
+}
+
+function PaginationNext({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to next page"
+      size="default"
+      className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
+      {...props}
+    >
+      <span className="hidden sm:block">Next</span>
+      <ChevronRightIcon />
+    </PaginationLink>
+  )
+}
+
+function PaginationEllipsis({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden
+      data-slot="pagination-ellipsis"
+      className={cn("flex size-9 items-center justify-center", className)}
+      {...props}
+    >
+      <MoreHorizontalIcon className="size-4" />
+      <span className="sr-only">More pages</span>
+    </span>
+  )
+}
+
+export {
+  Pagination,
+  PaginationContent,
+  PaginationLink,
+  PaginationItem,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
 }
