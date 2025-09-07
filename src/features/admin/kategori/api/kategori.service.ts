@@ -23,6 +23,7 @@ export default class KategoriService {
     if (filter.perPage != null)
       queryParams.append("perPage", String(filter.perPage));
     if (filter.nama != null) queryParams.append("nama", filter.nama);
+    if (filter.sort != null) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
     const url = `${process.env.baseUrl}/api/kategori${
@@ -78,4 +79,3 @@ export default class KategoriService {
     return data;
   }
 }
-
