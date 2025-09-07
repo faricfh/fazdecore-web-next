@@ -35,14 +35,12 @@ export default function KategoriRowActions({ kategori }: Props) {
             <Pencil className="size-4" />
             Ubah
           </DropdownMenuItem>
-          {kategori.slug ? (
-            <DropdownMenuItem asChild>
-              <Link href={`/katalog/${kategori.slug}`} target="_blank" className="flex items-center gap-2">
-                <Eye className="size-4" />
-                Lihat
-              </Link>
-            </DropdownMenuItem>
-          ) : null}
+          <DropdownMenuItem asChild>
+            <Link href={`/admin/kategori/${kategori.id}/read`} className="flex items-center gap-2">
+              <Eye className="size-4" />
+              Lihat
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={() => setOpenDelete(true)}>
             <Trash className="size-4" />
@@ -57,4 +55,3 @@ export default function KategoriRowActions({ kategori }: Props) {
     </>
   );
 }
-
