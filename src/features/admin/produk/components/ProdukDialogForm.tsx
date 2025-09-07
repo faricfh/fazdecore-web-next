@@ -12,6 +12,7 @@ import KategoriService from "@/services/KategoriService";
 import { useUpsertProduk } from "@features/admin/produk/hooks/useUpsertProduk";
 import { useRouter } from "next/navigation";
 import type { Produk } from "@/types/produk";
+import { Textarea } from "@/components/ui/Textarea";
 
 type ProdukFormValues = {
   root?: string;
@@ -44,7 +45,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
   });
 
   const { data: kategoriList = [], isLoading: kategoriLoading } = useQuery({
-    queryKey: ["all-kategori"],
+    queryKey: ["admin-all-kategori"],
     queryFn: () => KategoriService.getAllKategori(),
     staleTime: 5 * 60 * 1000,
   });
@@ -158,7 +159,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
             <FormItem>
               <FormLabel>Deskripsi</FormLabel>
               <FormControl>
-                <Input {...field} placeholder="Masukkan deskripsi" />
+                <Textarea {...field} placeholder="Masukkan deskripsi" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -187,10 +188,10 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
         />
 
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending}>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
             Batal
           </Button>
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
             {isPending ? "Menyimpan..." : produk?.id ? "Simpan Perubahan" : "Simpan"}
           </Button>
         </DialogFooter>

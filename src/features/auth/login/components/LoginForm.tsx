@@ -104,7 +104,7 @@ export function LoginForm({
                   )}
                 />
                 <div className="flex flex-col gap-3">
-                  <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                  <Button type="submit" className="w-full" disabled={form.formState.isSubmitting || form.formState.isSubmitSuccessful}>
                     {form.formState.isSubmitting || form.formState.isSubmitSuccessful ? <Loader2Icon className="animate-spin" /> : null}
                     {form.formState.isSubmitting ? "Memproses..." : null}
                     {form.formState.isSubmitSuccessful ? "Mengalihkan..." : null}

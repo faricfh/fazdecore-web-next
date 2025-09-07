@@ -8,6 +8,8 @@ type Props = {
 };
 
 export default function CreateProdukDialog({ open, onOpenChange }: Props) {
+  if (!open) return null;
+  
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="lg">
