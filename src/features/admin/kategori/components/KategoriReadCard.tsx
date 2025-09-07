@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
+import { Separator } from "@/components/ui/Separator";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/Table";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
@@ -17,55 +18,52 @@ export default function KategoriReadCard({ kategori }: Props) {
     <Card>
       <CardHeader>
         <CardTitle>{kategori.nama ?? "Detail Kategori"}</CardTitle>
-        <CardDescription>Informasi kategori</CardDescription>
+        <CardDescription>Detail kategori</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-6 md:grid-cols-[220px_1fr]">
-          <div className="md:sticky md:top-4">
+        <div className="grid gap-6 md:grid-cols-[260px_1fr]">
+          <div className="md:sticky md:top-4 space-y-3">
             {kategori.url_gambar ? (
-              <div className="w-full max-w-[220px] aspect-square overflow-hidden rounded-lg border bg-muted/30">
+              <div className="w-full max-w-[260px] aspect-square overflow-hidden rounded-xl border bg-muted/30">
                 <Image
                   src={kategori.url_gambar}
                   alt={kategori.nama ?? "gambar"}
-                  width={220}
-                  height={220}
+                  width={260}
+                  height={260}
                   className="object-cover w-full h-full"
                 />
               </div>
             ) : (
-              <div className="w-full max-w-[220px] aspect-square rounded-lg border bg-muted/30 text-muted-foreground grid place-items-center">
+              <div className="w-full max-w-[260px] aspect-square rounded-xl border bg-muted/30 text-muted-foreground grid place-items-center">
                 Tidak ada gambar
               </div>
             )}
+            <p className="text-xs text-muted-foreground">Gambar Kategori</p>
           </div>
 
-          <div className="min-w-0">
-            <Table>
-              <TableBody>
-                <TableRow className="odd:bg-muted/40">
-                  <TableCell>Nama</TableCell>
-                  <TableCell className="font-medium">{kategori.nama ?? "-"}</TableCell>
-                </TableRow>
-                <TableRow className="odd:bg-muted/40">
-                  <TableCell>Jumlah Produk</TableCell>
-                  <TableCell>
-                    <Link href={`/admin/produk?id_kategori=${kategori.id}`} className="text-primary hover:underline">
-                      {jumlahProduk} produk
-                    </Link>
-                  </TableCell>
-                </TableRow>
-                {kategori.deskripsi ? (
-                  <TableRow className="odd:bg-muted/40">
-                    <TableCell>Deskripsi</TableCell>
-                    <TableCell>
-                      <p className="text-sm text-muted-foreground whitespace-pre-line">
-                        {kategori.deskripsi}
-                      </p>
-                    </TableCell>
-                  </TableRow>
-                ) : null}
-              </TableBody>
-            </Table>
+          <div className="min-w-0 space-y-4">
+            <div className="grid gap-4">
+              <div className="grid gap-1 md:grid-cols-[200px_1fr] items-start">
+                <div className="text-sm text-muted-foreground">Nama</div>
+                <div className="text-sm font-medium">{kategori.nama ?? "-"}</div>
+              </div>
+              <Separator className="opacity-60" />
+              <div className="grid gap-1 md:grid-cols-[200px_1fr] items-start">
+                <div className="text-sm text-muted-foreground">Jumlah Produk</div>
+                <div className="text-sm">
+                  <Link href={`/admin/produk?id_kategori=${kategori.id}`} className="text-primary hover:underline">
+                    {jumlahProduk} produk
+                  </Link>
+                </div>
+              </div>
+              <Separator className="opacity-60" />
+              <div className="grid gap-1 md:grid-cols-[200px_1fr] items-start">
+                <div className="text-sm text-muted-foreground">Deskripsi</div>
+                <div className="text-sm text-muted-foreground whitespace-pre-line">
+                  {kategori.deskripsi?.trim() ? kategori.deskripsi : "—"}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </CardContent>

@@ -67,7 +67,7 @@ export default function DataTablePagination({
   return (
     <div className="flex items-center justify-between gap-8 mt-4">
       <div className="flex items-center gap-3">
-        <Label htmlFor={id} className="max-sm:sr-only">Rows per page</Label>
+        <Label htmlFor={id} className="max-sm:sr-only">Jumlah data per halaman</Label>
         <Select
           value={String(perPage)}
           onValueChange={(value) => onChangePerPage(value)}

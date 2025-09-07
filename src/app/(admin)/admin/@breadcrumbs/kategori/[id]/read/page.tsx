@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 
-export default async function Page() {
+export default function Page() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -32,4 +32,3 @@ export default async function Page() {
     </Breadcrumb>
   );
 }
-
