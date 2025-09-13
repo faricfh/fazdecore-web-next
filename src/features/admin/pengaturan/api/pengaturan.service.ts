@@ -20,7 +20,10 @@ export default class PengaturanService {
   static async updateAll(body: FormData) {
     const url = `${process.env.baseUrl}/api/pengaturan`;
     await this.ensureToken();
-    const { data } = await apiClient.put<Pengaturan>(url, body, {
+
+    body.append('_method', 'PUT');
+
+    const { data } = await apiClient.post<Pengaturan>(url, body, {
       headers: {
         Authorization: `Bearer ${this.token}`,
       },
