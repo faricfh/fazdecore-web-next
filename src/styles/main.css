@@ -71,6 +71,7 @@ canvas {
   z-index: -1;
   width: 100%;
   background-color: var(--color-dark-gray);
+  min-height: 100vh;
 }
 
 @keyframes fadeIn {
