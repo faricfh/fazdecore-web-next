@@ -75,13 +75,14 @@ export default class ProdukService {
 
     await this.ensureToken();
 
-    const method = id ? "put" : "post";
+    if (id) {
+      body.append('_method', 'PUT');
+    }
 
-    const { data } = await apiClient.request<Produk>({
-      url,
-      method,
-      data: body,
-      headers: { Authorization: `Bearer ${this.token}` },
+    const { data } = await apiClient.post<Produk>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;

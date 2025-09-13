@@ -12,4 +12,5 @@ export interface UserFilter {
   nama?: string | null;
   username?: string | null;
   id_user_role?: string | null;
+  sort?: string | null;
 }

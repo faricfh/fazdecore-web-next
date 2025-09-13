@@ -59,13 +59,14 @@ export default class KategoriService {
 
     await this.ensureToken();
 
-    const method = id ? "put" : "post";
+    if (id) {
+      body.append('_method', 'PUT');
+    }
 
-    const { data } = await apiClient.request<Kategori>({
-      url,
-      method,
-      data: body,
-      headers: { Authorization: `Bearer ${this.token}` },
+    const { data } = await apiClient.post<Kategori>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;

@@ -25,6 +25,7 @@ export default class UserService {
       queryParams.append("username", filter.username);
     if (filter.id_user_role != null)
       queryParams.append("id_user_role", filter.id_user_role);
+    if (filter.sort != null) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
     const url = `${process.env.baseUrl}/api/user${
@@ -75,13 +76,14 @@ export default class UserService {
 
     await this.ensureToken();
 
-    const method = id ? "put" : "post";
+    if (id) {
+      body.append('_method', 'PUT');
+    }
 
-    const { data } = await apiClient.request<User>({
-      url,
-      method,
-      data: body,
-      headers: { Authorization: `Bearer ${this.token}` },
+    const { data } = await apiClient.post<User>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;

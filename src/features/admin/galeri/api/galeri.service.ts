@@ -49,13 +49,14 @@ export default class GaleriService {
 
     await this.ensureToken();
 
-    const method = id ? "put" : "post";
+    if (id) {
+      body.append('_method', 'PUT');
+    }
 
-    const { data } = await apiClient.request<Galeri>({
-      url,
-      method,
-      data: body,
-      headers: { Authorization: `Bearer ${this.token}` },
+    const { data } = await apiClient.post<Galeri>(url, body, {
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+      },
     });
 
     return data;
