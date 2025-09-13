@@ -1,4 +1,4 @@
-import UserService from "@/services/UserService";
+import UserService from "@features/admin/user/api/user.service";
 import { useQuery } from "@tanstack/react-query";
 
 export default function useFetchUser(page: number = 1) {

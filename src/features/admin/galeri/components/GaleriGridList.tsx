@@ -2,72 +2,77 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { TrashBinIcon } from "@/icons";
-import useFetchGaleri from "../hooks/useFetchGaleri";
-import Pagination from "@/components/ui/table/Pagination";
-import useDeleteGaleri from "../hooks/useDeleteGaleri";
+import { Card, CardContent } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { Trash2 } from "lucide-react";
+import DataTablePagination from "@/components/data-table/DataTablePagination";
+import type { Galeri } from "@/types/galeri";
+import DeleteGaleriDialog from "./DeleteGaleriDialog";
 
-export default function GaleriGridList() {
-  const [page, setPage] = useState(1);
-  const [perPage] = useState(12);
-  const { listGaleri, totalPages, currentPage, isError, isLoading, refetch } =
-    useFetchGaleri(page, perPage);
+type Props = {
+  data: Galeri[];
+  page: number;
+  perPage: number;
+  total: number;
+};
 
-  const { mutate: processDelete } = useDeleteGaleri(refetch);
+export default function GaleriGridList({ data, page, perPage, total }: Props) {
+  const [openDelete, setOpenDelete] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const handleDelete = (id: number) => {
-    const confirmed = window.confirm(
-      "Apakah Anda yakin ingin menghapus data ini?"
-    );
-    if (confirmed) {
-      processDelete(id);
-    }
+  const onAskDelete = (id?: number | null) => {
+    if (!id) return;
+    setSelectedId(id);
+    setOpenDelete(true);
   };
 
-  if (isError) {
-    return (
-      <div className="text-red-500">Terjadi kesalahan saat memuat data</div>
-    );
-  }
-
-  if (isLoading) {
-    return <p className="text-gray-500 italic">Memuat gambar...</p>;
-  }
-
-  if (!listGaleri.length) {
+  if (!data.length) {
     return <p className="text-gray-500">Belum ada gambar.</p>;
   }
 
   return (
     <>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {listGaleri.map((galeri, index) => (
-          <div
-            key={galeri.id}
-            className="relative group overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
-          >
-            <Image
-              width={400}
-              height={400}
-              src={galeri.url_gambar!}
-              alt={`Gallery Image ${index + 1}`}
-              className="w-full h-40 object-cover transform transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
-            <button
-              onClick={() => handleDelete(galeri.id!)}
-              className="absolute top-2 right-2 p-2 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition"
-            >
-              <TrashBinIcon />
-            </button>
-          </div>
-        ))}
+      <div className="border rounded-lg p-4 sm:p-6 bg-background">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+          {data.map((galeri, index) => (
+            <Card key={galeri.id} className="relative overflow-hidden p-0">
+              <CardContent className="p-0">
+                <div className="relative w-full bg-muted">
+                  <Image
+                    width={500}
+                    height={500}
+                    src={galeri.url_gambar!}
+                    alt={`Galeri ${index + 1}`}
+                    className="object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute top-2 right-2">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="destructive"
+                    aria-label="Hapus gambar"
+                    onClick={() => onAskDelete(galeri.id)}
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={(newPage) => setPage(newPage)}
-      />
+      <div className="mt-4">
+        <DataTablePagination
+          page={page}
+          perPage={perPage}
+          total={total}
+          queryKeys={{ page: "page", perPage: "perPage" }}
+        />
+      </div>
+
+      <DeleteGaleriDialog id={selectedId ?? undefined} open={openDelete} onOpenChange={setOpenDelete} />
     </>
   );
 }

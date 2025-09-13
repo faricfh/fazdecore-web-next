@@ -13,4 +13,5 @@ export interface KategoriFilter {
   page?: number | null;
   perPage?: number | null;
   nama?: string | null;
+  sort?: string | null;
 }

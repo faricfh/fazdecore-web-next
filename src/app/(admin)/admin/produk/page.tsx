@@ -1,36 +1,44 @@
-import ComponentCard from "@/components/common/ComponentCard";
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
-import FlashAlert from "@/components/ui/alert/FlashAlert";
-import Button from "@/components/ui/button/Button";
-import { ROUTES } from "@/constants/routes";
+import CreateProdukDialogButton from "@/features/admin/produk/components/CreateProdukDialogButton";
 import ProdukTableList from "@/features/admin/produk/components/ProdukTableList";
-import { PlusIcon } from "@/icons";
+import ProdukService from "@features/admin/produk/api/produk.service";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Daftar Produk",
 };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const page = Number(sp.page ?? 1) || 1;
+  const perPage = Number(sp.perPage ?? 10) || 10;
+  const q = typeof sp.q === "string" ? sp.q : undefined;
+  const sort = typeof sp.sort === "string" ? sp.sort : undefined;
+  const order = typeof sp.order === "string" ? sp.order : undefined;
+
+  const { data, meta } = await ProdukService.getListProduk({
+    page,
+    perPage,
+    nama: q,
+    sort: sort && order ? `${sort}:${order}` : sort ?? undefined,
+  });
+
+  const total = meta?.total ?? 0;
+  const currentPage = meta?.current_page ?? page;
+  const currentPerPage = meta?.per_page ?? perPage;
+
   return (
     <>
-      <PageBreadcrumb pageTitle="Daftar Produk" />
-      <FlashAlert />
-      <div className="space-y-6">
-        <ComponentCard
-          title={
-            <Button
-              href={ROUTES.ADMIN.PRODUK_CREATE}
-              size="sm"
-              variant="primary"
-              startIcon={<PlusIcon />}
-            >
-              Tambah Produk
-            </Button>
-          }
-        >
-          <ProdukTableList />
-        </ComponentCard>
+      <div className="flex flex-col p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between space-y-2 gap-x-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight">Produk</h2>
+            <p className="text-muted-foreground">Berikut daftar produk dekorasi yang sudah ditambahkan ke katalog.</p>
+          </div>
+          <div>
+            <CreateProdukDialogButton/>
+          </div>
+        </div>
+        <ProdukTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
       </div>
     </>
   );

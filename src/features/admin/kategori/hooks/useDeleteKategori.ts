@@ -1,4 +1,4 @@
-import KategoriService from "@/services/KategoriService";
+import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { useFlashStore } from "@/stores/useFlashStore";
 import { AppError } from "@/types/app";
 import { useMutation } from "@tanstack/react-query";

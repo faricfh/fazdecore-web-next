@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { ROUTES } from "./constants/routes";
+import { ROUTES } from "@/constants/routes";
 
 export function middleware(request: NextRequest) {
   console.log('Middleware triggered for:', request.nextUrl.pathname);

@@ -1,7 +1,5 @@
-import PageBreadcrumb from "@/components/common/PageBreadCrumb";
-import FlashAlert from "@/components/ui/alert/FlashAlert";
 import PengaturanForm from "@/features/admin/pengaturan/components/PengaturanForm";
-import PengaturanService from "@/services/PengaturanService";
+import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,9 +11,10 @@ export default async function Page() {
 
   return (
     <>
-      <PageBreadcrumb pageTitle="Pengaturan" />
-      <FlashAlert />
-      <PengaturanForm pengaturan={pengaturan} />
+      <div className="flex flex-col p-4">
+        <PengaturanForm pengaturan={pengaturan} />
+
+      </div>
     </>
   );
 }

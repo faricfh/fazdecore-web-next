@@ -1,20 +1,20 @@
-import '@/styles/tailadmin.css'
+import AdminLayout from '@/layouts/admin/AdminLayout';
+import '@/styles/shadcn/main.css'
+import NextTopLoader from 'nextjs-toploader';
 
-import { SidebarProvider } from "@/context/SidebarContext";
-import { ThemeProvider } from "@/context/ThemeContext";
-import AdminLayout from "@/layouts/AdminLayout";
 import React from "react";
 
-export default function MainLayout({
+export default function Layout({
   children,
+  breadcrumbs,
 }: {
   children: React.ReactNode;
+  breadcrumbs: React.ReactNode;
 }) {
   return (
-    <ThemeProvider>
-      <SidebarProvider>
-        <AdminLayout>{children}</AdminLayout>
-      </SidebarProvider>
-    </ThemeProvider>
+    <AdminLayout breadcrumbs={breadcrumbs}>
+      <NextTopLoader showSpinner={false} color='var(--primary)' />
+      {children}
+    </AdminLayout>
   );
 }

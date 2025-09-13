@@ -1,4 +1,4 @@
-import SignInForm from "@/features/auth/login/components/SignInForm";
+import { LoginForm } from "@/features/auth/login/components/LoginForm";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function Login() {
-  return <SignInForm/>;
+  return <LoginForm />;
 }

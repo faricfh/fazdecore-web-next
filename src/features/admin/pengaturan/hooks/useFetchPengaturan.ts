@@ -1,4 +1,4 @@
-import PengaturanService from "@/services/PengaturanService";
+import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import { useQuery } from "@tanstack/react-query";
 
 export default function useFetchPengaturan() {

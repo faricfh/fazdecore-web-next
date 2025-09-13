@@ -1,4 +1,4 @@
-import GaleriService from "@/services/GaleriService";
+import GaleriService from "@features/admin/galeri/api/galeri.service";
 import { useFlashStore } from "@/stores/useFlashStore";
 import { AppError } from "@/types/app";
 import { useMutation } from "@tanstack/react-query";
