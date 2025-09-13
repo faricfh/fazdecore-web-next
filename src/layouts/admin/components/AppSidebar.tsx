@@ -2,8 +2,6 @@
 
 import * as React from "react"
 import {
-  AudioWaveform,
-  Command,
   GalleryVerticalEnd,
   Images,
   LayoutDashboard,
@@ -36,16 +34,6 @@ const data = {
       name: "Fazdecore",
       logo: GalleryVerticalEnd,
       plan: "Administrator",
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
     },
   ],
   navMain: [
