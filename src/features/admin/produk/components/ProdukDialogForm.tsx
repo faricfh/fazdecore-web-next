@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import { useQuery } from "@tanstack/react-query";
-import KategoriService from "@/services/KategoriService";
 import { useUpsertProduk } from "@features/admin/produk/hooks/useUpsertProduk";
 import { useRouter } from "next/navigation";
 import type { Produk } from "@/types/produk";
 import { Textarea } from "@/components/ui/Textarea";
+import KategoriService from "../../kategori/api/kategori.service";
 
 type ProdukFormValues = {
   root?: string;
