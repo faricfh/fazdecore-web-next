@@ -1,6 +1,6 @@
-import FilterDekorasi from "@/components/common/FilterDekorasi";
-import GridDekorasi from "@/components/common/GridDekorasi";
-import { ProdukFilterProvider } from "@/hooks/useProdukFilter";
+import FilterDekorasi from "@/features/main/dekorasi/components/FilterDekorasi";
+import GridDekorasi from "@/features/main/dekorasi/components/GridDekorasi";
+import { ProdukFilterProvider } from "@/features/main/dekorasi/hooks/useProdukFilter";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 import { Suspense } from "react";
@@ -22,10 +22,10 @@ export default async function Dekorasi() {
           <div className="w-24 h-[2px] bg-gold/80 mb-8 rounded-full"></div>
 
           <Suspense fallback={<p className="text-white">Memuat konten...</p>}>
-          <ProdukFilterProvider>
-            <FilterDekorasi listKategori={listKategori} />
-            <GridDekorasi />
-          </ProdukFilterProvider>
+            <ProdukFilterProvider>
+              <FilterDekorasi listKategori={listKategori} />
+              <GridDekorasi />
+            </ProdukFilterProvider>
           </Suspense>
         </div>
       </div>

@@ -1,5 +1,5 @@
+import GridGaleri from "@/components/common/GridGaleri";
 import GaleriService from "@features/admin/galeri/api/galeri.service";
-import GridGaleri from "../common/GridGaleri";
 
 export default async function GaleriSection() {
   const { data: listGaleri } = await GaleriService.getListGaleri({

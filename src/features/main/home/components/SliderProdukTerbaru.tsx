@@ -1,5 +1,5 @@
 import ProdukService from "@features/admin/produk/api/produk.service";
-import SwiperProduk from "../widget/SwiperProduk";
+import SwiperProduk from "../widgets/SwiperProduk";
 
 export default async function SliderProdukTerbaru() {
   const { data: listProduk } = await ProdukService.getListProduk({

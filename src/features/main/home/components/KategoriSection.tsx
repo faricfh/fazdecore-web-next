@@ -1,6 +1,6 @@
 import Link from "next/link";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
-import KategoriItem from "../common/KategoriItem";
+import KategoriItem from "@/components/common/KategoriItem";
 
 export default async function KategoriSection() {
   const { data: listKategori } = await KategoriService.getListKategori({

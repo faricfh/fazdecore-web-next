@@ -1,6 +1,6 @@
 import { Pengaturan } from "@/types/pengaturan";
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
-import HubungiButton from "../common/HubungiButton";
+import HubungiButton from "./HubungiButton";
 
 export default async function HeroSection() {
   const pengaturan: Pengaturan =

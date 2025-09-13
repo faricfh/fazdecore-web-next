@@ -1,8 +1,8 @@
 "use client";
 
-import { useProdukFilter } from "@/hooks/useProdukFilter";
+import InputRupiah from "@/components/form/InputRupiah";
 import { Kategori } from "@/types/kategori";
-import InputRupiah from "../form/InputRupiah";
+import { useProdukFilter } from "../hooks/useProdukFilter";
 
 interface FilterDekorasiProps {
   listKategori: Kategori[];

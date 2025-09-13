@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import NavLinks from "./partials/NavLinks";
 import useMenuToggle from "@/hooks/useMenuToggle";
-import HubungiButton from "../common/HubungiButton";
+import HubungiButton from "@/features/main/home/components/HubungiButton";
 
 export default function Header() {
 

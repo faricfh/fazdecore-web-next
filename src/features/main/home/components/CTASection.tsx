@@ -1,4 +1,4 @@
-import HubungiButton from "@/components/common/HubungiButton";
+import HubungiButton from "./HubungiButton";
 
 export default function CTASection() {
   return (
