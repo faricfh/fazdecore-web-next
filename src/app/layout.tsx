@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "Fazdecore",
     statusBarStyle: "default",
   },
-  manifest: "/site.webmanifest",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
