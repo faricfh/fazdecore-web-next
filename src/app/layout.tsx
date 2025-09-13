@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     "Fazdecore",
     "dekorasi murah dan elegan",
   ],
-  authors: [{ name: "Fazdecore Team", url: "https://fazdecore.com" }],
+  authors: [{ name: "Fazdecore Team", url: SITE_URL }],
+  // Note: url above overridden by metadataBase + SITE_URL but kept for completeness.
   creator: "Fazdecore",
   generator: "Next.js",
   metadataBase: new URL(SITE_URL),
