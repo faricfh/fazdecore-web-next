@@ -3,7 +3,6 @@ import AuthService from "@features/auth/api/auth.service";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { AppError } from "@/types/app";
 import { AuthLogoutError } from "@/types/auth";
-import { ROUTES } from "@/constants/routes";
 import { StatusCode } from "@/constants/statusCodes";
 
 export function useLogout() {
@@ -15,10 +14,6 @@ export function useLogout() {
     },
     onSuccess: () => {
       logout();
-
-      setTimeout(() => {
-        window.location.href = ROUTES.LOGIN;
-      }, 2000);
     },
     onError: (error) => {
       const _error = error as AppError<AuthLogoutError>;

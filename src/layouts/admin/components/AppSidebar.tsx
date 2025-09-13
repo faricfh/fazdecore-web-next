@@ -13,6 +13,7 @@ import {
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
 import { NavUser } from "@/layouts/admin/components/NavUser"
+import { useAuthStore } from "@/stores/useAuthStore"
 import { TeamSwitcher } from "@/layouts/admin/components/TeamSwitcher"
 import {
   Sidebar,
@@ -24,11 +25,6 @@ import {
 import { ROUTES } from "@/constants/routes"
 
 const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
   teams: [
     {
       name: "Fazdecore",
@@ -73,6 +69,12 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const authUser = useAuthStore((s) => s.user)
+
+  const displayName = authUser?.nama || authUser?.username || "Pengguna"
+  const displayEmail = "info@fazdecore.com"
+  const avatar = authUser?.avatar || ""
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -83,7 +85,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain title="Menu Lainnya" items={data.projects} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={{ name: displayName, email: displayEmail, avatar }} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
