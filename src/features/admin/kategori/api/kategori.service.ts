@@ -34,14 +34,14 @@ export default class KategoriService {
   }
 
   static async getAllKategori(): Promise<Kategori[]> {
-    const url = `${process.env.baseUrl}/api/kategori/all`;
+    const url = `${process.env.baseUrl}/api/kategori?all=true`;
     const { data } = await apiClient.get<Kategori[]>(url);
     return data;
   }
 
   static async getDetailKategori(id: number): Promise<Kategori | null> {
     try {
-      const url = `${process.env.baseUrl}/api/kategori/view/${id}`;
+      const url = `${process.env.baseUrl}/api/kategori/${id}`;
       const { data } = await apiClient.get<Kategori>(url);
       return data;
     } catch (e) {
@@ -54,22 +54,25 @@ export default class KategoriService {
   static async save(body: FormData): Promise<Kategori> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/kategori/update/${id}`
-      : `${process.env.baseUrl}/api/kategori/create`;
+      ? `${process.env.baseUrl}/api/kategori/${id}`
+      : `${process.env.baseUrl}/api/kategori`;
 
     await this.ensureToken();
 
-    const { data } = await apiClient.post<Kategori>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+    const method = id ? "put" : "post";
+
+    const { data } = await apiClient.request<Kategori>({
+      url,
+      method,
+      data: body,
+      headers: { Authorization: `Bearer ${this.token}` },
     });
 
     return data;
   }
 
   static async delete(id: number): Promise<Kategori> {
-    const url = `${process.env.baseUrl}/api/kategori/delete/${id}`;
+    const url = `${process.env.baseUrl}/api/kategori/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Kategori>(url, {
       headers: {

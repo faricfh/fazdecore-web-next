@@ -22,11 +22,17 @@ export async function del<T>(url: string, config: AxiosRequestConfig = {}) {
   return res.data;
 }
 
+export async function request<T>(config: AxiosRequestConfig) {
+  const res = await api.request<ApiResponse<T>>(config);
+  return res.data;
+}
+
 const apiClient = {
   get,
   post,
   put,
   delete: del,
+  request,
 };
 
 export default apiClient;

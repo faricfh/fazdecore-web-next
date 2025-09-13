@@ -18,7 +18,7 @@ export default function useSetPasswordUser(
 
   return useMutation({
     mutationFn: async (formData: FormData) => {
-      return await UserService.setPassword(formData);
+      return await UserService.resetPassword(formData);
     },
     onSuccess: () => {
       setFlash("success", "Berhasil", "Password berhasil diatur ulang");

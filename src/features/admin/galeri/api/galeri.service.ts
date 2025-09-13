@@ -30,13 +30,13 @@ export default class GaleriService {
   }
 
   static async getAllGaleri(): Promise<Galeri[]> {
-    const url = `${process.env.baseUrl}/api/galeri/all`;
+    const url = `${process.env.baseUrl}/api/galeri?all=true`;
     const { data } = await apiClient.get<Galeri[]>(url);
     return data;
   }
 
   static async getDetailGaleri(id: number): Promise<Galeri> {
-    const url = `${process.env.baseUrl}/api/galeri/view/${id}`;
+    const url = `${process.env.baseUrl}/api/galeri/${id}`;
     const { data } = await apiClient.get<Galeri>(url);
     return data;
   }
@@ -44,22 +44,25 @@ export default class GaleriService {
   static async save(body: FormData): Promise<Galeri> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/galeri/update/${id}`
-      : `${process.env.baseUrl}/api/galeri/create`;
+      ? `${process.env.baseUrl}/api/galeri/${id}`
+      : `${process.env.baseUrl}/api/galeri`;
 
     await this.ensureToken();
 
-    const { data } = await apiClient.post<Galeri>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+    const method = id ? "put" : "post";
+
+    const { data } = await apiClient.request<Galeri>({
+      url,
+      method,
+      data: body,
+      headers: { Authorization: `Bearer ${this.token}` },
     });
 
     return data;
   }
 
   static async delete(id: number): Promise<Galeri> {
-    const url = `${process.env.baseUrl}/api/galeri/delete/${id}`;
+    const url = `${process.env.baseUrl}/api/galeri/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Galeri>(url, {
       headers: {

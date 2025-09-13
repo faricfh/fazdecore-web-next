@@ -45,7 +45,7 @@ export default function GridDekorasi() {
   const totalItems = data?.meta?.total ?? 0;
 
   if (isError) {
-    return "Terjadi Kesalahan";
+    return <p className="text-center text-white">Terjadi kesalahan.</p>;
   }
 
   return (

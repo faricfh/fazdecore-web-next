@@ -40,7 +40,7 @@ export default class UserService {
   }
 
   static async getAllUser(): Promise<User[]> {
-    const url = `${process.env.baseUrl}/api/user/all`;
+    const url = `${process.env.baseUrl}/api/user?all=true`;
     await this.ensureToken();
     const { data } = await apiClient.get<User[]>(url, {
       headers: {
@@ -52,7 +52,7 @@ export default class UserService {
 
   static async getDetailUser(id: number): Promise<User | null> {
     try {
-      const url = `${process.env.baseUrl}/api/user/view/${id}`;
+      const url = `${process.env.baseUrl}/api/user/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<User>(url, {
         headers: {
@@ -70,23 +70,26 @@ export default class UserService {
   static async save(body: FormData): Promise<User> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/user/update/${id}`
-      : `${process.env.baseUrl}/api/user/create`;
+      ? `${process.env.baseUrl}/api/user/${id}`
+      : `${process.env.baseUrl}/api/user`;
 
     await this.ensureToken();
 
-    const { data } = await apiClient.post<User>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+    const method = id ? "put" : "post";
+
+    const { data } = await apiClient.request<User>({
+      url,
+      method,
+      data: body,
+      headers: { Authorization: `Bearer ${this.token}` },
     });
 
     return data;
   }
 
-  static async setPassword(body: FormData): Promise<User> {
+  static async resetPassword(body: FormData): Promise<User> {
     const id = body.get("id");
-    const url = `${process.env.baseUrl}/api/user/set-password/${id}`;
+    const url = `${process.env.baseUrl}/api/user/${id}/password`;
     await this.ensureToken();
     const { data } = await apiClient.post<User>(url, body, {
       headers: {
@@ -97,7 +100,7 @@ export default class UserService {
   }
 
   static async delete(id: number): Promise<User> {
-    const url = `${process.env.baseUrl}/api/user/delete/${id}`;
+    const url = `${process.env.baseUrl}/api/user/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<User>(url, {
       headers: {

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Separator } from "@/components/ui/Separator";
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/Table";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import type { Kategori } from "@/types/kategori";

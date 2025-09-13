@@ -45,7 +45,7 @@ export default class ProdukService {
 
   static async getDetailProduk(id: number): Promise<Produk | null> {
     try {
-      const url = `${process.env.baseUrl}/api/produk/view/${id}`;
+      const url = `${process.env.baseUrl}/api/produk/${id}`;
       const { data } = await apiClient.get<Produk>(url);
       return data;
     } catch (e) {
@@ -57,7 +57,7 @@ export default class ProdukService {
 
   static async getDetailProdukBySlug(slug: string): Promise<Produk | null> {
     try {
-      const url = `${process.env.baseUrl}/api/produk/view-by-slug/${slug}`;
+      const url = `${process.env.baseUrl}/api/produk/by-slug/${slug}`;
       const { data } = await apiClient.get<Produk>(url);
       return data;
     } catch (e) {
@@ -70,28 +70,31 @@ export default class ProdukService {
   static async save(body: FormData): Promise<Produk> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/produk/update/${id}`
-      : `${process.env.baseUrl}/api/produk/create`;
+      ? `${process.env.baseUrl}/api/produk/${id}`
+      : `${process.env.baseUrl}/api/produk`;
 
     await this.ensureToken();
 
-    const { data } = await apiClient.post<Produk>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+    const method = id ? "put" : "post";
+
+    const { data } = await apiClient.request<Produk>({
+      url,
+      method,
+      data: body,
+      headers: { Authorization: `Bearer ${this.token}` },
     });
 
     return data;
   }
 
   static async updateJumlahLihat(id: number): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/update-jumlah-lihat/${id}`;
+    const url = `${process.env.baseUrl}/api/produk/${id}/lihat`;
     const { data } = await apiClient.post<Produk>(url);
     return data;
   }
 
   static async delete(id: number): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/delete/${id}`;
+    const url = `${process.env.baseUrl}/api/produk/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Produk>(url, {
       headers: {
