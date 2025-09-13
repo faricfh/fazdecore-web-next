@@ -1,9 +1,9 @@
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import Link from "next/link";
-import FacebookIcon from "../icons/FacebookIcon";
-import InstagramIcon from "../icons/InstagramIcon";
 import { Pengaturan } from "@/types/pengaturan";
 import Image from "next/image";
+import FacebookIcon from "@/shared/icons/FacebookIcon";
+import InstagramIcon from "@/shared/icons/InstagramIcon";
 
 export default async function Footer() {
   const pengaturan: Pengaturan =

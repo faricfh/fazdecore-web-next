@@ -9,8 +9,8 @@ import { Pagination, Navigation } from "swiper/modules";
 import { useEffect, useState } from "react";
 import { Produk } from "@/types/produk";
 import { SwiperOptions } from "swiper/types";
-import ProdukItemSkeleton from "@/components/common/ProdukItemSkeleton";
-import ProdukItem from "@/components/common/ProdukItem";
+import ProdukItemSkeleton from "../../dekorasi/components/ProdukItemSkeleton";
+import ProdukItem from "../../dekorasi/components/ProdukItem";
 
 interface SwiperProdukProps {
   listProduk: Produk[];

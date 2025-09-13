@@ -1,6 +1,6 @@
+import MainLayout from '@/layouts/main/MainLayout';
 import '@/styles/main.css'
 
-import AppLayout from "@/layouts/AppLayout";
 import Script from "next/script";
 import NextTopLoader from 'nextjs-toploader';
 
@@ -11,10 +11,10 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <AppLayout>
+      <MainLayout>
         <NextTopLoader showSpinner={false} color='#ceac6e' />
         {children}
-      </AppLayout>
+      </MainLayout>
       <Script src="/background.js" strategy="lazyOnload" />
     </>
   );

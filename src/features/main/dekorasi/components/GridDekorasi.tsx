@@ -5,9 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Produk } from "@/types/produk";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { Pagination } from "@/features/main/dekorasi/components/Pagination";
-import ProdukItem from "@/components/common/ProdukItem";
-import ProdukItemSkeleton from "@/components/common/ProdukItemSkeleton";
 import { useProdukFilter } from "../hooks/useProdukFilter";
+import ProdukItemSkeleton from "./ProdukItemSkeleton";
+import ProdukItem from "./ProdukItem";
 
 export default function GridDekorasi() {
   const { filter } = useProdukFilter();

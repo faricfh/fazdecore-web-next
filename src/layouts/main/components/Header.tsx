@@ -3,9 +3,9 @@
 import useScrollPosition from "@/hooks/useScrollPosition";
 import Link from "next/link";
 import Image from "next/image";
-import NavLinks from "./partials/NavLinks";
 import useMenuToggle from "@/hooks/useMenuToggle";
 import HubungiButton from "@/features/main/home/components/HubungiButton";
+import NavLinks from "./NavLinks";
 
 export default function Header() {
 

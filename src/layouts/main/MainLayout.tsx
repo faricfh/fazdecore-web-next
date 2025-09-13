@@ -1,8 +1,8 @@
 import Aos from "@/components/common/Aos";
-import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <canvas id="bg"></canvas>
