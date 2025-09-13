@@ -32,34 +32,36 @@ export default function GaleriGridList({ data, page, perPage, total }: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {data.map((galeri, index) => (
-          <Card key={galeri.id} className="relative overflow-hidden">
-            <CardContent className="p-0">
-              <div className="relative w-full h-40">
-                <Image
-                  fill
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  src={galeri.url_gambar!}
-                  alt={`Gallery Image ${index + 1}`}
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="absolute top-2 right-2">
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="destructive"
-                  aria-label="Hapus gambar"
-                  onClick={() => onAskDelete(galeri.id)}
-                >
-                  <Trash2 />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="border rounded-lg p-4 sm:p-6 bg-background">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          {data.map((galeri, index) => (
+            <Card key={galeri.id} className="relative overflow-hidden p-0">
+              <CardContent className="p-0">
+                <div className="relative w-full aspect-[1/1] bg-muted">
+                  <Image
+                    width={500}
+                    height={500}
+                    src={galeri.url_gambar!}
+                    alt={`Galeri ${index + 1}`}
+                    className="object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute top-2 right-2">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="destructive"
+                    aria-label="Hapus gambar"
+                    onClick={() => onAskDelete(galeri.id)}
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
       <div className="mt-4">
         <DataTablePagination
