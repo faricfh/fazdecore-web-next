@@ -3,7 +3,7 @@ import UserService from "@features/admin/user/api/user.service";
 import { AppError } from "@/types/app";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
-import type { UserError } from "@features/admin/user/types";
+import type { ResetPasswordError } from "@features/admin/user/types";
 
 export function useResetPasswordUser<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -17,7 +17,7 @@ export function useResetPasswordUser<TFieldValues extends FieldValues>(
       form.clearErrors();
       opts?.onSuccess?.();
     },
-    onError: (error: AppError<UserError>) => {
+    onError: (error: AppError<ResetPasswordError>) => {
       handleFormError(form, error, { defaultField: opts?.defaultField });
     },
   });

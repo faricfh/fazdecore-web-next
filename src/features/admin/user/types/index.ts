@@ -15,3 +15,10 @@ export interface UserError {
   };
 }
 
+export interface ResetPasswordError {
+  message?: string | null;
+  errors?: {
+    password?: string[] | null;
+    password_confirmation?: string[] | null;
+  };
+}

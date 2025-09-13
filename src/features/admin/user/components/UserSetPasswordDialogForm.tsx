@@ -6,8 +6,9 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import type { User } from "@/types/user";
-import useSetPasswordUser from "@/features/admin/user/hooks/useSetPasswordUser";
+import { useResetPasswordUser } from "@/features/admin/user/hooks/useResetPasswordUser";
 import type { SetPassword } from "@/features/admin/user/types/set-password";
+import { useRouter } from "next/navigation";
 
 type Props = {
   user: User;
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
+  const router = useRouter();
   const form = useForm<SetPassword>({
     defaultValues: {
       password: "",
@@ -23,12 +25,12 @@ export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
     mode: "onSubmit",
   });
 
-  const { mutateAsync, isPending } = useSetPasswordUser((errs) => {
-    Object.entries(errs).forEach(([key, message]) => {
-      if (!message) return;
-      form.setError(key as keyof SetPassword, { message });
-    });
-  });
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useResetPasswordUser(form, { onSuccess });
 
   const onSubmit = async (values: SetPassword) => {
     const formData = new FormData();
@@ -38,7 +40,6 @@ export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
 
     try {
       await mutateAsync(formData);
-      onClosed?.();
     } catch { }
   };
 
