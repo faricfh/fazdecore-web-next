@@ -33,11 +33,11 @@ export default function GaleriGridList({ data, page, perPage, total }: Props) {
   return (
     <>
       <div className="border rounded-lg p-4 sm:p-6 bg-background">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
           {data.map((galeri, index) => (
             <Card key={galeri.id} className="relative overflow-hidden p-0">
               <CardContent className="p-0">
-                <div className="relative w-full aspect-[1/1] bg-muted">
+                <div className="relative w-full bg-muted">
                   <Image
                     width={500}
                     height={500}

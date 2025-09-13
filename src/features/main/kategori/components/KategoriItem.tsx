@@ -15,9 +15,10 @@ export default function KategoriItem({ kategori }: KategoriItemProps) {
     >
       <Image
         fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         src={kategori.url_gambar!}
         alt={kategori.nama!}
-        className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
       <div className="absolute bottom-0 w-full p-4">

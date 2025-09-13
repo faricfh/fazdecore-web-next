@@ -18,6 +18,7 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
       <div className="relative w-full aspect-[3/4] overflow-hidden">
         <Image
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           src={produk.url_gambar!}
           alt={`Gambar ${produk.nama}`}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

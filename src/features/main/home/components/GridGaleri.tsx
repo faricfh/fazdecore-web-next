@@ -35,14 +35,14 @@ export default function GridGaleri({ listGaleri }: GridGaleriProps) {
           href={galeri.url_gambar!}
           data-fancybox="gallery"
           data-caption={`Gambar ${index + 1}`}
-          className="relative group overflow-hidden rounded-xl transition duration-300 border border-white/10 hover:border-gold/60"
+          className="relative group overflow-hidden rounded-xl aspect-[1/1] transition duration-300 border border-white/10 hover:border-gold/60"
         >
           <Image
-            width={350}
-            height={260}
+            width={500}
+            height={500}
             src={galeri.url_gambar!}
             alt={`Gallery Image ${index + 1}`}
-            className="w-full h-40 sm:h-48 lg:h-64 object-cover transform transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transform transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
