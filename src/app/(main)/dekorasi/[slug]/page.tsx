@@ -5,10 +5,39 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import SwiperProduk from "@/features/main/home/widgets/SwiperProduk";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
+import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
+import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
-  title: "Detail Dekorasi",
-};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const produk = await ProdukService.getDetailProdukBySlug(slug);
+  if (!produk) {
+    return { title: "Dekorasi Tidak Ditemukan" };
+  }
+  const stripHtml = (html?: string | null) => (html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined);
+  const description = stripHtml(produk.deskripsi)?.slice(0, 160);
+  const url = `https://fazdecore.com/dekorasi/${slug}`;
+  return {
+    title: produk.nama ?? "Detail Dekorasi",
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: produk.nama ?? "Detail Dekorasi",
+      description: description,
+      url,
+      // Next.js Metadata API doesn't support OpenGraph type "product".
+      // Use "website" and rely on JSON-LD Product for rich results.
+      type: "website",
+      images: produk.url_gambar ? [{ url: produk.url_gambar, width: 1200, height: 630, alt: produk.nama ?? "Dekorasi" }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: produk.nama ?? "Detail Dekorasi",
+      description,
+      images: produk.url_gambar ? [produk.url_gambar] : undefined,
+    },
+  };
+}
 
 interface DekorasiDetailProps {
   params: Promise<{ slug: string }>;
@@ -34,6 +63,22 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://fazdecore.com/" },
+          { name: "Dekorasi", url: "https://fazdecore.com/dekorasi" },
+          { name: produk.nama!, url: `https://fazdecore.com/dekorasi/${slug}` },
+        ]}
+      />
+      <ProductJsonLd
+        name={produk.nama!}
+        url={`https://fazdecore.com/dekorasi/${slug}`}
+        description={produk.deskripsi || undefined}
+        images={produk.url_gambar ? [produk.url_gambar] : []}
+        sku={produk.id ?? undefined}
+        category={produk.nama_kategori}
+        offer={typeof produk.harga === "number" && produk.harga > 0 ? { price: produk.harga!, priceCurrency: "IDR", availability: "InStock" } : null}
+      />
       <div className="py-12">
         <div className="container-section">
         {/* <EnsureToUpdateJumlahLihat produk={produk} /> */}
