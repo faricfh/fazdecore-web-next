@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react";
 import useScrollPosition from "@/hooks/useScrollPosition";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,9 +9,20 @@ import HubungiButton from "@/features/main/home/components/HubungiButton";
 import NavLinks from "./NavLinks";
 
 export default function Header() {
-
   const isScrolled = useScrollPosition(50);
-  const { isMenuOpen, toggleMenu } = useMenuToggle(false);
+  const { isMenuOpen, toggleMenu, closeMenu } = useMenuToggle(false);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
 
   return (
     <header
@@ -74,16 +86,43 @@ export default function Header() {
               </svg>
             </button>
           </div>
-          <div
-            className={`justify-between items-center w-full lg:flex lg:w-auto lg:order-1 ${
-              isMenuOpen ? "block" : "hidden"
-            }`}
-            id="mobile-menu-2"
-          >
+
+          {/* Desktop nav */}
+          <div className="hidden lg:flex lg:w-auto lg:order-1">
             <NavLinks />
           </div>
         </div>
       </nav>
+
+      {/* Mobile full-screen overlay menu */}
+      {isMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] w-screen h-dvh flex flex-col overflow-y-auto bg-dark-gray text-white"
+          style={{ minHeight: "100vh" }}
+          id="mobile-menu-2"
+        >
+          <div className="flex items-center justify-between px-6 pt-3">
+            <Link href={"/"} className="flex items-center" onClick={closeMenu}>
+              <Image height={36} width={36} src="/images/logo.png" className="mr-3" alt="Logo" />
+              <span className="text-xl font-semibold text-gold">Fazdecore</span>
+            </Link>
+            <button
+              onClick={closeMenu}
+              aria-label="Tutup menu"
+              className="inline-flex items-center p-2 text-sm text-gold rounded-lg hover:text-white hover:bg-gold focus:outline-none"
+            >
+              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"></path>
+              </svg>
+            </button>
+          </div>
+          <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6">
+            <NavLinks variant="overlay" onNavigate={closeMenu} />
+          </div>
+        </div>
+      )}
     </header>
   );
 }
