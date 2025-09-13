@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import type { User } from "@/types/user";
-import useSaveUser from "@/features/admin/user/hooks/useSaveUser";
-import type { User as UserType } from "@/types/user";
+import { useRouter } from "next/navigation";
+import { useUpsertUser } from "@/features/admin/user/hooks/useUpsertUser";
 
 type UserFormValues = {
   id?: number | null;
@@ -23,6 +23,7 @@ type Props = {
 };
 
 export default function UserDialogForm({ user, onClosed }: Props) {
+  const router = useRouter();
   const form = useForm<UserFormValues>({
     defaultValues: {
       id: user?.id ?? null,
@@ -39,14 +40,12 @@ export default function UserDialogForm({ user, onClosed }: Props) {
     }
   }, [user?.id, form]);
 
-  const { mutateAsync, isPending } = useSaveUser((errs: Partial<Record<keyof UserType, string>>) => {
-    Object.entries(errs).forEach(([key, message]) => {
-      if (!message) return;
-      if (key === "id_user_role") return; // not a field in this form UI
-      if (key === "password" && user?.id) return; // ignore password error on edit form
-      form.setError(key as keyof UserFormValues, { message });
-    });
-  });
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useUpsertUser(form, { onSuccess });
 
   const onSubmit = async (values: UserFormValues) => {
     const formData = new FormData();
@@ -61,7 +60,6 @@ export default function UserDialogForm({ user, onClosed }: Props) {
 
     try {
       await mutateAsync(formData);
-      onClosed?.();
     } catch { }
   };
 
