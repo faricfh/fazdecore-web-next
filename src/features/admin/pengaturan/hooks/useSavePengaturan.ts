@@ -1,17 +1,18 @@
-import { useFlashStore } from "@/stores/useFlashStore";
 import { useMutation } from "@tanstack/react-query";
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import { AppError } from "@/types/app";
-import { Pengaturan } from "@/types/pengaturan";
-import { ValidationError } from "@/types/validation";
-import { parseValidationErrors } from "@/utils/validation";
-import { StatusCode } from "@/constants/statusCodes";
+import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { handleFormError } from "@/lib/formError";
+import { useFlashStore } from "@/stores/useFlashStore";
 
-export default function useSavePengaturan(
-  setErrors: React.Dispatch<Partial<Record<keyof Pengaturan, string>>>,
-  options?: {
-    onSuccessCallback?: () => void;
-  }
+type PengaturanError = {
+  errors?: Record<string, string[] | null>;
+  message?: string | null;
+};
+
+export function useSavePengaturan<TFieldValues extends FieldValues>(
+  form: UseFormReturn<TFieldValues>,
+  opts?: { defaultField?: Path<TFieldValues>; onSuccess?: () => void }
 ) {
   const { setFlash } = useFlashStore();
 
@@ -20,27 +21,12 @@ export default function useSavePengaturan(
       return await PengaturanService.updateAll(formData);
     },
     onSuccess: () => {
+      form.clearErrors();
       setFlash("success", "Berhasil", "Pengaturan berhasil disimpan");
-      options?.onSuccessCallback?.();
+      opts?.onSuccess?.();
     },
-    onError: (error) => {
-      const _error = error as AppError<ValidationError<Pengaturan>>;
-
-      if (_error?.status === StatusCode.UNPROCESSABLE_ENTITY) {
-        setFlash(
-          "error",
-          "Validasi Gagal",
-          "Periksa kembali data yang Anda masukkan"
-        );
-        setErrors(parseValidationErrors(_error.data));
-      } else {
-        setFlash(
-          "error",
-          "Terjadi Kesalahan",
-          _error.message || "Gagal memproses data."
-        );
-        throw _error;
-      }
+    onError: (error: AppError<PengaturanError>) => {
+      handleFormError(form, error, { defaultField: opts?.defaultField });
     },
   });
 }

@@ -1,220 +1,238 @@
 "use client";
 
-import ComponentCard from "@/components/common/ComponentCard";
-import Input from "@/components/form/input/InputField";
-import TextArea from "@/components/form/input/TextArea";
-import Label from "@/components/form/Label";
 import { Button } from "@/components/ui/Button";
-import { Pengaturan } from "@/types/pengaturan";
-import { FormEvent, useState } from "react";
+import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { pengaturanSchema } from "../../galeri/validations/pengaturanSchema";
-import useSavePengaturan from "../hooks/useSavePengaturan";
-import { mapZodErrors } from "@/utils/zodErrorHelper";
+import { Pengaturan } from "@/types/pengaturan";
+import { useSavePengaturan } from "../hooks/useSavePengaturan";
+
+type PengaturanFormValues = {
+  root?: string;
+  no_whatsapp: string;
+  hero_text: string;
+  hero_content: string;
+  deskripsi: string;
+  alamat: string;
+  email: string;
+  telepon: string;
+  facebook: string;
+  instagram: string;
+};
 
 interface PengaturanProps {
   pengaturan?: Pengaturan;
 }
 
 export default function PengaturanForm({ pengaturan }: PengaturanProps) {
-  const [errors, setErrors] = useState<
-    Partial<Record<keyof Pengaturan, string>>
-  >({});
+  const form = useForm<PengaturanFormValues>({
+    defaultValues: {
+      root: "",
+      no_whatsapp: pengaturan?.no_whatsapp ?? "",
+      hero_text: pengaturan?.hero_text ?? "",
+      hero_content: pengaturan?.hero_content ?? "",
+      deskripsi: pengaturan?.deskripsi ?? "",
+      alamat: pengaturan?.alamat ?? "",
+      email: pengaturan?.email ?? "",
+      telepon: pengaturan?.telepon ?? "",
+      facebook: pengaturan?.facebook ?? "",
+      instagram: pengaturan?.instagram ?? "",
+    },
+    resolver: zodResolver(pengaturanSchema),
+    mode: "onSubmit",
+  });
 
-  const { mutate: processSave, isPending } = useSavePengaturan(setErrors);
+  const { mutateAsync, isPending } = useSavePengaturan(form);
 
-  const [heroContent, setHeroContent] = useState(
-    pengaturan?.hero_content ?? ""
-  );
-  const [deskripsi, setDeskripsi] = useState(pengaturan?.deskripsi ?? "");
-  const [alamat, setAlamat] = useState(pengaturan?.alamat ?? "");
+  const onSubmit = async (values: PengaturanFormValues) => {
+    const formData = new FormData();
+    formData.append("no_whatsapp", values.no_whatsapp ?? "");
+    formData.append("hero_text", values.hero_text ?? "");
+    formData.append("hero_content", values.hero_content ?? "");
+    formData.append("deskripsi", values.deskripsi ?? "");
+    formData.append("alamat", values.alamat ?? "");
+    formData.append("email", values.email ?? "");
+    formData.append("telepon", values.telepon ?? "");
+    formData.append("facebook", values.facebook ?? "");
+    formData.append("instagram", values.instagram ?? "");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    const data = Object.fromEntries(formData.entries());
-    const result = pengaturanSchema.safeParse(data);
-
-    if (!result.success) {
-      const zodErrors = mapZodErrors<Pengaturan>(result.error);
-      setErrors(zodErrors);
-      return;
-    }
-
-    setErrors({});
-    processSave(formData);
+    try {
+      await mutateAsync(formData);
+    } catch {}
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Bagian Umum */}
-      <ComponentCard title="Bagian Umum">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div>
-            <Label>No WhatsApp</Label>
-            <Input
-              name="no_whatsapp"
-              type="text"
-              placeholder="Masukkan nomor WhatsApp"
-              defaultValue={pengaturan?.no_whatsapp ?? ""}
-              error={Boolean(errors.no_whatsapp)}
-            />
-            {errors.no_whatsapp && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.no_whatsapp}
-              </p>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        {form.formState.errors.root ? (
+          <FormField
+            control={form.control}
+            name="root"
+            render={() => (
+              <FormItem>
+                <FormMessage />
+              </FormItem>
             )}
-          </div>
-        </div>
-      </ComponentCard>
+          />
+        ) : null}
 
-      {/* Bagian Hero */}
-      <ComponentCard title="Bagian Hero">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div>
-            <Label>Hero Text</Label>
-            <Input
-              name="hero_text"
-              type="text"
-              placeholder="Masukkan teks hero"
-              defaultValue={pengaturan?.hero_text ?? ""}
-              error={Boolean(errors.hero_text)}
-            />
-            {errors.hero_text && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.hero_text}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Hero Konten</Label>
-            <TextArea
-              name="hero_content"
-              placeholder="Masukkan konten hero"
-              rows={3}
-              value={heroContent}
-              onChange={(val) => setHeroContent(val)}
-              error={Boolean(errors.hero_content)}
-            />
-            {errors.hero_content && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.hero_content}
-              </p>
-            )}
-          </div>
-        </div>
-      </ComponentCard>
+        <Card>
+          <CardHeader className="border-b">
+            <CardTitle>Bagian Umum</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="no_whatsapp"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>No WhatsApp</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Masukkan nomor WhatsApp" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </CardContent>
+        </Card>
 
-      {/* Bagian Footer */}
-      <ComponentCard title="Bagian Footer">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div>
-            <Label>Deskripsi</Label>
-            <TextArea
-              name="deskripsi"
-              placeholder="Masukkan deskripsi"
-              rows={3}
-              value={deskripsi}
-              onChange={(val) => setDeskripsi(val)}
-              error={Boolean(errors.deskripsi)}
-            />
-            {errors.deskripsi && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.deskripsi}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Alamat</Label>
-            <TextArea
-              name="alamat"
-              placeholder="Masukkan alamat"
-              rows={3}
-              value={alamat}
-              onChange={(val) => setAlamat(val)}
-              error={Boolean(errors.alamat)}
-            />
-            {errors.alamat && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.alamat}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Email</Label>
-            <Input
-              name="email"
-              type="email"
-              placeholder="Masukkan email"
-              defaultValue={pengaturan?.email ?? ""}
-              error={Boolean(errors.email)}
-            />
-            {errors.email && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.email}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Telepon</Label>
-            <Input
-              name="telepon"
-              type="text"
-              placeholder="Masukkan nomor telepon"
-              defaultValue={pengaturan?.telepon ?? ""}
-              error={Boolean(errors.telepon)}
-            />
-            {errors.telepon && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.telepon}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Facebook</Label>
-            <Input
-              name="facebook"
-              type="text"
-              placeholder="Link Facebook"
-              defaultValue={pengaturan?.facebook ?? ""}
-              error={Boolean(errors.facebook)}
-            />
-            {errors.facebook && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.facebook}
-              </p>
-            )}
-          </div>
-          <div>
-            <Label>Instagram</Label>
-            <Input
-              name="instagram"
-              type="text"
-              placeholder="Link Instagram"
-              defaultValue={pengaturan?.instagram ?? ""}
-              error={Boolean(errors.instagram)}
-            />
-            {errors.instagram && (
-              <p className="text-theme-xs text-error-500 mt-1.5">
-                {errors.instagram}
-              </p>
-            )}
-          </div>
-        </div>
-      </ComponentCard>
+        <Card>
+          <CardHeader className="border-b">
+            <CardTitle>Bagian Hero</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="hero_text"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Hero Text</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Masukkan teks hero" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="hero_content"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Hero Konten</FormLabel>
+                    <FormControl>
+                      <Textarea {...field} placeholder="Masukkan konten hero" rows={3} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </CardContent>
+        </Card>
 
-      {/* Tombol Submit */}
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          size="sm"
-          disabled={isPending}
-          className="w-full sm:w-36"
-        >
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </div>
-    </form>
+        <Card>
+          <CardHeader className="border-b">
+            <CardTitle>Bagian Footer</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="deskripsi"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Deskripsi</FormLabel>
+                    <FormControl>
+                      <Textarea {...field} placeholder="Masukkan deskripsi" rows={3} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="alamat"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Alamat</FormLabel>
+                    <FormControl>
+                      <Textarea {...field} placeholder="Masukkan alamat" rows={3} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input type="email" {...field} placeholder="Masukkan email" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="telepon"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Telepon</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Masukkan nomor telepon" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="facebook"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Facebook</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Link Facebook" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="instagram"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Instagram</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Link Instagram" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="flex justify-end">
+          <Button type="submit" size="sm" disabled={isPending} className="w-full sm:w-36">
+            {isPending ? "Menyimpan..." : "Simpan"}
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

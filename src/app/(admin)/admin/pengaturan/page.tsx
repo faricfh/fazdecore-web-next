@@ -11,7 +11,10 @@ export default async function Page() {
 
   return (
     <>
-      <PengaturanForm pengaturan={pengaturan} />
+      <div className="flex flex-col p-4">
+        <PengaturanForm pengaturan={pengaturan} />
+
+      </div>
     </>
   );
 }
