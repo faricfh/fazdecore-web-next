@@ -1,10 +1,10 @@
-import ShareButtons from "@/components/common/ShareButtons";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { formatRupiah } from "@/utils/currency";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SwiperProduk from "@/features/main/home/widgets/SwiperProduk";
+import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
 
 export const metadata: Metadata = {
   title: "Detail Dekorasi",

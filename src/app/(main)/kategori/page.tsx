@@ -1,4 +1,4 @@
-import KategoriItem from "@/components/common/KategoriItem";
+import KategoriItem from "@/features/main/kategori/components/KategoriItem";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 

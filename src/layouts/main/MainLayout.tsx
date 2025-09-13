@@ -1,6 +1,6 @@
-import Aos from "@/components/common/Aos";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Aos from "./components/Aos";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
