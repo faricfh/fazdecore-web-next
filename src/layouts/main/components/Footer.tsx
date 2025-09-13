@@ -17,7 +17,7 @@ export default async function Footer() {
           <Image
             width={96}
             height={96}
-            src="/images/logo.png"
+            src="/images/logo/logo.png"
             alt="FazDecore Logo"
             className="mb-4"
           />

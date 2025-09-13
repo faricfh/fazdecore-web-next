@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/logo/logo-dark.png",
+        url: "/images/logo/logo-square.png",
         width: 1200,
         height: 630,
         alt: "Dekorasi Fazdecore",
@@ -47,11 +47,11 @@ export const metadata: Metadata = {
     description:
       "Layanan dekorasi untuk berbagai acara penting. Percayakan dekorasi Anda pada Fazdecore.",
     site: "@fazdecore",
-    images: ["/images/logo/logo-dark.png"],
+    images: ["/images/logo/logo-square.png"],
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "/images/logo/logo-dark.png",
+    apple: "/images/logo/logo-square.png",
   },
   robots: {
     index: true,

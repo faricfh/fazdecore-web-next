@@ -38,7 +38,7 @@ export default function Header() {
             <Image
               height={36}
               width={36}
-              src="/images/logo.png"
+              src="/images/logo/logo.png"
               className="mr-3"
               alt="Logo"
             />
@@ -105,7 +105,7 @@ export default function Header() {
         >
           <div className="flex items-center justify-between px-6 pt-3">
             <Link href={"/"} className="flex items-center" onClick={closeMenu}>
-              <Image height={36} width={36} src="/images/logo.png" className="mr-3" alt="Logo" />
+              <Image height={36} width={36} src="/images/logo/logo.png" className="mr-3" alt="Logo" />
               <span className="text-xl font-semibold text-gold">Fazdecore</span>
             </Link>
             <button
