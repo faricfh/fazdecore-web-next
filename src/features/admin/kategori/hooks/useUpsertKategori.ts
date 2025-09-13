@@ -22,4 +22,3 @@ export function useUpsertKategori<TFieldValues extends FieldValues>(
     },
   });
 }
-

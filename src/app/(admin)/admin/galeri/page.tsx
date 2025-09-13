@@ -1,7 +1,6 @@
-import ComponentCard from "@/components/common/ComponentCard";
-import GaleriForm from "@/features/admin/galeri/components/GaleriForm";
 import GaleriGridList from "@/features/admin/galeri/components/GaleriGridList";
 import { Metadata } from "next";
+import CreateGaleriDialogButton from "@/features/admin/galeri/components/CreateGaleriDialogButton";
 
 export const metadata: Metadata = {
   title: "Galeri Gambar",
@@ -10,18 +9,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Form di sebelah kiri */}
-        <div className="md:col-span-1">
-          <GaleriForm />
+      <div className="flex flex-col p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between space-y-2 gap-x-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight">Galeri</h2>
+            <p className="text-muted-foreground">Kelola gambar galeri untuk katalog.</p>
+          </div>
+          <div>
+            <CreateGaleriDialogButton />
+          </div>
         </div>
-
-        {/* Grid di sebelah kanan */}
-        <div className="md:col-span-2">
-          <ComponentCard title="Daftar Galeri">
-            <GaleriGridList />
-          </ComponentCard>
-        </div>
+        <GaleriGridList />
       </div>
     </>
   );
