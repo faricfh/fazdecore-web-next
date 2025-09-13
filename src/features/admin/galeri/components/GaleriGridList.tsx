@@ -2,47 +2,38 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import useFetchGaleri from "../hooks/useFetchGaleri";
-import useDeleteGaleri from "../hooks/useDeleteGaleri";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Trash2 } from "lucide-react";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
+import type { Galeri } from "@/types/galeri";
+import DeleteGaleriDialog from "./DeleteGaleriDialog";
 
-export default function GaleriGridList() {
-  const [perPage] = useState(12);
-  const { listGaleri, totalPages, currentPage, isError, isLoading, refetch } =
-    useFetchGaleri(1, perPage);
+type Props = {
+  data: Galeri[];
+  page: number;
+  perPage: number;
+  total: number;
+};
 
-  const { mutate: processDelete } = useDeleteGaleri(refetch);
+export default function GaleriGridList({ data, page, perPage, total }: Props) {
+  const [openDelete, setOpenDelete] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const handleDelete = (id: number) => {
-    const confirmed = window.confirm(
-      "Apakah Anda yakin ingin menghapus data ini?"
-    );
-    if (confirmed) {
-      processDelete(id);
-    }
+  const onAskDelete = (id?: number | null) => {
+    if (!id) return;
+    setSelectedId(id);
+    setOpenDelete(true);
   };
 
-  if (isError) {
-    return (
-      <div className="text-red-500">Terjadi kesalahan saat memuat data</div>
-    );
-  }
-
-  if (isLoading) {
-    return <p className="text-gray-500 italic">Memuat gambar...</p>;
-  }
-
-  if (!listGaleri.length) {
+  if (!data.length) {
     return <p className="text-gray-500">Belum ada gambar.</p>;
   }
 
   return (
     <>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {listGaleri.map((galeri, index) => (
+        {data.map((galeri, index) => (
           <Card key={galeri.id} className="relative overflow-hidden">
             <CardContent className="p-0">
               <div className="relative w-full h-40">
@@ -61,7 +52,7 @@ export default function GaleriGridList() {
                   size="icon"
                   variant="destructive"
                   aria-label="Hapus gambar"
-                  onClick={() => handleDelete(galeri.id!)}
+                  onClick={() => onAskDelete(galeri.id)}
                 >
                   <Trash2 />
                 </Button>
@@ -72,12 +63,14 @@ export default function GaleriGridList() {
       </div>
       <div className="mt-4">
         <DataTablePagination
-          page={currentPage}
+          page={page}
           perPage={perPage}
-          total={totalPages}
+          total={total}
           queryKeys={{ page: "page", perPage: "perPage" }}
         />
       </div>
+
+      <DeleteGaleriDialog id={selectedId ?? undefined} open={openDelete} onOpenChange={setOpenDelete} />
     </>
   );
 }

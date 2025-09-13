@@ -1,12 +1,30 @@
 import GaleriGridList from "@/features/admin/galeri/components/GaleriGridList";
 import { Metadata } from "next";
 import CreateGaleriDialogButton from "@/features/admin/galeri/components/CreateGaleriDialogButton";
+import GaleriService from "@features/admin/galeri/api/galeri.service";
 
 export const metadata: Metadata = {
   title: "Galeri Gambar",
 };
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const page = Number(sp.page ?? 1) || 1;
+  const perPage = Number(sp.perPage ?? 10) || 10;
+
+  const { data, meta } = await GaleriService.getListGaleri({
+    page,
+    perPage,
+  });
+
+  const total = meta?.total ?? 0;
+  const currentPage = meta?.current_page ?? page;
+  const currentPerPage = meta?.per_page ?? perPage;
+
   return (
     <>
       <div className="flex flex-col p-4">
@@ -19,7 +37,7 @@ export default function Page() {
             <CreateGaleriDialogButton />
           </div>
         </div>
-        <GaleriGridList />
+        <GaleriGridList data={data} page={currentPage} perPage={currentPerPage} total={total} />
       </div>
     </>
   );
