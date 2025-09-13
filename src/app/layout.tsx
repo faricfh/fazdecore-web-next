@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { QueryProvider } from "@/providers/queryProvider";
+import { SITE_URL } from "@/constants/site";
 
 export const metadata: Metadata = {
   title: {
@@ -23,15 +24,15 @@ export const metadata: Metadata = {
   authors: [{ name: "Fazdecore Team", url: "https://fazdecore.com" }],
   creator: "Fazdecore",
   generator: "Next.js",
-  metadataBase: new URL("https://fazdecore.com"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "https://fazdecore.com",
+    canonical: SITE_URL,
   },
   openGraph: {
     title: "Fazdecore - Dekorasi untuk Akad, Ulang Tahun, Khitanan, Aqiqah",
     description:
       "Dekorasi elegan dan profesional untuk momen penting Anda. Tersedia layanan dekorasi untuk akad nikah, ulang tahun, khitanan, aqiqah, dan acara lainnya.",
-    url: "https://fazdecore.com",
+    url: SITE_URL,
     siteName: "Fazdecore",
     locale: "id_ID",
     type: "website",

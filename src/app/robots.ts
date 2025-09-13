@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/constants/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,8 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: ["/", "/dekorasi", "/kategori"],
       disallow: ["/admin", "/login"],
     },
-    sitemap: "https://fazdecore.com/sitemap.xml",
-    host: "https://fazdecore.com",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
-

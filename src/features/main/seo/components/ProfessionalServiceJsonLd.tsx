@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { SITE_LOGO, SITE_URL } from "@/constants/site";
 
 interface ProfessionalServiceJsonLdProps {
   name?: string;
@@ -15,10 +16,10 @@ interface ProfessionalServiceJsonLdProps {
 
 export default function ProfessionalServiceJsonLd({
   name = "Fazdecore",
-  url = "https://fazdecore.com",
+  url = SITE_URL,
   description =
     "Layanan dekorasi profesional untuk akad nikah, ulang tahun, khitanan, aqiqah, dan acara lainnya.",
-  logo = "https://fazdecore.com/images/logo/logo-square.png",
+  logo = SITE_LOGO,
   areaServed = "ID",
   type = "ProfessionalService",
 }: ProfessionalServiceJsonLdProps) {
@@ -38,4 +39,3 @@ export default function ProfessionalServiceJsonLd({
     <Script id="jsonld-professionalservice" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
   );
 }
-

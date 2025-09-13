@@ -31,7 +31,7 @@ export default function ProductJsonLd({
   category,
   offer,
 }: ProductJsonLdProps) {
-  const json: Record<string, any> = {
+  const json: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
@@ -63,4 +63,3 @@ export default function ProductJsonLd({
     />
   );
 }
-

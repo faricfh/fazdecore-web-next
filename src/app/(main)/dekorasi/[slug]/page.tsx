@@ -7,6 +7,7 @@ import SwiperProduk from "@/features/main/home/widgets/SwiperProduk";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
 import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import { ABSOLUTE_URL } from "@/constants/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   const stripHtml = (html?: string | null) => (html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined);
   const description = stripHtml(produk.deskripsi)?.slice(0, 160);
-  const url = `https://fazdecore.com/dekorasi/${slug}`;
+  const url = ABSOLUTE_URL(`/dekorasi/${slug}`);
   return {
     title: produk.nama ?? "Detail Dekorasi",
     description,
@@ -65,14 +66,14 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://fazdecore.com/" },
-          { name: "Dekorasi", url: "https://fazdecore.com/dekorasi" },
-          { name: produk.nama!, url: `https://fazdecore.com/dekorasi/${slug}` },
+          { name: "Home", url: ABSOLUTE_URL("/") },
+          { name: "Dekorasi", url: ABSOLUTE_URL("/dekorasi") },
+          { name: produk.nama!, url: ABSOLUTE_URL(`/dekorasi/${slug}`) },
         ]}
       />
       <ProductJsonLd
         name={produk.nama!}
-        url={`https://fazdecore.com/dekorasi/${slug}`}
+        url={ABSOLUTE_URL(`/dekorasi/${slug}`)}
         description={produk.deskripsi || undefined}
         images={produk.url_gambar ? [produk.url_gambar] : []}
         sku={produk.id ?? undefined}

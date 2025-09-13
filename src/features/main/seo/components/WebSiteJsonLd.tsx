@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { SITE_URL } from "@/constants/site";
 
 interface WebSiteJsonLdProps {
   name?: string;
@@ -8,7 +9,7 @@ interface WebSiteJsonLdProps {
 
 export default function WebSiteJsonLd({
   name = "Fazdecore",
-  url = "https://fazdecore.com",
+  url = SITE_URL,
   searchPathTemplate = "/?q={search_term_string}",
 }: WebSiteJsonLdProps) {
   const target = url.replace(/\/$/, "") + (searchPathTemplate.startsWith("/") ? "" : "/") + searchPathTemplate;
@@ -29,4 +30,3 @@ export default function WebSiteJsonLd({
     <Script id="jsonld-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
   );
 }
-
