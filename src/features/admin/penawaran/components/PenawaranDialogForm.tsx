@@ -12,6 +12,8 @@ import PenawaranService from "../api/penawaran.service";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { Produk } from "@/types/produk";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
+import { Pelanggan } from "@/types/pelanggan";
 
 type FormValues = {
   root?: string;
@@ -49,6 +51,7 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
 
   const [items, setItems] = useState<PenawaranItem[]>(() => data?.items ?? []);
   const [produkList, setProdukList] = useState<Produk[]>([]);
+  const [pelangganList, setPelangganList] = useState<Pelanggan[]>([]);
 
   useEffect(() => {
     if (data?.id) form.setValue("id", data.id);
@@ -61,7 +64,14 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
         setProdukList(res.data ?? []);
       } catch {}
     };
+    const fetchPelanggan = async () => {
+      try {
+        const p = await PelangganService.getAll();
+        setPelangganList(p);
+      } catch {}
+    };
     fetchProduk();
+    fetchPelanggan();
   }, []);
 
   const recalc = useMemo(() => (list: PenawaranItem[]) => {
@@ -152,10 +162,19 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
 
           <FormField control={form.control} name="id_pelanggan" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Pelanggan</FormLabel>
-              <FormControl>
-                <Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} placeholder="ID pelanggan" />
-              </FormControl>
+              <FormLabel>Pelanggan</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih pelanggan" />
+                </SelectTrigger>
+                <SelectContent>
+                  {pelangganList.map((pl) => (
+                    <SelectItem key={pl.id} value={String(pl.id)}>
+                      {pl.nama}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />

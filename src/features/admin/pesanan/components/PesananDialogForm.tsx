@@ -12,6 +12,10 @@ import PesananService from "../api/pesanan.service";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { Produk } from "@/types/produk";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
+import PenawaranService from "@/features/admin/penawaran/api/penawaran.service";
+import { Pelanggan } from "@/types/pelanggan";
+import { Penawaran } from "@/types/penawaran";
 
 type FormValues = {
   root?: string;
@@ -53,19 +57,29 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
 
   const [items, setItems] = useState<PesananItem[]>(() => data?.items ?? []);
   const [produkList, setProdukList] = useState<Produk[]>([]);
+  const [pelangganList, setPelangganList] = useState<Pelanggan[]>([]);
+  const [penawaranList, setPenawaranList] = useState<Penawaran[]>([]);
 
   useEffect(() => {
     if (data?.id) form.setValue("id", data.id);
   }, [data?.id, form]);
 
   useEffect(() => {
-    const fetchProduk = async () => {
+    const fetchRefs = async () => {
       try {
         const res = await ProdukService.getListProduk({ perPage: 100, page: 1 });
         setProdukList(res.data ?? []);
       } catch {}
+      try {
+        const pel = await PelangganService.getAll();
+        setPelangganList(pel);
+      } catch {}
+      try {
+        const pen = await PenawaranService.getList({ page: 1, perPage: 100 });
+        setPenawaranList(pen.data ?? []);
+      } catch {}
     };
-    fetchProduk();
+    fetchRefs();
   }, []);
 
   const recalc = useMemo(() => (list: PesananItem[]) => {
@@ -158,20 +172,38 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
 
           <FormField control={form.control} name="id_pelanggan" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Pelanggan</FormLabel>
-              <FormControl>
-                <Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} placeholder="ID pelanggan" />
-              </FormControl>
+              <FormLabel>Pelanggan</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih pelanggan" />
+                </SelectTrigger>
+                <SelectContent>
+                  {pelangganList.map((pl) => (
+                    <SelectItem key={pl.id} value={String(pl.id)}>
+                      {pl.nama}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />
 
           <FormField control={form.control} name="id_penawaran" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Penawaran</FormLabel>
-              <FormControl>
-                <Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} placeholder="ID penawaran" />
-              </FormControl>
+              <FormLabel>Penawaran</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih penawaran" />
+                </SelectTrigger>
+                <SelectContent>
+                  {penawaranList.map((pn) => (
+                    <SelectItem key={pn.id} value={String(pn.id)}>
+                      {pn.nomor || `Penawaran ${pn.id}`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />

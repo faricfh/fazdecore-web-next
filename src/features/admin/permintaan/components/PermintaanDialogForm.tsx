@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
@@ -11,6 +11,10 @@ import { useRouter } from "next/navigation";
 import type { Permintaan } from "@/types/permintaan";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import FormDatePicker from "@/components/form/FormDatePicker";
+import UserService from "@/features/admin/user/api/user.service";
+import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
+import { User } from "@/types/user";
+import { Pelanggan } from "@/types/pelanggan";
 
 type FormValues = {
   root?: string;
@@ -33,6 +37,8 @@ type Props = {
 
 export default function PermintaanDialogForm({ data, onClosed }: Props) {
   const router = useRouter();
+  const [users, setUsers] = useState<User[]>([]);
+  const [pelanggan, setPelanggan] = useState<Pelanggan[]>([]);
   const form = useForm<FormValues>({
     defaultValues: {
       root: "",
@@ -55,6 +61,20 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
       form.setValue("id", data.id);
     }
   }, [data?.id, form]);
+
+  useEffect(() => {
+    const fetchRefs = async () => {
+      try {
+        const u = await UserService.getAllUser();
+        setUsers(u);
+      } catch {}
+      try {
+        const p = await PelangganService.getAll();
+        setPelanggan(p);
+      } catch {}
+    };
+    fetchRefs();
+  }, []);
 
   const onSuccess = () => {
     onClosed?.();
@@ -102,15 +122,22 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             name="id_user"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>ID User (opsional)</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    {...field}
-                    value={field.value != null ? Number(field.value) : ("" as unknown as number)}
-                    placeholder="ID user"
-                  />
-                </FormControl>
+                <FormLabel>User (opsional)</FormLabel>
+                <Select
+                  value={field.value != null ? String(field.value) : undefined}
+                  onValueChange={(val) => field.onChange(Number(val))}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Pilih user" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {users.map((u) => (
+                      <SelectItem key={u.id ?? String(u.username)} value={String(u.id)}>
+                        {u.nama || u.username || `User ${u.id}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -121,15 +148,22 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             name="id_pelanggan"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>ID Pelanggan (opsional)</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    {...field}
-                    value={field.value != null ? Number(field.value) : ("" as unknown as number)}
-                    placeholder="ID pelanggan"
-                  />
-                </FormControl>
+                <FormLabel>Pelanggan (opsional)</FormLabel>
+                <Select
+                  value={field.value != null ? String(field.value) : undefined}
+                  onValueChange={(val) => field.onChange(Number(val))}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Pilih pelanggan" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {pelanggan.map((p) => (
+                      <SelectItem key={p.id ?? p.nama} value={String(p.id)}>
+                        {p.nama}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}

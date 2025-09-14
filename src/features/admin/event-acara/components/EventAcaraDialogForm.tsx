@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
@@ -10,6 +10,9 @@ import { useRouter } from "next/navigation";
 import { EventAcara } from "@/types/eventAcara";
 import EventAcaraService from "@features/admin/event-acara/api/eventAcara.service";
 import FormDatePicker from "@/components/form/FormDatePicker";
+import PesananService from "@/features/admin/pesanan/api/pesanan.service";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import { Pesanan } from "@/types/pesanan";
 
 type FormValues = {
   root?: string;
@@ -27,6 +30,7 @@ type Props = { data?: EventAcara | null; onClosed?: () => void };
 
 export default function EventAcaraDialogForm({ data, onClosed }: Props) {
   const router = useRouter();
+  const [pesananList, setPesananList] = useState<Pesanan[]>([]);
   const form = useForm<FormValues>({
     defaultValues: {
       root: "",
@@ -42,6 +46,15 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
   });
 
   useEffect(() => { if (data?.id) form.setValue("id", data.id) }, [data?.id, form]);
+  useEffect(() => {
+    const fetchPesanan = async () => {
+      try {
+        const res = await PesananService.getList({ page: 1, perPage: 100 });
+        setPesananList(res.data ?? []);
+      } catch {}
+    };
+    fetchPesanan();
+  }, []);
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -66,8 +79,19 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField control={form.control} name="id_pesanan" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Pesanan</FormLabel>
-              <FormControl><Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} /></FormControl>
+              <FormLabel>Pesanan</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih pesanan" />
+                </SelectTrigger>
+                <SelectContent>
+                  {pesananList.map((ps) => (
+                    <SelectItem key={ps.id} value={String(ps.id)}>
+                      {ps.kode || `Pesanan ${ps.id}`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />

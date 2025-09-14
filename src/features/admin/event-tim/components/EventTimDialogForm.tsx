@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
@@ -9,6 +9,11 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { EventTim } from "@/types/eventTim";
 import EventTimService from "@features/admin/event-tim/api/eventTim.service";
+import EventAcaraService from "@/features/admin/event-acara/api/eventAcara.service";
+import UserService from "@/features/admin/user/api/user.service";
+import { EventAcara } from "@/types/eventAcara";
+import { User } from "@/types/user";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 
 type FormValues = {
   root?: string;
@@ -22,6 +27,8 @@ type Props = { data?: EventTim | null; onClosed?: () => void };
 
 export default function EventTimDialogForm({ data, onClosed }: Props) {
   const router = useRouter();
+  const [events, setEvents] = useState<EventAcara[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
   const form = useForm<FormValues>({
     defaultValues: {
       root: "",
@@ -33,6 +40,19 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
   });
 
   useEffect(() => { if (data?.id) form.setValue("id", data.id) }, [data?.id, form]);
+  useEffect(() => {
+    const fetchRefs = async () => {
+      try {
+        const ev = await EventAcaraService.getList({ page: 1, perPage: 100 });
+        setEvents(ev.data ?? []);
+      } catch {}
+      try {
+        const us = await UserService.getAllUser();
+        setUsers(us);
+      } catch {}
+    };
+    fetchRefs();
+  }, []);
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -53,15 +73,37 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField control={form.control} name="id_event_acara" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Event Acara</FormLabel>
-              <FormControl><Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} /></FormControl>
+              <FormLabel>Event Acara</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih event acara" />
+                </SelectTrigger>
+                <SelectContent>
+                  {events.map((ev) => (
+                    <SelectItem key={ev.id} value={String(ev.id)}>
+                      {ev.judul}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="id_user" render={({ field }) => (
             <FormItem>
-              <FormLabel>ID User</FormLabel>
-              <FormControl><Input type="number" {...field} value={field.value != null ? Number(field.value) : ("" as unknown as number)} /></FormControl>
+              <FormLabel>User</FormLabel>
+              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Pilih user" />
+                </SelectTrigger>
+                <SelectContent>
+                  {users.map((u) => (
+                    <SelectItem key={u.id} value={String(u.id)}>
+                      {u.nama || u.username || `User ${u.id}`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )} />
@@ -81,4 +123,3 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
     </Form>
   );
 }
-
