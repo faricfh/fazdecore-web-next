@@ -21,13 +21,19 @@ export default class PermintaanService {
     if (filter.status) params.append("status", filter.status);
     if (filter.sort) params.append("sort", filter.sort);
     const url = `${process.env.baseUrl}/api/permintaan${params.toString() ? `?${params.toString()}` : ""}`;
-    return apiClient.get<Permintaan[]>(url);
+    await this.ensureToken();
+    return apiClient.get<Permintaan[]>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
   }
 
   static async getDetail(id: number): Promise<Permintaan | null> {
     try {
       const url = `${process.env.baseUrl}/api/permintaan/${id}`;
-      const { data } = await apiClient.get<Permintaan>(url);
+      await this.ensureToken();
+      const { data } = await apiClient.get<Permintaan>(url, {
+        headers: { Authorization: `Bearer ${this.token}` },
+      });
       return data;
     } catch (e) {
       const error = e as AxiosError;

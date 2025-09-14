@@ -27,13 +27,19 @@ export default class PelangganService {
     const queryString = queryParams.toString();
     const url = `${process.env.baseUrl}/api/pelanggan${queryString ? `?${queryString}` : ""}`;
 
-    return apiClient.get<Pelanggan[]>(url);
+    await this.ensureToken();
+    return apiClient.get<Pelanggan[]>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
   }
 
   static async getDetail(id: number): Promise<Pelanggan | null> {
     try {
       const url = `${process.env.baseUrl}/api/pelanggan/${id}`;
-      const { data } = await apiClient.get<Pelanggan>(url);
+      await this.ensureToken();
+      const { data } = await apiClient.get<Pelanggan>(url, {
+        headers: { Authorization: `Bearer ${this.token}` },
+      });
       return data;
     } catch (e) {
       const error = e as AxiosError;
