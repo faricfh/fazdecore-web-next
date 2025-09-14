@@ -9,6 +9,13 @@ import {
   Settings,
   Tags,
   Users,
+  Contact,
+  ClipboardList,
+  FileText,
+  ShoppingCart,
+  CreditCard,
+  MessageSquare,
+  CalendarCheck,
 } from "lucide-react"
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
@@ -53,6 +60,26 @@ const data = {
       url: ROUTES.ADMIN.GALERI,
       icon: Images,
     },
+    {
+      name: "Pelanggan",
+      url: ROUTES.ADMIN.PELANGGAN,
+      icon: Contact,
+    },
+    {
+      name: "Permintaan",
+      url: ROUTES.ADMIN.PERMINTAAN,
+      icon: ClipboardList,
+    },
+    {
+      name: "Penawaran",
+      url: ROUTES.ADMIN.PENAWARAN,
+      icon: FileText,
+    },
+    {
+      name: "Pesanan",
+      url: ROUTES.ADMIN.PESANAN,
+      icon: ShoppingCart,
+    },
   ],
   projects: [
     {
@@ -63,6 +90,26 @@ const data = {
     {
       name: "User",
       url: ROUTES.ADMIN.USER,
+      icon: Users,
+    },
+    {
+      name: "Pembayaran",
+      url: ROUTES.ADMIN.PEMBAYARAN,
+      icon: CreditCard,
+    },
+    {
+      name: "Komentar",
+      url: ROUTES.ADMIN.KOMENTAR,
+      icon: MessageSquare,
+    },
+    {
+      name: "Event Acara",
+      url: ROUTES.ADMIN.EVENT_ACARA,
+      icon: CalendarCheck,
+    },
+    {
+      name: "Event Tim",
+      url: ROUTES.ADMIN.EVENT_TIM,
       icon: Users,
     },
   ],
