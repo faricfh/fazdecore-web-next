@@ -20,6 +20,9 @@ type ComboboxProps = {
   disabled?: boolean;
   className?: string; // trigger button classes
   contentClassName?: string; // popover content classes
+  id?: string;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
 };
 
 export default function Combobox({
@@ -32,6 +35,9 @@ export default function Combobox({
   disabled,
   className,
   contentClassName,
+  id,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false);
 
@@ -58,6 +64,9 @@ export default function Combobox({
           role="combobox"
           aria-expanded={open}
           disabled={disabled}
+          id={id}
+          aria-invalid={ariaInvalid}
+          aria-describedby={ariaDescribedBy}
           className={cn(
             "w-full justify-between", 
             !value && "text-muted-foreground",
@@ -69,7 +78,7 @@ export default function Combobox({
       </PopoverTrigger>
       <PopoverContent className={cn("w-[--radix-popover-trigger-width] p-0", contentClassName)} align="start">
         <Command>
-          <CommandInput placeholder={searchPlaceholder} />
+          <CommandInput className="w-full" placeholder={searchPlaceholder} />
           <CommandList>
             <CommandEmpty>{emptyMessage}</CommandEmpty>
             <CommandGroup>
