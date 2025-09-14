@@ -24,7 +24,7 @@ export default async function SliderProdukTerbaru() {
         </div>
 
         {/* Bagian Konten Produk */}
-        <div className="w-full lg:w-2/3 lg:ml-8">
+        <div className="w-full lg:max-w-2/3 lg:ml-8">
           <SwiperProduk listProduk={listProduk} />
         </div>
       </div>
