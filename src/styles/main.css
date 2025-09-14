@@ -105,6 +105,7 @@ canvas {
 .btn-shine {
   position: relative;
   overflow: hidden;
+  display: inline-block; /* Ensure clipping works on <a> elements */
 }
 
 .btn-shine::after {
@@ -114,6 +115,7 @@ canvas {
   left: -40%;
   width: 50%;
   height: 320%;
+  border-radius: inherit; /* Match rounded button corners */
   transform: rotate(25deg) translateX(-160%);
   background: linear-gradient(
     to right,

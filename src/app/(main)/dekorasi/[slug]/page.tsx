@@ -112,7 +112,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
 
             {/* Deskripsi Produk */}
             <div
-              className="text-light-gray lg:text-lg mb-8 leading-relaxed"
+              className="text-light-gray lg:text-lg mb-8 leading-relaxed whitespace-pre-line"
               dangerouslySetInnerHTML={{
                 __html: produk.deskripsi!,
               }}
@@ -137,7 +137,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
             <a
               href={produk?.link_hubungi_wa || ""}
               target="_blank"
-              className="bg-gold text-white py-3 px-8 rounded-full text-lg hover:bg-gold/80 transition duration-300 ease-in-out shadow-[var(--shadow-elevated)]"
+              className="bg-gold text-white py-3 px-8 rounded-full hover:bg-gold/80 transition duration-300 ease-in-out shadow-[var(--shadow-elevated)]"
             >
               Hubungi Sekarang
             </a>
