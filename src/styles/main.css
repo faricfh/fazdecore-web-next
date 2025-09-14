@@ -161,7 +161,7 @@ canvas {
 /* Single sliding underline indicator for desktop nav */
 .nav-underline-indicator {
   position: absolute;
-  bottom: 1px;
+  bottom: -2px;
   height: 1px;
   background: var(--color-gold);
   border-radius: 9999px;
