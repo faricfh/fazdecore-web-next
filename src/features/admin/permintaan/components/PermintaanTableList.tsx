@@ -5,6 +5,7 @@ import DataTablePagination from "@/components/data-table/DataTablePagination";
 import { SimpleColumn } from "@/components/data-table/types";
 import { Permintaan } from "@/types/permintaan";
 import PermintaanTableSearch from "./PermintaanTableSearch";
+import PermintaanRowActions from "./PermintaanRowActions";
 
 type Props = {
   data: Permintaan[];
@@ -21,6 +22,16 @@ export default function PermintaanTableList({ data, page, perPage, total }: Prop
     { key: "sumber", header: "Sumber", className: "w-[140px]" },
     { key: "tanggal_event", header: "Tanggal Event", className: "w-[160px]" },
     { key: "status", header: "Status", className: "w-[120px]" },
+    {
+      key: "aksi",
+      header: "Aksi",
+      className: "w-[80px] text-center",
+      render: (p) => (
+        <div className="flex justify-center">
+          <PermintaanRowActions data={p} />
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -44,4 +55,3 @@ export default function PermintaanTableList({ data, page, perPage, total }: Prop
     </div>
   );
 }
-
