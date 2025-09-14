@@ -24,13 +24,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div className="flex flex-col p-4">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between space-y-2 gap-x-4">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Komentar</h2>
           <p className="text-muted-foreground">Kelola komentar pada konten.</p>
         </div>
+        <div>
+          <CreateKomentarDialogButton />
+        </div>
       </div>
-      <div className="mb-4 flex justify-end"><CreateKomentarDialogButton /></div>
       <KomentarTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
     </div>
   );
