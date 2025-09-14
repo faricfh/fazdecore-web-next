@@ -127,7 +127,7 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
                   value={field.value != null ? String(field.value) : undefined}
                   onValueChange={(val) => field.onChange(Number(val))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Pilih user" />
                   </SelectTrigger>
                   <SelectContent>
@@ -153,7 +153,7 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
                   value={field.value != null ? String(field.value) : undefined}
                   onValueChange={(val) => field.onChange(Number(val))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Pilih pelanggan" />
                   </SelectTrigger>
                   <SelectContent>
@@ -255,7 +255,7 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
               <FormLabel>Status</FormLabel>
               <FormControl>
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Pilih status" />
                   </SelectTrigger>
                   <SelectContent>

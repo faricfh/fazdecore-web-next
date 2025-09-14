@@ -75,7 +75,7 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
             <FormItem>
               <FormLabel>Event Acara</FormLabel>
               <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Pilih event acara" />
                 </SelectTrigger>
                 <SelectContent>
@@ -93,7 +93,7 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
             <FormItem>
               <FormLabel>User</FormLabel>
               <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Pilih user" />
                 </SelectTrigger>
                 <SelectContent>

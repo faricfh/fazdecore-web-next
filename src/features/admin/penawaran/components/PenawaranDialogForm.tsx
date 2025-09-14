@@ -164,7 +164,7 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
             <FormItem>
               <FormLabel>Pelanggan</FormLabel>
               <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Pilih pelanggan" />
                 </SelectTrigger>
                 <SelectContent>
@@ -230,7 +230,7 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
                         }
                       }}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Pilih produk" />
                       </SelectTrigger>
                       <SelectContent>

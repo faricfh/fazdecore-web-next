@@ -6,6 +6,7 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/comp
 import { Button } from "@/components/ui/Button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 import { Calendar } from "@/components/ui/Calendar";
+import { CalendarIcon } from "lucide-react";
 
 type Props<TFieldValues extends FieldValues> = {
   control: Control<TFieldValues>;
@@ -52,6 +53,7 @@ export function FormDatePicker<TFieldValues extends FieldValues>({
                     disabled={disabled}
                   >
                     {dateValue ? format(dateValue, df) + (withTime && timeValue ? ` ${timeValue}` : "") : placeholder}
+                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                   </Button>
                 </FormControl>
               </PopoverTrigger>

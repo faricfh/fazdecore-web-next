@@ -81,7 +81,7 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
             <FormItem>
               <FormLabel>Pesanan</FormLabel>
               <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Pilih pesanan" />
                 </SelectTrigger>
                 <SelectContent>
