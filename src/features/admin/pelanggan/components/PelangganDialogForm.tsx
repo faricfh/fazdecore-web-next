@@ -104,7 +104,7 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" {...field} placeholder="nama@contoh.com" />
+                <Input type="email" {...field} value={field.value ?? ""} placeholder="nama@contoh.com" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -118,7 +118,7 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
             <FormItem>
               <FormLabel>Telepon</FormLabel>
               <FormControl>
-                <Input {...field} placeholder="08xxxxxxxxxx" />
+                <Input {...field} value={field.value ?? ""} placeholder="08xxxxxxxxxx" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -132,7 +132,7 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
             <FormItem>
               <FormLabel>Alamat</FormLabel>
               <FormControl>
-                <Textarea {...field} placeholder="Alamat lengkap" />
+                <Textarea {...field} value={field.value ?? ""} placeholder="Alamat lengkap" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -146,7 +146,7 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
             <FormItem>
               <FormLabel>Catatan</FormLabel>
               <FormControl>
-                <Textarea {...field} placeholder="Catatan tambahan" />
+                <Textarea {...field} value={field.value ?? ""} placeholder="Catatan tambahan" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -165,4 +165,3 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
     </Form>
   );
 }
-

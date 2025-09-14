@@ -31,7 +31,7 @@ export default class PermintaanService {
       return data;
     } catch (e) {
       const error = e as AxiosError;
-      if ((error as any).status == StatusCode.NOT_FOUND) return null;
+      if (error.response?.status === StatusCode.NOT_FOUND) return null;
       throw error;
     }
   }
@@ -58,4 +58,3 @@ export default class PermintaanService {
     return data;
   }
 }
-
