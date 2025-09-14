@@ -9,6 +9,7 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { Pembayaran } from "@/types/pembayaran";
 import PembayaranService from "@features/admin/pembayaran/api/pembayaran.service";
+import FormDatePicker from "@/components/form/FormDatePicker";
 
 type FormValues = {
   root?: string;
@@ -84,13 +85,7 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
               <FormMessage />
             </FormItem>
           )} />
-          <FormField control={form.control} name="tanggal_bayar" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Tanggal Bayar</FormLabel>
-              <FormControl><Input type="date" {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
+          <FormDatePicker control={form.control} name={"tanggal_bayar"} label="Tanggal Bayar" />
           <FormField control={form.control} name="status" render={({ field }) => (
             <FormItem>
               <FormLabel>Status</FormLabel>
@@ -121,4 +116,3 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
     </Form>
   );
 }
-

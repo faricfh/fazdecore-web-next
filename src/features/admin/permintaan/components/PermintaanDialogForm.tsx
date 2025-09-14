@@ -10,6 +10,7 @@ import { useUpsertPermintaan } from "@features/admin/permintaan/hooks/useUpsertP
 import { useRouter } from "next/navigation";
 import type { Permintaan } from "@/types/permintaan";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import FormDatePicker from "@/components/form/FormDatePicker";
 
 type FormValues = {
   root?: string;
@@ -162,19 +163,7 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="tanggal_event"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Tanggal Event</FormLabel>
-                <FormControl>
-                  <Input type="date" {...field} value={field.value ?? ""} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          <FormDatePicker control={form.control} name={"tanggal_event"} label="Tanggal Event" />
 
           <FormField
             control={form.control}

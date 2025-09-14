@@ -9,6 +9,7 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { EventAcara } from "@/types/eventAcara";
 import EventAcaraService from "@features/admin/event-acara/api/eventAcara.service";
+import FormDatePicker from "@/components/form/FormDatePicker";
 
 type FormValues = {
   root?: string;
@@ -77,20 +78,8 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
               <FormMessage />
             </FormItem>
           )} />
-          <FormField control={form.control} name="tanggal_mulai" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Tanggal Mulai</FormLabel>
-              <FormControl><Input type="date" {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
-          <FormField control={form.control} name="tanggal_selesai" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Tanggal Selesai</FormLabel>
-              <FormControl><Input type="date" {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
+          <FormDatePicker control={form.control} name={"tanggal_mulai"} label="Tanggal Mulai" />
+          <FormDatePicker control={form.control} name={"tanggal_selesai"} label="Tanggal Selesai" />
         </div>
         <FormField control={form.control} name="lokasi_text" render={({ field }) => (
           <FormItem>
@@ -123,4 +112,3 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
     </Form>
   );
 }
-
