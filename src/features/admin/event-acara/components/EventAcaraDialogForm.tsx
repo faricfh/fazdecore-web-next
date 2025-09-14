@@ -11,7 +11,7 @@ import { EventAcara } from "@/types/eventAcara";
 import EventAcaraService from "@features/admin/event-acara/api/eventAcara.service";
 import FormDatePicker from "@/components/form/FormDatePicker";
 import PesananService from "@/features/admin/pesanan/api/pesanan.service";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox from "@/components/form/Combobox";
 import { Pesanan } from "@/types/pesanan";
 
 type FormValues = {
@@ -80,18 +80,12 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pesanan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pesanan</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih pesanan" />
-                </SelectTrigger>
-                <SelectContent>
-                  {pesananList.map((ps) => (
-                    <SelectItem key={ps.id} value={String(ps.id)}>
-                      {ps.kode || `Pesanan ${ps.id}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
+                placeholder="Pilih pesanan"
+              />
               <FormMessage />
             </FormItem>
           )} />

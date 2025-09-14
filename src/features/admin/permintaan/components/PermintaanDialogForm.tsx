@@ -9,7 +9,7 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useUpsertPermintaan } from "@features/admin/permintaan/hooks/useUpsertPermintaan";
 import { useRouter } from "next/navigation";
 import type { Permintaan } from "@/types/permintaan";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox from "@/components/form/Combobox";
 import FormDatePicker from "@/components/form/FormDatePicker";
 import UserService from "@/features/admin/user/api/user.service";
 import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
@@ -123,21 +123,12 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>User (opsional)</FormLabel>
-                <Select
-                  value={field.value != null ? String(field.value) : undefined}
-                  onValueChange={(val) => field.onChange(Number(val))}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Pilih user" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {users.map((u) => (
-                      <SelectItem key={u.id ?? String(u.username)} value={String(u.id)}>
-                        {u.nama || u.username || `User ${u.id}`}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
+                  placeholder="Pilih user"
+                />
                 <FormMessage />
               </FormItem>
             )}
@@ -149,21 +140,12 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Pelanggan (opsional)</FormLabel>
-                <Select
-                  value={field.value != null ? String(field.value) : undefined}
-                  onValueChange={(val) => field.onChange(Number(val))}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Pilih pelanggan" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {pelanggan.map((p) => (
-                      <SelectItem key={p.id ?? p.nama} value={String(p.id)}>
-                        {p.nama}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={pelanggan.map((p) => ({ value: p.id ?? "", label: p.nama ?? `Pelanggan ${p.id}` }))}
+                  placeholder="Pilih pelanggan"
+                />
                 <FormMessage />
               </FormItem>
             )}
@@ -254,17 +236,17 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             <FormItem>
               <FormLabel>Status</FormLabel>
               <FormControl>
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Pilih status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="draft">Draft</SelectItem>
-                    <SelectItem value="ditinjau">Ditinjau</SelectItem>
-                    <SelectItem value="ditolak">Ditolak</SelectItem>
-                    <SelectItem value="diproses">Diproses</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={field.value}
+                  onChange={(v) => field.onChange(String(v ?? ""))}
+                  options={[
+                    { value: "draft", label: "Draft" },
+                    { value: "ditinjau", label: "Ditinjau" },
+                    { value: "ditolak", label: "Ditolak" },
+                    { value: "diproses", label: "Diproses" },
+                  ]}
+                  placeholder="Pilih status"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

@@ -13,7 +13,7 @@ import EventAcaraService from "@/features/admin/event-acara/api/eventAcara.servi
 import UserService from "@/features/admin/user/api/user.service";
 import { EventAcara } from "@/types/eventAcara";
 import { User } from "@/types/user";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox from "@/components/form/Combobox";
 
 type FormValues = {
   root?: string;
@@ -74,36 +74,24 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_event_acara" render={({ field }) => (
             <FormItem>
               <FormLabel>Event Acara</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih event acara" />
-                </SelectTrigger>
-                <SelectContent>
-                  {events.map((ev) => (
-                    <SelectItem key={ev.id} value={String(ev.id)}>
-                      {ev.judul}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={events.map((ev) => ({ value: ev.id ?? "", label: ev.judul ?? `Event ${ev.id}` }))}
+                placeholder="Pilih event acara"
+              />
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="id_user" render={({ field }) => (
             <FormItem>
               <FormLabel>User</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih user" />
-                </SelectTrigger>
-                <SelectContent>
-                  {users.map((u) => (
-                    <SelectItem key={u.id} value={String(u.id)}>
-                      {u.nama || u.username || `User ${u.id}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
+                placeholder="Pilih user"
+              />
               <FormMessage />
             </FormItem>
           )} />

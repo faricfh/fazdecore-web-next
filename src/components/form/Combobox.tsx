@@ -1,50 +1,54 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { CheckIcon, ChevronsUpDownIcon } from "lucide-react"
+import * as React from "react";
+import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/Button"
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/Command"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/Popover"
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/Command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 
-const frameworks = [
-  {
-    value: "next.js",
-    label: "Next.js",
-  },
-  {
-    value: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    value: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    value: "remix",
-    label: "Remix",
-  },
-  {
-    value: "astro",
-    label: "Astro",
-  },
-]
+export type ComboOption = { value: string | number; label: string };
 
-export function ExampleCombobox() {
-  const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState("")
+type ComboboxProps = {
+  value?: string | number | null;
+  onChange?: (value: string | number | null, option?: ComboOption) => void;
+  options: ComboOption[];
+  placeholder?: string;
+  searchPlaceholder?: string;
+  emptyMessage?: string;
+  disabled?: boolean;
+  className?: string; // trigger button classes
+  contentClassName?: string; // popover content classes
+};
+
+export default function Combobox({
+  value,
+  onChange,
+  options,
+  placeholder = "Pilih...",
+  searchPlaceholder = "Cari...",
+  emptyMessage = "Tidak ada data.",
+  disabled,
+  className,
+  contentClassName,
+}: ComboboxProps) {
+  const [open, setOpen] = React.useState(false);
+
+  const selected = React.useMemo(() => options.find((o) => String(o.value) === String(value ?? "")), [options, value]);
+
+  const handleSelect = (currentValue: string) => {
+    const opt = options.find((o) => String(o.value) === currentValue);
+    const nextVal = opt ? opt.value : null;
+
+    if (currentValue === String(value ?? "")) {
+      onChange?.(null, undefined);
+    } else {      
+      onChange?.(nextVal, opt);
+    }
+    
+    setOpen(false);
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -53,36 +57,26 @@ export function ExampleCombobox() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          disabled={disabled}
+          className={cn(
+            "w-full justify-between", 
+            !value && "text-muted-foreground",
+            className)}
         >
-          {value
-            ? frameworks.find((framework) => framework.value === value)?.label
-            : "Select framework..."}
-          <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+          {selected ? selected.label : placeholder}
+          <ChevronsUpDownIcon className="opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className={cn("w-[--radix-popover-trigger-width] p-0", contentClassName)} align="start">
         <Command>
-          <CommandInput placeholder="Search framework..." />
+          <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>{emptyMessage}</CommandEmpty>
             <CommandGroup>
-              {frameworks.map((framework) => (
-                <CommandItem
-                  key={framework.value}
-                  value={framework.value}
-                  onSelect={(currentValue) => {
-                    setValue(currentValue === value ? "" : currentValue)
-                    setOpen(false)
-                  }}
-                >
-                  <CheckIcon
-                    className={cn(
-                      "mr-2 h-4 w-4",
-                      value === framework.value ? "opacity-100" : "opacity-0"
-                    )}
-                  />
-                  {framework.label}
+              {options.map((o) => (
+                <CommandItem key={String(o.value)} value={String(o.label)} onSelect={() => handleSelect(String(o.value))}>
+                  {o.label}
+                  <CheckIcon className={cn("ml-auto", String(value ?? "") === String(o.value) ? "opacity-100" : "opacity-0")} />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -90,5 +84,5 @@ export function ExampleCombobox() {
         </Command>
       </PopoverContent>
     </Popover>
-  )
+  );
 }

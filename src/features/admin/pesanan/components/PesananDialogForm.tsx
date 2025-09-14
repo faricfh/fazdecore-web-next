@@ -11,7 +11,7 @@ import type { Pesanan, PesananItem } from "@/types/pesanan";
 import PesananService from "../api/pesanan.service";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { Produk } from "@/types/produk";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox from "@/components/form/Combobox";
 import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
 import PenawaranService from "@/features/admin/penawaran/api/penawaran.service";
 import { Pelanggan } from "@/types/pelanggan";
@@ -173,18 +173,12 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pelanggan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pelanggan</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih pelanggan" />
-                </SelectTrigger>
-                <SelectContent>
-                  {pelangganList.map((pl) => (
-                    <SelectItem key={pl.id} value={String(pl.id)}>
-                      {pl.nama}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={pelangganList.map((pl) => ({ value: pl.id ?? "", label: pl.nama ?? `Pelanggan ${pl.id}` }))}
+                placeholder="Pilih pelanggan"
+              />
               <FormMessage />
             </FormItem>
           )} />
@@ -192,18 +186,12 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_penawaran" render={({ field }) => (
             <FormItem>
               <FormLabel>Penawaran</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih penawaran" />
-                </SelectTrigger>
-                <SelectContent>
-                  {penawaranList.map((pn) => (
-                    <SelectItem key={pn.id} value={String(pn.id)}>
-                      {pn.nomor || `Penawaran ${pn.id}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={penawaranList.map((pn) => ({ value: pn.id ?? "", label: pn.nomor || `Penawaran ${pn.id}` }))}
+                placeholder="Pilih penawaran"
+              />
               <FormMessage />
             </FormItem>
           )} />
@@ -238,26 +226,19 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
               items.map((it, idx) => (
                 <div key={idx} className="grid grid-cols-12 gap-2 p-2 items-center border-t">
                   <div className="col-span-4 space-y-2">
-                    <Select
-                      value={it.id_produk != null ? String(it.id_produk) : undefined}
-                      onValueChange={(val) => {
-                        const prod = produkList.find((p) => String(p.id) === val);
+                    <Combobox
+                      value={it.id_produk ?? null}
+                      onChange={(val) => {
+                        const prod = produkList.find((p) => String(p.id) === String(val ?? ""));
                         if (prod) {
                           updateItem(idx, { id_produk: prod.id ?? null, nama_item: prod.nama ?? "", harga_satuan: prod.harga ?? 0 });
                         } else {
                           updateItem(idx, { id_produk: null });
                         }
                       }}
-                    >
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Pilih produk" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {produkList.map((p) => (
-                          <SelectItem key={p.id} value={String(p.id)}>{p.nama}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      options={produkList.map((p) => ({ value: p.id ?? "", label: p.nama ?? `Produk ${p.id}` }))}
+                      placeholder="Pilih produk"
+                    />
                     <Input value={it.nama_item ?? ""} onChange={(e) => updateItem(idx, { nama_item: e.target.value })} placeholder="Nama item" />
                   </div>
                   <div className="col-span-2">

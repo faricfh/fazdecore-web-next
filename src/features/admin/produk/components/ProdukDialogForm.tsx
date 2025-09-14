@@ -6,7 +6,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox, { ComboOption } from "@/components/form/Combobox";
 import { useQuery } from "@tanstack/react-query";
 import { useUpsertProduk } from "@features/admin/produk/hooks/useUpsertProduk";
 import { useRouter } from "next/navigation";
@@ -63,7 +63,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
 
   const { mutateAsync, isPending } = useUpsertProduk(form, { onSuccess });
 
-  const kategoriItems = useMemo(
+  const kategoriItems = useMemo<ComboOption[]>(
     () => kategoriList.map((k) => ({ value: String(k.id ?? ""), label: k.nama ?? "" })),
     [kategoriList]
   );
@@ -134,18 +134,13 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
             <FormItem>
               <FormLabel>Kategori</FormLabel>
               <FormControl>
-                <Select value={field.value} onValueChange={field.onChange} disabled={kategoriLoading}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Pilih Kategori" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {kategoriItems.map((k) => (
-                      <SelectItem key={k.value} value={k.value}>
-                        {k.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={field.value || null}
+                  onChange={(val) => field.onChange(String(val ?? ""))}
+                  options={kategoriItems}
+                  placeholder="Pilih Kategori"
+                  disabled={kategoriLoading}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

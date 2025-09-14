@@ -12,7 +12,7 @@ import PembayaranService from "@features/admin/pembayaran/api/pembayaran.service
 import FormDatePicker from "@/components/form/FormDatePicker";
 import PesananService from "@features/admin/pesanan/api/pesanan.service";
 import { Pesanan } from "@/types/pesanan";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
+import Combobox from "@/components/form/Combobox";
 
 type FormValues = {
   root?: string;
@@ -80,18 +80,12 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pesanan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pesanan</FormLabel>
-              <Select value={field.value != null ? String(field.value) : undefined} onValueChange={(v) => field.onChange(Number(v))}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih pesanan" />
-                </SelectTrigger>
-                <SelectContent>
-                  {pesananList.map((ps) => (
-                    <SelectItem key={ps.id} value={String(ps.id)}>
-                      {ps.kode || `Pesanan ${ps.id}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                value={field.value ?? null}
+                onChange={(v) => field.onChange(v as number | null)}
+                options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
+                placeholder="Pilih pesanan"
+              />
               <FormMessage />
             </FormItem>
           )} />
