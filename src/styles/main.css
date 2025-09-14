@@ -100,3 +100,32 @@ canvas {
   background-clip: text;
   color: transparent;
 }
+
+/* Subtle shine effect for buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 50%;
+  height: 320%;
+  transform: rotate(25deg) translateX(-160%);
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0)
+  );
+  transition: transform 0.8s ease-in-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.btn-shine:hover::after {
+  transform: rotate(25deg) translateX(260%);
+}

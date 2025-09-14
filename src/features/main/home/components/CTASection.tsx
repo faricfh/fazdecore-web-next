@@ -11,7 +11,7 @@ export default function CTASection() {
           <p className="text-gray-300 text-base sm:text-lg mb-8">
           Konsultasikan kebutuhan acara Anda bersama tim ahli kami. Kami siap membantu menjadikan momen Anda lebih istimewa.
           </p>
-          <HubungiButton className="px-6 py-3 text-sm sm:text-base font-semibold tracking-wider text-white bg-gold rounded-full shadow-[var(--shadow-elevated)] hover:bg-gold/80 transition-all duration-300 cursor-pointer" />
+          <HubungiButton className="btn-shine px-6 py-3 text-sm sm:text-base font-semibold tracking-wider text-white bg-gold rounded-full shadow-[var(--shadow-elevated)] hover:bg-gold/80 transition-all duration-300 cursor-pointer" />
         </div>
       </div>
     </section>
