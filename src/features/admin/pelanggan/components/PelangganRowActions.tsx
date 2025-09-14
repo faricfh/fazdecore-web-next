@@ -34,7 +34,7 @@ export default function PelangganRowActions({ pelanggan }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPelangganDialog id={pelanggan.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditPelangganDialog pelanggan={pelanggan} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePelangganDialog id={pelanggan.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );

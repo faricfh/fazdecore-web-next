@@ -34,9 +34,8 @@ export default function PenawaranRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPenawaranDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditPenawaranDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePenawaranDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

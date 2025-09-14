@@ -34,9 +34,8 @@ export default function PermintaanRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPermintaanDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditPermintaanDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePermintaanDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

@@ -14,6 +14,8 @@ type Props<TFieldValues extends FieldValues> = {
   placeholder?: string;
   dateFormat?: string;
   disabled?: boolean;
+  withTime?: boolean;
+  timeLabel?: string;
 };
 
 export function FormDatePicker<TFieldValues extends FieldValues>({
@@ -23,13 +25,20 @@ export function FormDatePicker<TFieldValues extends FieldValues>({
   placeholder = "Pilih tanggal",
   dateFormat: df = "yyyy-MM-dd",
   disabled,
+  withTime = false,
+  timeLabel = "Waktu",
 }: Props<TFieldValues>) {
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => {
-        const dateValue = field.value ? new Date(field.value as string) : undefined;
+        const valueStr = (field.value as string) || "";
+        const timeMatch = valueStr.match(/\b(\d{2}:\d{2})\b/);
+        const timeValue = timeMatch?.[1] ?? "";
+        // Extract date-only portion by splitting at space (fallback to valueStr if ISO only)
+        const datePart = valueStr.split(" ")[0];
+        const dateValue = datePart ? new Date(datePart) : undefined;
         return (
           <FormItem>
             {label ? <FormLabel>{label}</FormLabel> : null}
@@ -42,16 +51,40 @@ export function FormDatePicker<TFieldValues extends FieldValues>({
                     className="w-full justify-start font-normal"
                     disabled={disabled}
                   >
-                    {dateValue ? format(dateValue, df) : placeholder}
+                    {dateValue ? format(dateValue, df) + (withTime && timeValue ? ` ${timeValue}` : "") : placeholder}
                   </Button>
                 </FormControl>
               </PopoverTrigger>
-              <PopoverContent align="start" className="p-0">
+              <PopoverContent align="start" className="p-2 space-y-2">
                 <Calendar
                   mode="single"
                   selected={dateValue}
-                  onSelect={(d) => field.onChange(d ? format(d, df) : "")}
+                  onSelect={(d) => {
+                    if (!d) return field.onChange("");
+                    const dateText = format(d, df);
+                    field.onChange(withTime && timeValue ? `${dateText} ${timeValue}` : dateText);
+                  }}
                 />
+                {withTime ? (
+                  <div className="flex items-center gap-2">
+                    <FormLabel className="text-xs text-muted-foreground">{timeLabel}</FormLabel>
+                    <input
+                      type="time"
+                      value={timeValue}
+                      onChange={(e) => {
+                        const t = e.target.value;
+                        if (dateValue) {
+                          const dateText = format(dateValue, df);
+                          field.onChange(t ? `${dateText} ${t}` : dateText);
+                        } else {
+                          // if no date picked yet, keep time only until date chosen
+                          field.onChange(t);
+                        }
+                      }}
+                      className="border rounded-md px-2 py-1 text-sm"
+                    />
+                  </div>
+                ) : null}
               </PopoverContent>
             </Popover>
             <FormMessage />

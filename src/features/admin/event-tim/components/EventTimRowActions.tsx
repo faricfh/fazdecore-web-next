@@ -32,9 +32,8 @@ export default function EventTimRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditEventTimDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditEventTimDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeleteEventTimDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

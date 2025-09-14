@@ -32,9 +32,8 @@ export default function KomentarRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditKomentarDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditKomentarDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeleteKomentarDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

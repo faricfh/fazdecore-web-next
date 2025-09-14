@@ -34,9 +34,8 @@ export default function PesananRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPesananDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditPesananDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePesananDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

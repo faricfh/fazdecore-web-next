@@ -32,9 +32,8 @@ export default function PembayaranRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPembayaranDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditPembayaranDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePembayaranDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

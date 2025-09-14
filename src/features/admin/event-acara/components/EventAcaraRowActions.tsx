@@ -32,9 +32,8 @@ export default function EventAcaraRowActions({ data }: Props) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditEventAcaraDialog id={data.id ?? null} open={editOpen} onOpenChange={setEditOpen} />
+      <EditEventAcaraDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeleteEventAcaraDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );
 }
-

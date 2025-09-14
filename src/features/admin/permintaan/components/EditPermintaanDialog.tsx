@@ -1,28 +1,10 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/AppDialog";
 import PermintaanDialogForm from "./PermintaanDialogForm";
-import { useEffect, useState } from "react";
-import PermintaanService from "@features/admin/permintaan/api/permintaan.service";
 import { Permintaan } from "@/types/permintaan";
 
-type Props = {
-  id: number | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-};
+type Props = { data: Permintaan; open: boolean; onOpenChange: (open: boolean) => void };
 
-export default function EditPermintaanDialog({ id, open, onOpenChange }: Props) {
-  const [data, setData] = useState<Permintaan | null>(null);
-
-  useEffect(() => {
-    const fetch = async () => {
-      if (id) {
-        const d = await PermintaanService.getDetail(id);
-        setData(d);
-      }
-    };
-    if (open) fetch();
-  }, [id, open]);
-
+export default function EditPermintaanDialog({ data, open, onOpenChange }: Props) {
   if (!open) return null;
 
   return (
@@ -31,9 +13,8 @@ export default function EditPermintaanDialog({ id, open, onOpenChange }: Props) 
         <DialogHeader className="-mx-6 -mt-6 px-6 py-4 border-b flex flex-row items-center">
           <DialogTitle>Ubah Permintaan</DialogTitle>
         </DialogHeader>
-        <PermintaanDialogForm data={data ?? undefined} onClosed={() => onOpenChange(false)} />
+        <PermintaanDialogForm data={data} onClosed={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   );
 }
-
