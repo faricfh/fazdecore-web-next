@@ -28,6 +28,15 @@ export default class PenawaranService {
     return apiClient.get<Penawaran[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
+  static async getAll(): Promise<Penawaran[]> {
+    const url = `${process.env.baseUrl}/api/penawaran?all=true`;
+    await this.ensureToken();
+    const { data } = await apiClient.get<Penawaran[]>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+
   static async getDetail(id: number): Promise<Penawaran | null> {
     try {
       const url = `${process.env.baseUrl}/api/penawaran/${id}`;
@@ -57,4 +66,3 @@ export default class PenawaranService {
     return data;
   }
 }
-

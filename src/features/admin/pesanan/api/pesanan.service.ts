@@ -28,6 +28,15 @@ export default class PesananService {
     return apiClient.get<Pesanan[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
+  static async getAll(): Promise<Pesanan[]> {
+    const url = `${process.env.baseUrl}/api/pesanan?all=true`;
+    await this.ensureToken();
+    const { data } = await apiClient.get<Pesanan[]>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+
   static async getDetail(id: number): Promise<Pesanan | null> {
     try {
       const url = `${process.env.baseUrl}/api/pesanan/${id}`;
@@ -57,4 +66,3 @@ export default class PesananService {
     return data;
   }
 }
-

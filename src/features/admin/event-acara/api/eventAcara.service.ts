@@ -28,6 +28,15 @@ export default class EventAcaraService {
     return apiClient.get<EventAcara[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
+  static async getAll(): Promise<EventAcara[]> {
+    const url = `${process.env.baseUrl}/api/event-acara?all=true`;
+    await this.ensureToken();
+    const { data } = await apiClient.get<EventAcara[]>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+
   static async getDetail(id: number): Promise<EventAcara | null> {
     try {
       const url = `${process.env.baseUrl}/api/event-acara/${id}`;
@@ -57,4 +66,3 @@ export default class EventAcaraService {
     return data;
   }
 }
-

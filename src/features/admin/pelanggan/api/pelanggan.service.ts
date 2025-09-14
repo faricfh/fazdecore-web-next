@@ -49,7 +49,7 @@ export default class PelangganService {
   }
 
   static async getAll(): Promise<Pelanggan[]> {
-    const url = `${process.env.baseUrl}/api/pelanggan?perPage=100&page=1`;
+    const url = `${process.env.baseUrl}/api/pelanggan?all=true`;
     await this.ensureToken();
     const { data } = await apiClient.get<Pelanggan[]>(url, {
       headers: { Authorization: `Bearer ${this.token}` },
