@@ -44,7 +44,7 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
     mode: "onSubmit",
   });
 
-  const { data: kategoriList = [], isLoading: kategoriLoading } = useQuery({
+  const { data: kategoriList = [] } = useQuery({
     queryKey: ["admin-all-kategori"],
     queryFn: () => KategoriService.getAllKategori(),
     staleTime: 5 * 60 * 1000,
@@ -139,7 +139,6 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
                   onChange={(val) => field.onChange(String(val ?? ""))}
                   options={kategoriItems}
                   placeholder="Pilih Kategori"
-                  disabled={kategoriLoading}
                 />
               </FormControl>
               <FormMessage />

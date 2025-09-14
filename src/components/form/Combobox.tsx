@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDownIcon, Loader2Icon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -23,6 +23,7 @@ type ComboboxProps = {
   id?: string;
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
+  loading?: boolean;
 };
 
 export default function Combobox({
@@ -38,6 +39,7 @@ export default function Combobox({
   id,
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
+  loading = false,
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false);
 
@@ -73,7 +75,11 @@ export default function Combobox({
             className)}
         >
           {selected ? selected.label : placeholder}
-          <ChevronsUpDownIcon className="opacity-50" />
+          {loading ? (
+            <Loader2Icon className="opacity-50 animate-spin" />
+          ) : (
+            <ChevronsUpDownIcon className="opacity-50" />
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent className={cn("w-[--radix-popover-trigger-width] p-0", contentClassName)} align="start">
