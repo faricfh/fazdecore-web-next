@@ -1,6 +1,27 @@
-export const metadata = { title: "Daftar Komentar" };
+import { Metadata } from "next";
+import KomentarService from "@features/admin/komentar/api/komentar.service";
+import KomentarTableList from "@/features/admin/komentar/components/KomentarTableList";
+import CreateKomentarDialogButton from "@/features/admin/komentar/components/CreateKomentarDialogButton";
 
-export default function Page() {
+export const metadata: Metadata = { title: "Daftar Komentar" };
+
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const page = Number(sp.page ?? 1) || 1;
+  const perPage = Number(sp.perPage ?? 10) || 10;
+  const sort = typeof sp.sort === "string" ? sp.sort : undefined;
+  const order = typeof sp.order === "string" ? sp.order : undefined;
+
+  const { data, meta } = await KomentarService.getList({
+    page,
+    perPage,
+    sort: sort && order ? `${sort}:${order}` : sort ?? undefined,
+  });
+
+  const total = meta?.total ?? 0;
+  const currentPage = meta?.current_page ?? page;
+  const currentPerPage = meta?.per_page ?? perPage;
+
   return (
     <div className="flex flex-col p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
@@ -9,8 +30,8 @@ export default function Page() {
           <p className="text-muted-foreground">Kelola komentar pada konten.</p>
         </div>
       </div>
-      <div className="text-muted-foreground">Segera hadir.</div>
+      <div className="mb-4 flex justify-end"><CreateKomentarDialogButton /></div>
+      <KomentarTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
     </div>
   );
 }
-

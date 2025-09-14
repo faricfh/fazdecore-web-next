@@ -9,6 +9,9 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import type { Penawaran, PenawaranItem } from "@/types/penawaran";
 import PenawaranService from "../api/penawaran.service";
+import ProdukService from "@features/admin/produk/api/produk.service";
+import { Produk } from "@/types/produk";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 
 type FormValues = {
   root?: string;
@@ -45,10 +48,21 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
   });
 
   const [items, setItems] = useState<PenawaranItem[]>(() => data?.items ?? []);
+  const [produkList, setProdukList] = useState<Produk[]>([]);
 
   useEffect(() => {
     if (data?.id) form.setValue("id", data.id);
   }, [data?.id, form]);
+
+  useEffect(() => {
+    const fetchProduk = async () => {
+      try {
+        const res = await ProdukService.getListProduk({ perPage: 100, page: 1 });
+        setProdukList(res.data ?? []);
+      } catch {}
+    };
+    fetchProduk();
+  }, []);
 
   const recalc = useMemo(() => (list: PenawaranItem[]) => {
     const subtotal = list.reduce((s, i) => s + (Number(i.total) || 0), 0);
@@ -174,7 +188,7 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
           </div>
           <div className="border rounded-md overflow-hidden">
             <div className="grid grid-cols-12 gap-2 p-2 bg-muted text-sm font-medium">
-              <div className="col-span-4">Nama Item</div>
+              <div className="col-span-4">Produk / Nama Item</div>
               <div className="col-span-2 text-right">Qty</div>
               <div className="col-span-3 text-right">Harga Satuan</div>
               <div className="col-span-2 text-right">Total</div>
@@ -185,7 +199,27 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
             ) : (
               items.map((it, idx) => (
                 <div key={idx} className="grid grid-cols-12 gap-2 p-2 items-center border-t">
-                  <div className="col-span-4">
+                  <div className="col-span-4 space-y-2">
+                    <Select
+                      value={it.id_produk != null ? String(it.id_produk) : undefined}
+                      onValueChange={(val) => {
+                        const prod = produkList.find((p) => String(p.id) === val);
+                        if (prod) {
+                          updateItem(idx, { id_produk: prod.id ?? null, nama_item: prod.nama ?? "", harga_satuan: prod.harga ?? 0 });
+                        } else {
+                          updateItem(idx, { id_produk: null });
+                        }
+                      }}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Pilih produk" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {produkList.map((p) => (
+                          <SelectItem key={p.id} value={String(p.id)}>{p.nama}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <Input value={it.nama_item ?? ""} onChange={(e) => updateItem(idx, { nama_item: e.target.value })} placeholder="Nama item" />
                   </div>
                   <div className="col-span-2">
@@ -240,4 +274,3 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
     </Form>
   );
 }
-
