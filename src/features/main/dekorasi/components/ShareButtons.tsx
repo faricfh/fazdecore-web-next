@@ -15,7 +15,7 @@ export default function ShareButtons({ produk }: ShareButtonsProps) {
   const [shareLink, setShareLink] = useState<string>("");
 
   useEffect(() => {
-    setShareLink(`${window.location.origin}/produk/${produk.slug}`);
+    setShareLink(`${window.location.origin}/dekorasi/${produk.slug}`);
   }, [produk.slug]);
 
   const shareText = `Lihat produk ${produk.nama} dengan harga ${formatRupiah(
