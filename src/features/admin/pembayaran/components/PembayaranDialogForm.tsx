@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { Pembayaran } from "@/types/pembayaran";
-import PembayaranService from "@features/admin/pembayaran/api/pembayaran.service";
+import { useUpsertPembayaran } from "@/features/admin/pembayaran/hooks/useUpsertPembayaran";
 import FormDatePicker from "@/components/form/FormDatePicker";
 import PesananService from "@features/admin/pesanan/api/pesanan.service";
 import { Pesanan } from "@/types/pesanan";
@@ -56,6 +56,13 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
     fetchPesanan();
   }, []);
 
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useUpsertPembayaran(form, { onSuccess });
+
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
     if (values.id != null) fd.append("id", String(values.id));
@@ -67,9 +74,7 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
     if (values.bukti_url) fd.append("bukti_url", values.bukti_url);
     if (values.keterangan) fd.append("keterangan", values.keterangan);
     try {
-      await PembayaranService.save(fd);
-      onClosed?.();
-      router.refresh();
+      await mutateAsync(fd);
     } catch {}
   };
 
@@ -127,8 +132,8 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
           </FormItem>
         )} />
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} className="w-full sm:w-auto">Batal</Button>
-          <Button type="submit" className="w-full sm:w-auto">{data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">Batal</Button>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">{isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
         </DialogFooter>
       </form>
     </Form>

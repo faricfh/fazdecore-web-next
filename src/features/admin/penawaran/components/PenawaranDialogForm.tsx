@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import type { Penawaran, PenawaranItem } from "@/types/penawaran";
-import PenawaranService from "../api/penawaran.service";
+import { useUpsertPenawaran } from "@/features/admin/penawaran/hooks/useUpsertPenawaran";
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { Produk } from "@/types/produk";
 import Combobox from "@/components/form/Combobox";
@@ -106,6 +106,13 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
     });
   };
 
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useUpsertPenawaran(form, { onSuccess });
+
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
     if (values.id != null) fd.append("id", String(values.id));
@@ -127,10 +134,8 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
     });
 
     try {
-      const result = await PenawaranService.save(fd);
-      onClosed?.();
-      router.refresh();
-      return result;
+      const result = await mutateAsync(fd);
+      return result as unknown as Penawaran; // type compatibility
     } catch {}
   };
 
@@ -269,11 +274,11 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
         </div>
 
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} className="w-full sm:w-auto">
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
             Batal
           </Button>
-          <Button type="submit" className="w-full sm:w-auto">
-            {data?.id ? "Simpan Perubahan" : "Simpan"}
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+            {isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}
           </Button>
         </DialogFooter>
       </form>

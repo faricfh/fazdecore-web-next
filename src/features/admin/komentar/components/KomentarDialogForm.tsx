@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { Komentar } from "@/types/komentar";
-import KomentarService from "@features/admin/komentar/api/komentar.service";
+import { useUpsertKomentar } from "@/features/admin/komentar/hooks/useUpsertKomentar";
 
 type FormValues = {
   root?: string;
@@ -36,6 +36,13 @@ export default function KomentarDialogForm({ data, onClosed }: Props) {
 
   useEffect(() => { if (data?.id) form.setValue("id", data.id) }, [data?.id, form]);
 
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useUpsertKomentar(form, { onSuccess });
+
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
     if (values.id != null) fd.append("id", String(values.id));
@@ -44,9 +51,7 @@ export default function KomentarDialogForm({ data, onClosed }: Props) {
     if (values.isi) fd.append("isi", values.isi);
     if (values.status) fd.append("status", values.status);
     try {
-      await KomentarService.save(fd);
-      onClosed?.();
-      router.refresh();
+      await mutateAsync(fd);
     } catch {}
   };
 
@@ -86,11 +91,10 @@ export default function KomentarDialogForm({ data, onClosed }: Props) {
         )} />
 
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} className="w-full sm:w-auto">Batal</Button>
-          <Button type="submit" className="w-full sm:w-auto">{data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">Batal</Button>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">{isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
         </DialogFooter>
       </form>
     </Form>
   );
 }
-

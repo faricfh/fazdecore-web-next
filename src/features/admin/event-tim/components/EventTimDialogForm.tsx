@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { useRouter } from "next/navigation";
 import { EventTim } from "@/types/eventTim";
-import EventTimService from "@features/admin/event-tim/api/eventTim.service";
+import { useUpsertEventTim } from "@/features/admin/event-tim/hooks/useUpsertEventTim";
 import EventAcaraService from "@/features/admin/event-acara/api/eventAcara.service";
 import UserService from "@/features/admin/user/api/user.service";
 import { EventAcara } from "@/types/eventAcara";
@@ -54,6 +54,13 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
     fetchRefs();
   }, []);
 
+  const onSuccess = () => {
+    onClosed?.();
+    router.refresh();
+  };
+
+  const { mutateAsync, isPending } = useUpsertEventTim(form, { onSuccess });
+
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
     if (values.id != null) fd.append("id", String(values.id));
@@ -61,9 +68,7 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
     if (values.id_user != null) fd.append("id_user", String(values.id_user));
     if (values.peran) fd.append("peran", values.peran);
     try {
-      await EventTimService.save(fd);
-      onClosed?.();
-      router.refresh();
+      await mutateAsync(fd);
     } catch {}
   };
 
@@ -104,8 +109,8 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
           </FormItem>
         )} />
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} className="w-full sm:w-auto">Batal</Button>
-          <Button type="submit" className="w-full sm:w-auto">{data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">Batal</Button>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">{isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
         </DialogFooter>
       </form>
     </Form>
