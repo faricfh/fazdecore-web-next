@@ -18,7 +18,7 @@ export default function ShareButtons({ produk }: ShareButtonsProps) {
     setShareLink(`${window.location.origin}/dekorasi/${produk.slug}`);
   }, [produk.slug]);
 
-  const shareText = `Lihat produk ${produk.nama} dengan harga ${formatRupiah(
+  const shareText = `Lihat dekorasi ${produk.nama} dengan harga ${formatRupiah(
     produk.harga!
   )}`;
 
