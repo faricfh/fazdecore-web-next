@@ -178,12 +178,14 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pelanggan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pelanggan</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={pelangganList.map((pl) => ({ value: pl.id ?? "", label: pl.nama ?? `Pelanggan ${pl.id}` }))}
-                placeholder="Pilih pelanggan"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={pelangganList.map((pl) => ({ value: pl.id ?? "", label: pl.nama ?? `Pelanggan ${pl.id}` }))}
+                  placeholder="Pilih pelanggan"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />
@@ -191,12 +193,14 @@ export default function PesananDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_penawaran" render={({ field }) => (
             <FormItem>
               <FormLabel>Penawaran</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={penawaranList.map((pn) => ({ value: pn.id ?? "", label: pn.nomor || `Penawaran ${pn.id}` }))}
-                placeholder="Pilih penawaran"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={penawaranList.map((pn) => ({ value: pn.id ?? "", label: pn.nomor || `Penawaran ${pn.id}` }))}
+                  placeholder="Pilih penawaran"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />

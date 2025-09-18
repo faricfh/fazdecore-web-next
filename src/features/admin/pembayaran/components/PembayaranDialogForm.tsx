@@ -85,12 +85,14 @@ export default function PembayaranDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pesanan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pesanan</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
-                placeholder="Pilih pesanan"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
+                  placeholder="Pilih pesanan"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />

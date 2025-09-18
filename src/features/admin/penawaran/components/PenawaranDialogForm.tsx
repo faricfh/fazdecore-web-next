@@ -168,12 +168,14 @@ export default function PenawaranDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_pelanggan" render={({ field }) => (
             <FormItem>
               <FormLabel>Pelanggan</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={pelangganList.map((pl) => ({ value: pl.id ?? "", label: pl.nama ?? `Pelanggan ${pl.id}` }))}
-                placeholder="Pilih pelanggan"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={pelangganList.map((pl) => ({ value: pl.id ?? "", label: pl.nama ?? `Pelanggan ${pl.id}` }))}
+                  placeholder="Pilih pelanggan"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />

@@ -120,36 +120,40 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
           <FormField
             control={form.control}
             name="id_user"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>User (opsional)</FormLabel>
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>User (opsional)</FormLabel>
+              <FormControl>
                 <Combobox
                   value={field.value ?? null}
                   onChange={(v) => field.onChange(v as number | null)}
                   options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
                   placeholder="Pilih user"
                 />
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
           <FormField
             control={form.control}
             name="id_pelanggan"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Pelanggan (opsional)</FormLabel>
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Pelanggan (opsional)</FormLabel>
+              <FormControl>
                 <Combobox
                   value={field.value ?? null}
                   onChange={(v) => field.onChange(v as number | null)}
                   options={pelanggan.map((p) => ({ value: p.id ?? "", label: p.nama ?? `Pelanggan ${p.id}` }))}
                   placeholder="Pilih pelanggan"
                 />
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
           <FormField
             control={form.control}

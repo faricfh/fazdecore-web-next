@@ -79,24 +79,28 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
           <FormField control={form.control} name="id_event_acara" render={({ field }) => (
             <FormItem>
               <FormLabel>Event Acara</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={events.map((ev) => ({ value: ev.id ?? "", label: ev.judul ?? `Event ${ev.id}` }))}
-                placeholder="Pilih event acara"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={events.map((ev) => ({ value: ev.id ?? "", label: ev.judul ?? `Event ${ev.id}` }))}
+                  placeholder="Pilih event acara"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="id_user" render={({ field }) => (
             <FormItem>
               <FormLabel>User</FormLabel>
-              <Combobox
-                value={field.value ?? null}
-                onChange={(v) => field.onChange(v as number | null)}
-                options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
-                placeholder="Pilih user"
-              />
+              <FormControl>
+                <Combobox
+                  value={field.value ?? null}
+                  onChange={(v) => field.onChange(v as number | null)}
+                  options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
+                  placeholder="Pilih user"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />
