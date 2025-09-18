@@ -40,7 +40,7 @@ export default function DataTablePagination({
   const totalPages = Math.max(1, Math.ceil((total ?? 0) / Math.max(1, perPage)));
 
   const createQueryString = (updates: Record<string, string | null>) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
     Object.entries(updates).forEach(([k, v]) => {
       if (v === null || v === "") params.delete(k);
       else params.set(k, v);

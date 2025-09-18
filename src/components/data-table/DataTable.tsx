@@ -36,7 +36,7 @@ export default function DataTable<T extends object>({ data, columns, queryKeys }
   );
 
   const createQueryString = (updates: Record<string, string | null>) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
     Object.entries(updates).forEach(([k, v]) => {
       if (v === null || v === "") params.delete(k);
       else params.set(k, v);
@@ -72,7 +72,7 @@ export default function DataTable<T extends object>({ data, columns, queryKeys }
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             {columns.map((col, idx) => {
-              const currentSort = searchParams.get(qk.sort) || "";
+              const currentSort = searchParams?.get(qk.sort) ?? "";
               const sortKey = col.sortKey || String(col.key);
               const isAsc = currentSort === sortKey;
               const isDesc = currentSort === `-${sortKey}`;

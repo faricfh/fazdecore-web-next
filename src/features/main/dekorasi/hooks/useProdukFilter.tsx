@@ -38,10 +38,10 @@ export function ProdukFilterProvider({ children }: { children: ReactNode }) {
   type AllowedKey = (typeof allowedKeys)[number];
 
   const initialFilter: ProdukFilter = {
-    nama: searchParams.get("nama") ?? "",
-    kategori: searchParams.get("kategori") ?? "",
-    harga_min: Number(searchParams.get("harga_min")) || null,
-    harga_max: Number(searchParams.get("harga_max")) || null,
+    nama: searchParams?.get("nama") ?? "",
+    kategori: searchParams?.get("kategori") ?? "",
+    harga_min: Number(searchParams?.get("harga_min") ?? undefined) || null,
+    harga_max: Number(searchParams?.get("harga_max") ?? undefined) || null,
   };
 
   const [filter, setFilter] = useState<ProdukFilter>(initialFilter);

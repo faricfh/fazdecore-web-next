@@ -15,10 +15,10 @@ export default function EventAcaraTableSearch({ queryKeys, placeholder = "Cari..
   const [isPending, startTransition] = useTransition();
 
   const qk = useMemo(() => ({ page: queryKeys?.page ?? "page", search: queryKeys?.search ?? "q" }), [queryKeys]);
-  const [search, setSearch] = useState<string>(searchParams.get(qk.search) ?? "");
+  const [search, setSearch] = useState<string>(searchParams?.get(qk.search) ?? "");
 
   const createQueryString = (updates: Record<string, string | null>) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
     Object.entries(updates).forEach(([k, v]) => { if (v === null || v === "") params.delete(k); else params.set(k, v); });
     return params.toString();
   };

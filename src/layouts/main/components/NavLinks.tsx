@@ -24,6 +24,9 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
 
   const updateIndicator = (href?: string) => {
     const activeHref = href ?? pathname;
+    if (!activeHref) {
+      return;
+    }
     const container = containerRef.current;
     const linkEl = linkRefs.current[activeHref];
     if (!container || !linkEl) {
