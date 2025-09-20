@@ -1,7 +1,7 @@
 import PenawaranService from "@features/admin/penawaran/api/penawaran.service";
 import PenawaranTableList from "@/features/admin/penawaran/components/PenawaranTableList";
 import { Metadata } from "next";
-import CreatePenawaranDialogButton from "@/features/admin/penawaran/components/CreatePenawaranDialogButton";
+import CreatePenawaranButton from "@/features/admin/penawaran/components/CreatePenawaranButton";
 
 export const metadata: Metadata = { title: "Daftar Penawaran" };
 
@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <p className="text-muted-foreground">Kelola penawaran untuk pelanggan.</p>
         </div>
         <div>
-          <CreatePenawaranDialogButton />
+          <CreatePenawaranButton />
         </div>
       </div>
       <PenawaranTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />

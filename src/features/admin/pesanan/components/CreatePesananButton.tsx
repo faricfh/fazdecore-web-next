@@ -5,12 +5,12 @@ import { Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 
-export default function CreateProdukDialogButton() {
+export default function CreatePesananButton() {
   return (
     <Button asChild>
-      <Link href="/admin/produk/create" className="flex items-center gap-2">
-        <span>Tambah</span>
+      <Link href="/admin/pesanan/create" className="flex items-center gap-2">
         <Plus className="size-4" />
+        <span>Tambah Pesanan</span>
       </Link>
     </Button>
   );

@@ -1,7 +1,7 @@
 import PesananService from "@features/admin/pesanan/api/pesanan.service";
 import PesananTableList from "@/features/admin/pesanan/components/PesananTableList";
 import { Metadata } from "next";
-import CreatePesananDialogButton from "@/features/admin/pesanan/components/CreatePesananDialogButton";
+import CreatePesananButton from "@/features/admin/pesanan/components/CreatePesananButton";
 
 export const metadata: Metadata = { title: "Daftar Pesanan" };
 
@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <p className="text-muted-foreground">Kelola pesanan dari penawaran.</p>
         </div>
         <div>
-          <CreatePesananDialogButton />
+          <CreatePesananButton />
         </div>
       </div>
       <PesananTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />

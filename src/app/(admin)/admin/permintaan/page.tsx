@@ -1,6 +1,6 @@
 import PermintaanService from "@features/admin/permintaan/api/permintaan.service";
 import PermintaanTableList from "@/features/admin/permintaan/components/PermintaanTableList";
-import CreatePermintaanDialogButton from "@/features/admin/permintaan/components/CreatePermintaanDialogButton";
+import CreatePermintaanButton from "@/features/admin/permintaan/components/CreatePermintaanButton";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <p className="text-muted-foreground">Kelola data permintaan prospek.</p>
         </div>
         <div>
-          <CreatePermintaanDialogButton />
+          <CreatePermintaanButton />
         </div>
       </div>
         <PermintaanTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />
