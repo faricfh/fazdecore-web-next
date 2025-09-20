@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 import ProdukForm from "@/features/admin/produk/components/ProdukForm";
 import ProdukService from "@/features/admin/produk/api/produk.service";
 import type { Metadata } from "next";
@@ -28,12 +28,12 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div className="flex flex-col gap-6 p-4">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Ubah Produk</h2>
+        <p className="text-muted-foreground">Perbarui informasi produk sesuai kebutuhan.</p>
+      </div>
       <Card className="w-full">
-        <CardHeader>
-          <CardTitle>Ubah Produk</CardTitle>
-          <CardDescription>Perbarui informasi produk sesuai kebutuhan.</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <ProdukForm produk={produk} />
         </CardContent>
       </Card>

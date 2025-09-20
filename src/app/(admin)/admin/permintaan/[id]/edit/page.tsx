@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 import PermintaanForm from "@/features/admin/permintaan/components/PermintaanForm";
 import PermintaanService from "@/features/admin/permintaan/api/permintaan.service";
 import type { Metadata } from "next";
@@ -28,12 +28,12 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div className="flex flex-col gap-6 p-4">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Ubah Permintaan</h2>
+        <p className="text-muted-foreground">Perbarui detail permintaan sesuai perkembangan terbaru.</p>
+      </div>
       <Card className="w-full">
-        <CardHeader>
-          <CardTitle>Ubah Permintaan</CardTitle>
-          <CardDescription>Perbarui detail permintaan sesuai perkembangan terbaru.</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <PermintaanForm data={data} />
         </CardContent>
       </Card>
