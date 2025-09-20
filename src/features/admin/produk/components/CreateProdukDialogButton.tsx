@@ -1,20 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
-import CreateProdukDialog from "./CreateProdukDialog";
-import { useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 
-export default function CreateProdukDialogButton() {
-  const [openCreate, setOpenCreate] = useState(false);
+import { Button } from "@/components/ui/Button";
 
+export default function CreateProdukDialogButton() {
   return (
-    <>
-      <Button onClick={() => setOpenCreate(true)}>
-        Tambah
-        <Plus />
-      </Button>
-      <CreateProdukDialog open={openCreate} onOpenChange={setOpenCreate} />
-    </>
+    <Button asChild>
+      <Link href="/admin/produk/create" className="flex items-center gap-2">
+        <span>Tambah</span>
+        <Plus className="size-4" />
+      </Link>
+    </Button>
   );
 }

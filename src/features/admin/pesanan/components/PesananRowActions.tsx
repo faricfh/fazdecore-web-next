@@ -1,20 +1,27 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/DropdownMenu";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
-import EditPesananDialog from "./EditPesananDialog";
+import Link from "next/link";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/Button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/DropdownMenu";
+import type { Pesanan } from "@/types/pesanan";
 import DeletePesananDialog from "./DeletePesananDialog";
-import { Pesanan } from "@/types/pesanan";
 
 type Props = {
   data: Pesanan;
 };
 
 export default function PesananRowActions({ data }: Props) {
-  const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const editHref = data.id ? `/admin/pesanan/${data.id}/edit` : undefined;
 
   return (
     <>
@@ -25,16 +32,22 @@ export default function PesananRowActions({ data }: Props) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => setEditOpen(true)}>
-            <Pencil className="mr-2 h-4 w-4" /> Ubah
-          </DropdownMenuItem>
-          <DropdownMenuItem className="text-red-600" onClick={() => setDeleteOpen(true)}>
-            <Trash2 className="mr-2 h-4 w-4" /> Hapus
+          {editHref ? (
+            <DropdownMenuItem asChild>
+              <Link href={editHref} className="flex items-center gap-2">
+                <Pencil className="h-4 w-4" />
+                Ubah
+              </Link>
+            </DropdownMenuItem>
+          ) : null}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" onClick={() => setDeleteOpen(true)}>
+            <Trash2 className="h-4 w-4" />
+            Hapus
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditPesananDialog data={data} open={editOpen} onOpenChange={setEditOpen} />
       <DeletePesananDialog id={data.id ?? null} open={deleteOpen} onOpenChange={setDeleteOpen} />
     </>
   );

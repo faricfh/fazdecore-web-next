@@ -2,17 +2,19 @@
 
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+
+import Combobox, { ComboOption } from "@/components/form/Combobox";
+import { Button } from "@/components/ui/Button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
-import { DialogFooter } from "@/components/ui/AppDialog";
-import Combobox, { ComboOption } from "@/components/form/Combobox";
-import { useQuery } from "@tanstack/react-query";
-import { useUpsertProduk } from "@features/admin/produk/hooks/useUpsertProduk";
-import { useRouter } from "next/navigation";
-import type { Produk } from "@/types/produk";
 import { Textarea } from "@/components/ui/Textarea";
-import KategoriService from "../../kategori/api/kategori.service";
+import KategoriService from "@/features/admin/kategori/api/kategori.service";
+import { useUpsertProduk } from "@/features/admin/produk/hooks/useUpsertProduk";
+import type { Produk } from "@/types/produk";
+
+const DEFAULT_REDIRECT = "/admin/produk";
 
 type ProdukFormValues = {
   root?: string;
@@ -26,10 +28,11 @@ type ProdukFormValues = {
 
 type Props = {
   produk?: Produk | null;
-  onClosed?: () => void;
+  redirectPath?: string;
+  onCancel?: () => void;
 };
 
-export default function ProdukDialogForm({ produk, onClosed }: Props) {
+export default function ProdukForm({ produk, redirectPath = DEFAULT_REDIRECT, onCancel }: Props) {
   const router = useRouter();
   const form = useForm<ProdukFormValues>({
     defaultValues: {
@@ -56,12 +59,12 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
     }
   }, [produk?.id, form]);
 
-  const onSuccess = () => {
-    onClosed?.();
+  const handleSuccess = () => {
+    router.push(redirectPath);
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertProduk(form, { onSuccess });
+  const { mutateAsync, isPending } = useUpsertProduk(form, { onSuccess: handleSuccess });
 
   const kategoriItems = useMemo<ComboOption[]>(
     () => kategoriList.map((k) => ({ value: String(k.id ?? ""), label: k.nama ?? "" })),
@@ -83,6 +86,17 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
       await mutateAsync(formData);
     } catch {}
   };
+
+  const handleCancel = () => {
+    if (onCancel) {
+      onCancel();
+      return;
+    }
+
+    router.push(redirectPath);
+  };
+
+  const isEdit = Boolean(produk?.id);
 
   return (
     <Form {...form}>
@@ -181,14 +195,14 @@ export default function ProdukDialogForm({ produk, onClosed }: Props) {
           )}
         />
 
-        <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
-            Batal
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-start">
+          <Button type="button" variant="outline" onClick={handleCancel} disabled={isPending} className="w-full sm:w-auto">
+            Kembali
           </Button>
           <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
-            {isPending ? "Menyimpan..." : produk?.id ? "Simpan Perubahan" : "Simpan"}
+            {isPending ? "Menyimpan..." : isEdit ? "Simpan Perubahan" : "Simpan"}
           </Button>
-        </DialogFooter>
+        </div>
       </form>
     </Form>
   );

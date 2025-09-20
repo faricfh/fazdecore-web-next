@@ -1,20 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 import { Plus } from "lucide-react";
-import { useState } from "react";
-import CreatePermintaanDialog from "./CreatePermintaanDialog";
+
+import { Button } from "@/components/ui/Button";
 
 export default function CreatePermintaanDialogButton() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
-        <Plus className="mr-2 h-4 w-4" /> Tambah Permintaan
-      </Button>
-      <CreatePermintaanDialog open={open} onOpenChange={setOpen} />
-    </>
+    <Button asChild>
+      <Link href="/admin/permintaan/create" className="flex items-center gap-2">
+        <Plus className="size-4" />
+        <span>Tambah Permintaan</span>
+      </Link>
+    </Button>
   );
 }
-

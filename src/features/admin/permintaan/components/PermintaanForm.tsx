@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
-import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
-import { DialogFooter } from "@/components/ui/AppDialog";
-import { useUpsertPermintaan } from "@features/admin/permintaan/hooks/useUpsertPermintaan";
 import { useRouter } from "next/navigation";
-import type { Permintaan } from "@/types/permintaan";
+
 import Combobox from "@/components/form/Combobox";
 import FormDatePicker from "@/components/form/FormDatePicker";
-import UserService from "@/features/admin/user/api/user.service";
+import { Button } from "@/components/ui/Button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
+import { Input } from "@/components/ui/Input";
 import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
-import { User } from "@/types/user";
-import { Pelanggan } from "@/types/pelanggan";
+import { useUpsertPermintaan } from "@/features/admin/permintaan/hooks/useUpsertPermintaan";
+import UserService from "@/features/admin/user/api/user.service";
+import type { Pelanggan } from "@/types/pelanggan";
+import type { Permintaan } from "@/types/permintaan";
+import type { User } from "@/types/user";
+
+const DEFAULT_REDIRECT = "/admin/permintaan";
 
 type FormValues = {
   root?: string;
@@ -23,7 +25,7 @@ type FormValues = {
   id_pelanggan?: number | null;
   channel?: string | null;
   sumber?: string | null;
-  tanggal_event?: string | null; // yyyy-mm-dd
+  tanggal_event?: string | null;
   lokasi_text?: string | null;
   perkiraan_budget?: number | null;
   catatan?: string | null;
@@ -32,10 +34,11 @@ type FormValues = {
 
 type Props = {
   data?: Permintaan | null;
-  onClosed?: () => void;
+  redirectPath?: string;
+  onCancel?: () => void;
 };
 
-export default function PermintaanDialogForm({ data, onClosed }: Props) {
+export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, onCancel }: Props) {
   const router = useRouter();
   const [users, setUsers] = useState<User[]>([]);
   const [pelanggan, setPelanggan] = useState<Pelanggan[]>([]);
@@ -73,15 +76,16 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
         setPelanggan(p);
       } catch {}
     };
+
     fetchRefs();
   }, []);
 
-  const onSuccess = () => {
-    onClosed?.();
+  const handleSuccess = () => {
+    router.push(redirectPath);
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertPermintaan(form, { onSuccess });
+  const { mutateAsync, isPending } = useUpsertPermintaan(form, { onSuccess: handleSuccess });
 
   const onSubmit = async (values: FormValues) => {
     const formData = new FormData();
@@ -101,6 +105,17 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
     } catch {}
   };
 
+  const handleCancel = () => {
+    if (onCancel) {
+      onCancel();
+      return;
+    }
+
+    router.push(redirectPath);
+  };
+
+  const isEdit = Boolean(data?.id);
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -116,44 +131,45 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
           />
         ) : null}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="id_user"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>User (opsional)</FormLabel>
-              <FormControl>
-                <Combobox
-                  value={field.value ?? null}
-                  onChange={(v) => field.onChange(v as number | null)}
-                  options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
-                  placeholder="Pilih user"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>User (opsional)
+                </FormLabel>
+                <FormControl>
+                  <Combobox
+                    value={field.value ?? null}
+                    onChange={(v) => field.onChange(v as number | null)}
+                    options={users.map((u) => ({ value: u.id ?? "", label: u.nama ?? `User ${u.id}` }))}
+                    placeholder="Pilih user"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           <FormField
             control={form.control}
             name="id_pelanggan"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Pelanggan (opsional)</FormLabel>
-              <FormControl>
-                <Combobox
-                  value={field.value ?? null}
-                  onChange={(v) => field.onChange(v as number | null)}
-                  options={pelanggan.map((p) => ({ value: p.id ?? "", label: p.nama ?? `Pelanggan ${p.id}` }))}
-                  placeholder="Pilih pelanggan"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Pelanggan (opsional)</FormLabel>
+                <FormControl>
+                  <Combobox
+                    value={field.value ?? null}
+                    onChange={(v) => field.onChange(v as number | null)}
+                    options={pelanggan.map((p) => ({ value: p.id ?? "", label: p.nama ?? `Pelanggan ${p.id}` }))}
+                    placeholder="Pilih pelanggan"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           <FormField
             control={form.control}
@@ -183,7 +199,7 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
             )}
           />
 
-          <FormDatePicker control={form.control} name={"tanggal_event"} label="Tanggal Event" />
+          <FormDatePicker control={form.control} name="tanggal_event" label="Tanggal Event" />
 
           <FormField
             control={form.control}
@@ -257,14 +273,14 @@ export default function PermintaanDialogForm({ data, onClosed }: Props) {
           )}
         />
 
-        <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
-            Batal
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-start">
+          <Button type="button" variant="outline" onClick={handleCancel} disabled={isPending} className="w-full sm:w-auto">
+            Kembali
           </Button>
           <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
-            {isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}
+            {isPending ? "Menyimpan..." : isEdit ? "Simpan Perubahan" : "Simpan"}
           </Button>
-        </DialogFooter>
+        </div>
       </form>
     </Form>
   );

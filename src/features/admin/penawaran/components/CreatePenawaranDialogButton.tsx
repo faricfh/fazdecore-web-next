@@ -1,20 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 import { Plus } from "lucide-react";
-import { useState } from "react";
-import CreatePenawaranDialog from "./CreatePenawaranDialog";
+
+import { Button } from "@/components/ui/Button";
 
 export default function CreatePenawaranDialogButton() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
-        <Plus className="mr-2 h-4 w-4" /> Tambah Penawaran
-      </Button>
-      <CreatePenawaranDialog open={open} onOpenChange={setOpen} />
-    </>
+    <Button asChild>
+      <Link href="/admin/penawaran/create" className="flex items-center gap-2">
+        <Plus className="size-4" />
+        <span>Tambah Penawaran</span>
+      </Link>
+    </Button>
   );
 }
-
