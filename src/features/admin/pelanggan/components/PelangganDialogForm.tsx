@@ -52,7 +52,15 @@ export default function PelangganDialogForm({ pelanggan, onClosed }: Props) {
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertPelanggan(form, { onSuccess });
+  const isEdit = Boolean(pelanggan?.id);
+  const successMessage = isEdit ? "Pelanggan berhasil diperbarui" : "Pelanggan berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui pelanggan" : "Gagal menyimpan pelanggan";
+
+  const { mutateAsync, isPending } = useUpsertPelanggan(form, {
+    onSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: PelangganFormValues) => {
     const formData = new FormData();

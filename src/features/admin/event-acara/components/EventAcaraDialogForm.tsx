@@ -45,7 +45,10 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
     },
   });
 
-  useEffect(() => { if (data?.id) form.setValue("id", data.id) }, [data?.id, form]);
+  useEffect(() => {
+    if (data?.id) form.setValue("id", data.id);
+  }, [data?.id, form]);
+
   useEffect(() => {
     const fetchPesanan = async () => {
       try {
@@ -61,7 +64,15 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertEventAcara(form, { onSuccess });
+  const isEdit = Boolean(data?.id);
+  const successMessage = isEdit ? "Event acara berhasil diperbarui" : "Event acara berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui event acara" : "Gagal menyimpan event acara";
+
+  const { mutateAsync, isPending } = useUpsertEventAcara(form, {
+    onSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -81,57 +92,88 @@ export default function EventAcaraDialogForm({ data, onClosed }: Props) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField control={form.control} name="id_pesanan" render={({ field }) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="id_pesanan"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Pesanan</FormLabel>
+                <FormControl>
+                  <Combobox
+                    value={field.value ?? null}
+                    onChange={(v) => field.onChange(v as number | null)}
+                    options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
+                    placeholder="Pilih pesanan"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="judul"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Judul</FormLabel>
+                <FormControl>
+                  <Input {...field} value={field.value ?? ""} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormDatePicker control={form.control} name="tanggal_mulai" label="Tanggal Mulai" />
+          <FormDatePicker control={form.control} name="tanggal_selesai" label="Tanggal Selesai" />
+        </div>
+        <FormField
+          control={form.control}
+          name="lokasi_text"
+          render={({ field }) => (
             <FormItem>
-              <FormLabel>Pesanan</FormLabel>
+              <FormLabel>Lokasi</FormLabel>
               <FormControl>
-                <Combobox
-                  value={field.value ?? null}
-                  onChange={(v) => field.onChange(v as number | null)}
-                  options={pesananList.map((ps) => ({ value: ps.id ?? "", label: ps.kode || `Pesanan ${ps.id}` }))}
-                  placeholder="Pilih pesanan"
-                />
+                <Input {...field} value={field.value ?? ""} />
               </FormControl>
               <FormMessage />
             </FormItem>
-          )} />
-          <FormField control={form.control} name="judul" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Judul</FormLabel>
-              <FormControl><Input {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
-          <FormDatePicker control={form.control} name={"tanggal_mulai"} label="Tanggal Mulai" />
-          <FormDatePicker control={form.control} name={"tanggal_selesai"} label="Tanggal Selesai" />
-        </div>
-        <FormField control={form.control} name="lokasi_text" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Lokasi</FormLabel>
-            <FormControl><Input {...field} value={field.value ?? ""} /></FormControl>
-            <FormMessage />
-          </FormItem>
-        )} />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField control={form.control} name="status" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Status</FormLabel>
-              <FormControl><Input {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
-          <FormField control={form.control} name="catatan" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Catatan</FormLabel>
-              <FormControl><Input {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
-        </div>
+          )}
+        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="status"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Status</FormLabel>
+                <FormControl>
+                  <Input {...field} value={field.value ?? ""} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="catatan"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Catatan</FormLabel>
+                <FormControl>
+                  <Input {...field} value={field.value ?? ""} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+        /></div>
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">Batal</Button>
-          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">{isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
+            Batal
+          </Button>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+            {isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}
+          </Button>
         </DialogFooter>
       </form>
     </Form>

@@ -7,29 +7,24 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { DialogFooter } from "@/components/ui/AppDialog";
 import { useUpsertKategori } from "@features/admin/kategori/hooks/useUpsertKategori";
-import { useRouter } from "next/navigation";
 import type { Kategori } from "@/types/kategori";
+import { useRouter } from "next/navigation";
 
-type KategoriFormValues = {
-  root?: string;
+interface CategoryFormValues {
   id?: number | null;
   nama: string;
-  gambar?: File | null;
-};
+  slug?: string | null;
+  deskripsi?: string | null;
+}
 
-type Props = {
-  kategori?: Kategori | null;
-  onClosed?: () => void;
-};
-
-export default function KategoriDialogForm({ kategori, onClosed }: Props) {
+export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: Kategori | null; onClosed?: () => void }) {
   const router = useRouter();
-  const form = useForm<KategoriFormValues>({
+  const form = useForm<CategoryFormValues>({
     defaultValues: {
-      root: "",
       id: kategori?.id ?? null,
       nama: kategori?.nama ?? "",
-      gambar: null,
+      slug: kategori?.slug ?? "",
+      deskripsi: kategori?.deskripsi ?? "",
     },
     mode: "onSubmit",
   });
@@ -45,15 +40,22 @@ export default function KategoriDialogForm({ kategori, onClosed }: Props) {
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertKategori(form, { onSuccess });
+  const isEdit = Boolean(kategori?.id);
+  const successMessage = isEdit ? "Kategori berhasil diperbarui" : "Kategori berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui kategori" : "Gagal menyimpan kategori";
 
-  const onSubmit = async (values: KategoriFormValues) => {
+  const { mutateAsync, isPending } = useUpsertKategori(form, {
+    onSuccess,
+    successMessage,
+    errorMessage,
+  });
+
+  const onSubmit = async (values: CategoryFormValues) => {
     const formData = new FormData();
     if (values.id != null) formData.append("id", String(values.id));
     formData.append("nama", values.nama);
-    if (values.gambar instanceof File) {
-      formData.append("gambar", values.gambar);
-    }
+    if (values.slug) formData.append("slug", values.slug);
+    if (values.deskripsi) formData.append("deskripsi", values.deskripsi);
 
     try {
       await mutateAsync(formData);
@@ -63,18 +65,6 @@ export default function KategoriDialogForm({ kategori, onClosed }: Props) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        {form.formState.errors.root ? (
-          <FormField
-            control={form.control}
-            name="root"
-            render={() => (
-              <FormItem>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        ) : null}
-
         <FormField
           control={form.control}
           name="nama"
@@ -91,19 +81,26 @@ export default function KategoriDialogForm({ kategori, onClosed }: Props) {
 
         <FormField
           control={form.control}
-          name="gambar"
+          name="slug"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Gambar</FormLabel>
+              <FormLabel>Slug (opsional)</FormLabel>
               <FormControl>
-                <Input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0] ?? null;
-                    field.onChange(file);
-                  }}
-                />
+                <Input {...field} value={field.value ?? ""} placeholder="contoh-kategori" />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="deskripsi"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Deskripsi</FormLabel>
+              <FormControl>
+                <Input {...field} value={field.value ?? ""} placeholder="Deskripsi singkat" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -122,4 +119,3 @@ export default function KategoriDialogForm({ kategori, onClosed }: Props) {
     </Form>
   );
 }
-

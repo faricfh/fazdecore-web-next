@@ -39,7 +39,10 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
     },
   });
 
-  useEffect(() => { if (data?.id) form.setValue("id", data.id) }, [data?.id, form]);
+  useEffect(() => {
+    if (data?.id) form.setValue("id", data.id);
+  }, [data?.id, form]);
+
   useEffect(() => {
     const fetchRefs = async () => {
       try {
@@ -59,7 +62,15 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertEventTim(form, { onSuccess });
+  const isEdit = Boolean(data?.id);
+  const successMessage = isEdit ? "Data tim berhasil diperbarui" : "Data tim berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui data tim" : "Gagal menyimpan data tim";
+
+  const { mutateAsync, isPending } = useUpsertEventTim(form, {
+    onSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -75,46 +86,64 @@ export default function EventTimDialogForm({ data, onClosed }: Props) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField control={form.control} name="id_event_acara" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Event Acara</FormLabel>
-              <FormControl>
-                <Combobox
-                  value={field.value ?? null}
-                  onChange={(v) => field.onChange(v as number | null)}
-                  options={events.map((ev) => ({ value: ev.id ?? "", label: ev.judul ?? `Event ${ev.id}` }))}
-                  placeholder="Pilih event acara"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
-          <FormField control={form.control} name="id_user" render={({ field }) => (
-            <FormItem>
-              <FormLabel>User</FormLabel>
-              <FormControl>
-                <Combobox
-                  value={field.value ?? null}
-                  onChange={(v) => field.onChange(v as number | null)}
-                  options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
-                  placeholder="Pilih user"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="id_event_acara"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Event Acara</FormLabel>
+                <FormControl>
+                  <Combobox
+                    value={field.value ?? null}
+                    onChange={(v) => field.onChange(v as number | null)}
+                    options={events.map((ev) => ({ value: ev.id ?? "", label: ev.judul ?? `Event ${ev.id}` }))}
+                    placeholder="Pilih event acara"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="id_user"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>User</FormLabel>
+                <FormControl>
+                  <Combobox
+                    value={field.value ?? null}
+                    onChange={(v) => field.onChange(v as number | null)}
+                    options={users.map((u) => ({ value: u.id ?? "", label: u.nama || u.username || `User ${u.id}` }))}
+                    placeholder="Pilih user"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         </div>
-        <FormField control={form.control} name="peran" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Peran</FormLabel>
-            <FormControl><Input {...field} value={field.value ?? ""} /></FormControl>
-            <FormMessage />
-          </FormItem>
-        )} />
+        <FormField
+          control={form.control}
+          name="peran"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Peran</FormLabel>
+              <FormControl>
+                <Input {...field} value={field.value ?? ""} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <DialogFooter className="-mx-6 -mb-6 px-6 py-4 border-t items-center">
-          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">Batal</Button>
-          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">{isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}</Button>
+          <Button type="button" variant="outline" onClick={onClosed} disabled={isPending} className="w-full sm:w-auto">
+            Batal
+          </Button>
+          <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+            {isPending ? "Menyimpan..." : data?.id ? "Simpan Perubahan" : "Simpan"}
+          </Button>
         </DialogFooter>
       </form>
     </Form>

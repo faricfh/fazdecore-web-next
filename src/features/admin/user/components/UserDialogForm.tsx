@@ -45,7 +45,15 @@ export default function UserDialogForm({ user, onClosed }: Props) {
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertUser(form, { onSuccess });
+  const isEdit = Boolean(user?.id);
+  const successMessage = isEdit ? "User berhasil diperbarui" : "User berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui user" : "Gagal menyimpan user";
+
+  const { mutateAsync, isPending } = useUpsertUser(form, {
+    onSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: UserFormValues) => {
     const formData = new FormData();
@@ -60,7 +68,7 @@ export default function UserDialogForm({ user, onClosed }: Props) {
 
     try {
       await mutateAsync(formData);
-    } catch { }
+    } catch {}
   };
 
   return (
@@ -114,14 +122,16 @@ export default function UserDialogForm({ user, onClosed }: Props) {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input type="password"
+                  <Input
+                    type="password"
                     placeholder="Masukkan password"
                     autoComplete="new-password"
                     value={field.value ?? ""}
                     onChange={(e) => field.onChange(e.target.value)}
                     onBlur={field.onBlur}
                     name={field.name}
-                    ref={field.ref} />
+                    ref={field.ref}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
