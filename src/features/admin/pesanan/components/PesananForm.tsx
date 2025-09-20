@@ -135,7 +135,15 @@ export default function PesananForm({ data, redirectPath = DEFAULT_REDIRECT, onC
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertPesanan(form, { onSuccess: handleSuccess });
+  const isEdit = Boolean(data?.id);
+  const successMessage = isEdit ? "Pesanan berhasil diperbarui" : "Pesanan berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui pesanan" : "Gagal menyimpan pesanan";
+
+  const { mutateAsync, isPending } = useUpsertPesanan(form, {
+    onSuccess: handleSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -172,8 +180,6 @@ export default function PesananForm({ data, redirectPath = DEFAULT_REDIRECT, onC
 
     router.push(redirectPath);
   };
-
-  const isEdit = Boolean(data?.id);
 
   return (
     <Form {...form}>

@@ -124,7 +124,15 @@ export default function PenawaranForm({ data, redirectPath = DEFAULT_REDIRECT, o
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertPenawaran(form, { onSuccess: handleSuccess });
+  const isEdit = Boolean(data?.id);
+  const successMessage = isEdit ? "Penawaran berhasil diperbarui" : "Penawaran berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui penawaran" : "Gagal menyimpan penawaran";
+
+  const { mutateAsync, isPending } = useUpsertPenawaran(form, {
+    onSuccess: handleSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: FormValues) => {
     const fd = new FormData();
@@ -159,8 +167,6 @@ export default function PenawaranForm({ data, redirectPath = DEFAULT_REDIRECT, o
 
     router.push(redirectPath);
   };
-
-  const isEdit = Boolean(data?.id);
 
   return (
     <Form {...form}>

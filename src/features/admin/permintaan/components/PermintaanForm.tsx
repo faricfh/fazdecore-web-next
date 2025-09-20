@@ -85,7 +85,15 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertPermintaan(form, { onSuccess: handleSuccess });
+  const isEdit = Boolean(data?.id);
+  const successMessage = isEdit ? "Permintaan berhasil diperbarui" : "Permintaan berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui permintaan" : "Gagal menyimpan permintaan";
+
+  const { mutateAsync, isPending } = useUpsertPermintaan(form, {
+    onSuccess: handleSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const onSubmit = async (values: FormValues) => {
     const formData = new FormData();
@@ -114,8 +122,6 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
     router.push(redirectPath);
   };
 
-  const isEdit = Boolean(data?.id);
-
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -137,8 +143,7 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
             name="id_user"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>User (opsional)
-                </FormLabel>
+                <FormLabel>User (opsional)</FormLabel>
                 <FormControl>
                   <Combobox
                     value={field.value ?? null}

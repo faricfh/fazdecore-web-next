@@ -64,7 +64,15 @@ export default function ProdukForm({ produk, redirectPath = DEFAULT_REDIRECT, on
     router.refresh();
   };
 
-  const { mutateAsync, isPending } = useUpsertProduk(form, { onSuccess: handleSuccess });
+  const isEdit = Boolean(produk?.id);
+  const successMessage = isEdit ? "Produk berhasil diperbarui" : "Produk berhasil disimpan";
+  const errorMessage = isEdit ? "Gagal memperbarui produk" : "Gagal menyimpan produk";
+
+  const { mutateAsync, isPending } = useUpsertProduk(form, {
+    onSuccess: handleSuccess,
+    successMessage,
+    errorMessage,
+  });
 
   const kategoriItems = useMemo<ComboOption[]>(
     () => kategoriList.map((k) => ({ value: String(k.id ?? ""), label: k.nama ?? "" })),
@@ -95,8 +103,6 @@ export default function ProdukForm({ produk, redirectPath = DEFAULT_REDIRECT, on
 
     router.push(redirectPath);
   };
-
-  const isEdit = Boolean(produk?.id);
 
   return (
     <Form {...form}>

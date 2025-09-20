@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { QueryProvider } from "@/providers/queryProvider";
 import { SITE_URL } from "@/constants/site";
+import { Toaster } from "@/components/ui/Sonner";
+import { FlashToaster } from "@/components/FlashToaster";
 
 export const metadata: Metadata = {
   title: {
@@ -15,7 +17,6 @@ export const metadata: Metadata = {
     "dekorasi ulang tahun anak",
     "dekorasi khitanan",
     "dekorasi aqiqah",
-    "dekorasi acara islami",
     "dekorasi ruangan",
     "sewa dekorasi acara",
     "Fazdecore",
@@ -82,7 +83,11 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          {children}
+          <FlashToaster />
+          <Toaster richColors position="top-right" closeButton />
+        </QueryProvider>
       </body>
     </html>
   );
