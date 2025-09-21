@@ -23,14 +23,14 @@ export default class EventTimService {
     if (filter.peran) params.append("peran", filter.peran);
     if (filter.sort) params.append("sort", filter.sort);
 
-    const url = `${process.env.baseUrl}/api/event-tim${params.toString() ? `?${params.toString()}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/event-tim${params.toString() ? `?${params.toString()}` : ""}`;
     await this.ensureToken();
     return apiClient.get<EventTim[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
   static async getDetail(id: number): Promise<EventTim | null> {
     try {
-      const url = `${process.env.baseUrl}/api/event-tim/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/event-tim/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<EventTim>(url, { headers: { Authorization: `Bearer ${this.token}` } });
       return data;
@@ -43,7 +43,7 @@ export default class EventTimService {
 
   static async save(body: FormData): Promise<EventTim> {
     const id = body.get("id");
-    const url = id ? `${process.env.baseUrl}/api/event-tim/${id}` : `${process.env.baseUrl}/api/event-tim`;
+    const url = id ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/event-tim/${id}` : `${process.env.NEXT_PUBLIC_BASE_URL}/api/event-tim`;
     await this.ensureToken();
     if (id) body.append("_method", "PUT");
     const { data } = await apiClient.post<EventTim>(url, body, { headers: { Authorization: `Bearer ${this.token}` } });
@@ -51,7 +51,7 @@ export default class EventTimService {
   }
 
   static async delete(id: number): Promise<EventTim> {
-    const url = `${process.env.baseUrl}/api/event-tim/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/event-tim/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<EventTim>(url, { headers: { Authorization: `Bearer ${this.token}` } });
     return data;

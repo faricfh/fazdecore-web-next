@@ -23,14 +23,14 @@ export default class PembayaranService {
     if (filter.status) params.append("status", filter.status);
     if (filter.sort) params.append("sort", filter.sort);
 
-    const url = `${process.env.baseUrl}/api/pembayaran${params.toString() ? `?${params.toString()}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pembayaran${params.toString() ? `?${params.toString()}` : ""}`;
     await this.ensureToken();
     return apiClient.get<Pembayaran[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
   static async getDetail(id: number): Promise<Pembayaran | null> {
     try {
-      const url = `${process.env.baseUrl}/api/pembayaran/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pembayaran/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<Pembayaran>(url, { headers: { Authorization: `Bearer ${this.token}` } });
       return data;
@@ -43,7 +43,7 @@ export default class PembayaranService {
 
   static async save(body: FormData): Promise<Pembayaran> {
     const id = body.get("id");
-    const url = id ? `${process.env.baseUrl}/api/pembayaran/${id}` : `${process.env.baseUrl}/api/pembayaran`;
+    const url = id ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/pembayaran/${id}` : `${process.env.NEXT_PUBLIC_BASE_URL}/api/pembayaran`;
     await this.ensureToken();
     if (id) body.append("_method", "PUT");
     const { data } = await apiClient.post<Pembayaran>(url, body, { headers: { Authorization: `Bearer ${this.token}` } });
@@ -51,7 +51,7 @@ export default class PembayaranService {
   }
 
   static async delete(id: number): Promise<Pembayaran> {
-    const url = `${process.env.baseUrl}/api/pembayaran/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pembayaran/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Pembayaran>(url, { headers: { Authorization: `Bearer ${this.token}` } });
     return data;

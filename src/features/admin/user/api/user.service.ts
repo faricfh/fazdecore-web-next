@@ -28,7 +28,7 @@ export default class UserService {
     if (filter.sort != null) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/user${
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user${
       queryString ? `?${queryString}` : ""
     }`;
 
@@ -41,7 +41,7 @@ export default class UserService {
   }
 
   static async getAllUser(): Promise<User[]> {
-    const url = `${process.env.baseUrl}/api/user?all=true`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user?all=true`;
     await this.ensureToken();
     const { data } = await apiClient.get<User[]>(url, {
       headers: {
@@ -53,7 +53,7 @@ export default class UserService {
 
   static async getDetailUser(id: number): Promise<User | null> {
     try {
-      const url = `${process.env.baseUrl}/api/user/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<User>(url, {
         headers: {
@@ -71,8 +71,8 @@ export default class UserService {
   static async save(body: FormData): Promise<User> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/user/${id}`
-      : `${process.env.baseUrl}/api/user`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/user`;
 
     await this.ensureToken();
 
@@ -91,7 +91,7 @@ export default class UserService {
 
   static async resetPassword(body: FormData): Promise<User> {
     const id = body.get("id");
-    const url = `${process.env.baseUrl}/api/user/${id}/password`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}/password`;
     await this.ensureToken();
     const { data } = await apiClient.post<User>(url, body, {
       headers: {
@@ -102,7 +102,7 @@ export default class UserService {
   }
 
   static async delete(id: number): Promise<User> {
-    const url = `${process.env.baseUrl}/api/user/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<User>(url, {
       headers: {

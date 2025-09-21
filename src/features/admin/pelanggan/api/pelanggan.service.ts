@@ -25,7 +25,7 @@ export default class PelangganService {
     if (filter.sort) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/pelanggan${queryString ? `?${queryString}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan${queryString ? `?${queryString}` : ""}`;
 
     await this.ensureToken();
     return apiClient.get<Pelanggan[]>(url, {
@@ -35,7 +35,7 @@ export default class PelangganService {
 
   static async getDetail(id: number): Promise<Pelanggan | null> {
     try {
-      const url = `${process.env.baseUrl}/api/pelanggan/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<Pelanggan>(url, {
         headers: { Authorization: `Bearer ${this.token}` },
@@ -49,7 +49,7 @@ export default class PelangganService {
   }
 
   static async getAll(): Promise<Pelanggan[]> {
-    const url = `${process.env.baseUrl}/api/pelanggan?all=true`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan?all=true`;
     await this.ensureToken();
     const { data } = await apiClient.get<Pelanggan[]>(url, {
       headers: { Authorization: `Bearer ${this.token}` },
@@ -60,8 +60,8 @@ export default class PelangganService {
   static async save(body: FormData): Promise<Pelanggan> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/pelanggan/${id}`
-      : `${process.env.baseUrl}/api/pelanggan`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan`;
 
     await this.ensureToken();
 
@@ -77,7 +77,7 @@ export default class PelangganService {
   }
 
   static async delete(id: number): Promise<Pelanggan> {
-    const url = `${process.env.baseUrl}/api/pelanggan/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Pelanggan>(url, {
       headers: { Authorization: `Bearer ${this.token}` },

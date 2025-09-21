@@ -36,7 +36,7 @@ export default class ProdukService {
     if (filter.sort != null) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/produk${
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk${
       queryString ? "?" + queryString : ""
     }`;
 
@@ -45,7 +45,7 @@ export default class ProdukService {
 
   static async getDetailProduk(id: number): Promise<Produk | null> {
     try {
-      const url = `${process.env.baseUrl}/api/produk/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}`;
       const { data } = await apiClient.get<Produk>(url);
       return data;
     } catch (e) {
@@ -57,7 +57,7 @@ export default class ProdukService {
 
   static async getDetailProdukBySlug(slug: string): Promise<Produk | null> {
     try {
-      const url = `${process.env.baseUrl}/api/produk/by-slug/${slug}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/by-slug/${slug}`;
       const { data } = await apiClient.get<Produk>(url);
       return data;
     } catch (e) {
@@ -70,8 +70,8 @@ export default class ProdukService {
   static async save(body: FormData): Promise<Produk> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/produk/${id}`
-      : `${process.env.baseUrl}/api/produk`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk`;
 
     await this.ensureToken();
 
@@ -89,13 +89,13 @@ export default class ProdukService {
   }
 
   static async updateJumlahLihat(id: number): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/${id}/lihat`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}/lihat`;
     const { data } = await apiClient.post<Produk>(url);
     return data;
   }
 
   static async delete(id: number): Promise<Produk> {
-    const url = `${process.env.baseUrl}/api/produk/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Produk>(url, {
       headers: {

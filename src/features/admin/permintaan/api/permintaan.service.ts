@@ -20,7 +20,7 @@ export default class PermintaanService {
     if (filter.perPage != null) params.append("perPage", String(filter.perPage));
     if (filter.status) params.append("status", filter.status);
     if (filter.sort) params.append("sort", filter.sort);
-    const url = `${process.env.baseUrl}/api/permintaan${params.toString() ? `?${params.toString()}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/permintaan${params.toString() ? `?${params.toString()}` : ""}`;
     await this.ensureToken();
     return apiClient.get<Permintaan[]>(url, {
       headers: { Authorization: `Bearer ${this.token}` },
@@ -29,7 +29,7 @@ export default class PermintaanService {
 
   static async getDetail(id: number): Promise<Permintaan | null> {
     try {
-      const url = `${process.env.baseUrl}/api/permintaan/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/permintaan/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<Permintaan>(url, {
         headers: { Authorization: `Bearer ${this.token}` },
@@ -45,8 +45,8 @@ export default class PermintaanService {
   static async save(body: FormData): Promise<Permintaan> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/permintaan/${id}`
-      : `${process.env.baseUrl}/api/permintaan`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/permintaan/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/permintaan`;
     await this.ensureToken();
     if (id) body.append("_method", "PUT");
     const { data } = await apiClient.post<Permintaan>(url, body, {
@@ -56,7 +56,7 @@ export default class PermintaanService {
   }
 
   static async delete(id: number): Promise<Permintaan> {
-    const url = `${process.env.baseUrl}/api/permintaan/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/permintaan/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Permintaan>(url, {
       headers: { Authorization: `Bearer ${this.token}` },

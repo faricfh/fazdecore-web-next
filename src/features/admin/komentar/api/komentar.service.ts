@@ -23,14 +23,14 @@ export default class KomentarService {
     if (filter.status) params.append("status", filter.status);
     if (filter.sort) params.append("sort", filter.sort);
 
-    const url = `${process.env.baseUrl}/api/komentar${params.toString() ? `?${params.toString()}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar${params.toString() ? `?${params.toString()}` : ""}`;
     await this.ensureToken();
     return apiClient.get<Komentar[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
   static async getDetail(id: number): Promise<Komentar | null> {
     try {
-      const url = `${process.env.baseUrl}/api/komentar/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<Komentar>(url, { headers: { Authorization: `Bearer ${this.token}` } });
       return data;
@@ -43,7 +43,7 @@ export default class KomentarService {
 
   static async save(body: FormData): Promise<Komentar> {
     const id = body.get("id");
-    const url = id ? `${process.env.baseUrl}/api/komentar/${id}` : `${process.env.baseUrl}/api/komentar`;
+    const url = id ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}` : `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar`;
     await this.ensureToken();
     if (id) body.append("_method", "PUT");
     const { data } = await apiClient.post<Komentar>(url, body, { headers: { Authorization: `Bearer ${this.token}` } });
@@ -51,7 +51,7 @@ export default class KomentarService {
   }
 
   static async delete(id: number): Promise<Komentar> {
-    const url = `${process.env.baseUrl}/api/komentar/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Komentar>(url, { headers: { Authorization: `Bearer ${this.token}` } });
     return data;

@@ -12,7 +12,7 @@ export default class AuthService {
   }
 
   static async login(body: FormData): Promise<AuthLogin> {
-    const url = `${process.env.baseUrl}/api/auth/login`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/login`;
 
     const { data } = await apiClient.post<AuthLogin>(url, body, {
       headers: {
@@ -31,7 +31,7 @@ export default class AuthService {
   }
 
   static async logout() {
-    const url = `${process.env.baseUrl}/api/auth/logout`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/logout`;
     await this.ensureToken();
     const data: AuthLogout = await apiClient.post(url, null, {
       headers: {

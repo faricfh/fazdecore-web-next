@@ -9,11 +9,8 @@ const nextConfig: NextConfig = {
     return config;
   },
   images: {
-    remotePatterns: [new URL(process.env.BASE_URL + '/**')],
+    remotePatterns: [new URL(process.env.NEXT_PUBLIC_BASE_URL + '/**')],
   },
-  env: {
-    baseUrl: process.env.BASE_URL,
-  }
 };
 
 export default nextConfig;

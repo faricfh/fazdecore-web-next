@@ -23,13 +23,13 @@ export default class PenawaranService {
     if (filter.status) params.append("status", filter.status);
     if (filter.sort) params.append("sort", filter.sort);
 
-    const url = `${process.env.baseUrl}/api/penawaran${params.toString() ? `?${params.toString()}` : ""}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran${params.toString() ? `?${params.toString()}` : ""}`;
     await this.ensureToken();
     return apiClient.get<Penawaran[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
   }
 
   static async getAll(): Promise<Penawaran[]> {
-    const url = `${process.env.baseUrl}/api/penawaran?all=true`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran?all=true`;
     await this.ensureToken();
     const { data } = await apiClient.get<Penawaran[]>(url, {
       headers: { Authorization: `Bearer ${this.token}` },
@@ -39,7 +39,7 @@ export default class PenawaranService {
 
   static async getDetail(id: number): Promise<Penawaran | null> {
     try {
-      const url = `${process.env.baseUrl}/api/penawaran/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran/${id}`;
       await this.ensureToken();
       const { data } = await apiClient.get<Penawaran>(url, { headers: { Authorization: `Bearer ${this.token}` } });
       return data;
@@ -52,7 +52,7 @@ export default class PenawaranService {
 
   static async save(body: FormData): Promise<Penawaran> {
     const id = body.get("id");
-    const url = id ? `${process.env.baseUrl}/api/penawaran/${id}` : `${process.env.baseUrl}/api/penawaran`;
+    const url = id ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran/${id}` : `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran`;
     await this.ensureToken();
     if (id) body.append("_method", "PUT");
     const { data } = await apiClient.post<Penawaran>(url, body, { headers: { Authorization: `Bearer ${this.token}` } });
@@ -60,7 +60,7 @@ export default class PenawaranService {
   }
 
   static async delete(id: number): Promise<Penawaran> {
-    const url = `${process.env.baseUrl}/api/penawaran/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/penawaran/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Penawaran>(url, { headers: { Authorization: `Bearer ${this.token}` } });
     return data;

@@ -12,13 +12,13 @@ export default class PengaturanService {
   }
 
   static async getDetailPengaturanAll(): Promise<Pengaturan> {
-    const url = `${process.env.baseUrl}/api/pengaturan`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pengaturan`;
     const { data } = await apiClient.get<Pengaturan>(url);
     return data;
   }
 
   static async updateAll(body: FormData) {
-    const url = `${process.env.baseUrl}/api/pengaturan`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pengaturan`;
     await this.ensureToken();
 
     body.append('_method', 'PUT');

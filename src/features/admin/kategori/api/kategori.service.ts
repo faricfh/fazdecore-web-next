@@ -26,7 +26,7 @@ export default class KategoriService {
     if (filter.sort != null) queryParams.append("sort", filter.sort);
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/kategori${
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori${
       queryString ? `?${queryString}` : ""
     }`;
 
@@ -34,14 +34,14 @@ export default class KategoriService {
   }
 
   static async getAllKategori(): Promise<Kategori[]> {
-    const url = `${process.env.baseUrl}/api/kategori?all=true`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori?all=true`;
     const { data } = await apiClient.get<Kategori[]>(url);
     return data;
   }
 
   static async getDetailKategori(id: number): Promise<Kategori | null> {
     try {
-      const url = `${process.env.baseUrl}/api/kategori/${id}`;
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori/${id}`;
       const { data } = await apiClient.get<Kategori>(url);
       return data;
     } catch (e) {
@@ -54,8 +54,8 @@ export default class KategoriService {
   static async save(body: FormData): Promise<Kategori> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/kategori/${id}`
-      : `${process.env.baseUrl}/api/kategori`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori`;
 
     await this.ensureToken();
 
@@ -73,7 +73,7 @@ export default class KategoriService {
   }
 
   static async delete(id: number): Promise<Kategori> {
-    const url = `${process.env.baseUrl}/api/kategori/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Kategori>(url, {
       headers: {

@@ -22,7 +22,7 @@ export default class GaleriService {
       queryParams.append("perPage", String(filter.perPage));
 
     const queryString = queryParams.toString();
-    const url = `${process.env.baseUrl}/api/galeri${
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri${
       queryString ? `?${queryString}` : ""
     }`;
 
@@ -30,13 +30,13 @@ export default class GaleriService {
   }
 
   static async getAllGaleri(): Promise<Galeri[]> {
-    const url = `${process.env.baseUrl}/api/galeri?all=true`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri?all=true`;
     const { data } = await apiClient.get<Galeri[]>(url);
     return data;
   }
 
   static async getDetailGaleri(id: number): Promise<Galeri> {
-    const url = `${process.env.baseUrl}/api/galeri/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri/${id}`;
     const { data } = await apiClient.get<Galeri>(url);
     return data;
   }
@@ -44,8 +44,8 @@ export default class GaleriService {
   static async save(body: FormData): Promise<Galeri> {
     const id = body.get("id");
     const url = id
-      ? `${process.env.baseUrl}/api/galeri/${id}`
-      : `${process.env.baseUrl}/api/galeri`;
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri`;
 
     await this.ensureToken();
 
@@ -63,7 +63,7 @@ export default class GaleriService {
   }
 
   static async delete(id: number): Promise<Galeri> {
-    const url = `${process.env.baseUrl}/api/galeri/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri/${id}`;
     await this.ensureToken();
     const { data } = await apiClient.delete<Galeri>(url, {
       headers: {
