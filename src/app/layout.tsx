@@ -5,25 +5,34 @@ import { SITE_URL } from "@/constants/site";
 import { Toaster } from "@/components/ui/Sonner";
 import { FlashToaster } from "@/components/FlashToaster";
 
+const DEFAULT_TITLE = "Jasa Dekorasi Bandung Murah & Elegan";
+const DEFAULT_DESCRIPTION =
+  "Fazdecore menghadirkan layanan dekorasi Bandung yang murah, kreatif, dan profesional untuk akad nikah, ulang tahun, khitanan, aqiqah, hingga dekorasi rumah.";
+const DEFAULT_KEYWORDS = [
+  "dekorasi",
+  "dekorasi murah",
+  "dekorasi bandung",
+  "jasa dekorasi bandung",
+  "layanan dekorasi",
+  "layanan dekorasi murah",
+  "layanan dekorasi bandung",
+  "sewa dekorasi bandung",
+  "vendor dekorasi bandung",
+  "dekorasi acara bandung",
+  "dekorasi rumah bandung",
+  "dekorasi elegan",
+  "dekorasi profesional",
+  "Fazdecore",
+];
+
 export const metadata: Metadata = {
   title: {
-    default: "Fazdecore",
-    template: "%s | Fazdecore",
+    default: `${DEFAULT_TITLE} | Fazdecore`,
+    template: "%s | Fazdecore Dekorasi Bandung",
   },
-  description:
-    "Fazdecore menyediakan layanan dekorasi profesional untuk berbagai acara seperti akad nikah, ulang tahun, khitanan, dan aqiqah. Wujudkan momen spesial Anda dengan dekorasi terbaik.",
-  keywords: [
-    "dekorasi akad nikah",
-    "dekorasi ulang tahun anak",
-    "dekorasi khitanan",
-    "dekorasi aqiqah",
-    "dekorasi ruangan",
-    "sewa dekorasi acara",
-    "Fazdecore",
-    "dekorasi murah dan elegan",
-  ],
+  description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
   authors: [{ name: "Fazdecore Team", url: SITE_URL }],
-  // Note: url above overridden by metadataBase + SITE_URL but kept for completeness.
   creator: "Fazdecore",
   generator: "Next.js",
   metadataBase: new URL(SITE_URL),
@@ -31,9 +40,8 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "Fazdecore - Dekorasi untuk Akad, Ulang Tahun, Khitanan, Aqiqah",
-    description:
-      "Dekorasi elegan dan profesional untuk momen penting Anda. Tersedia layanan dekorasi untuk akad nikah, ulang tahun, khitanan, aqiqah, dan acara lainnya.",
+    title: `${DEFAULT_TITLE} | Fazdecore`,
+    description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Fazdecore",
     locale: "id_ID",
@@ -43,15 +51,14 @@ export const metadata: Metadata = {
         url: "/images/logo/logo-square.png",
         width: 1200,
         height: 630,
-        alt: "Dekorasi Fazdecore",
+        alt: "Fazdecore - Layanan Dekorasi Bandung",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fazdecore - Dekorasi Acara Akad, Ulang Tahun, Khitanan, Aqiqah",
-    description:
-      "Layanan dekorasi untuk berbagai acara penting. Percayakan dekorasi Anda pada Fazdecore.",
+    title: `${DEFAULT_TITLE} | Fazdecore`,
+    description: DEFAULT_DESCRIPTION,
     site: "@fazdecore",
     images: ["/images/logo/logo-square.png"],
   },
@@ -63,6 +70,7 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+  category: "Dekorasi Bandung",
   robots: {
     index: true,
     follow: true,
