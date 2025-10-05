@@ -2,11 +2,9 @@ export default function SeoContentSection() {
   return (
     <section className="bg-dark-gray/80 py-16 text-white">
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        <h2
-          className="text-3xl sm:text-4xl font-semibold mb-6"
-          data-aos="fade-up"
-        >
-          Jasa Dekorasi Bandung yang Murah, Kreatif, dan Profesional
+        <h2 className="text-3xl sm:text-4xl font-semibold mb-6" data-aos="fade-up">
+          <span className="heading-gradient">Jasa Dekorasi Bandung</span>{" "}
+          <span className="text-white">yang Murah, Kreatif, dan Profesional</span>
         </h2>
         <p className="text-base sm:text-lg text-light-gray" data-aos="fade-up" data-aos-delay="100">
           Fazdecore melayani kebutuhan dekorasi Bandung untuk berbagai momen penting.
@@ -17,7 +15,10 @@ export default function SeoContentSection() {
         </p>
         <div className="grid gap-10 md:grid-cols-2 mt-12">
           <div data-aos="fade-up" data-aos-delay="200">
-            <h3 className="text-2xl font-semibold mb-4">Layanan Dekorasi Unggulan</h3>
+            <h3 className="text-2xl font-semibold mb-4">
+              <span className="heading-gradient">Layanan Dekorasi</span>{" "}
+              <span className="text-white">Unggulan</span>
+            </h3>
             <ul className="space-y-3 text-light-gray">
               <li>
                 Dekorasi akad nikah dan lamaran dengan sentuhan elegan khas Bandung.
@@ -34,7 +35,10 @@ export default function SeoContentSection() {
             </ul>
           </div>
           <div data-aos="fade-up" data-aos-delay="300">
-            <h3 className="text-2xl font-semibold mb-4">Mengapa Memilih Fazdecore?</h3>
+            <h3 className="text-2xl font-semibold mb-4">
+              <span className="heading-gradient">Mengapa</span>{" "}
+              <span className="text-white">Memilih Fazdecore?</span>
+            </h3>
             <ul className="space-y-3 text-light-gray">
               <li>
                 Tim dekorator lokal Bandung yang siap turun langsung ke lokasi acara.
@@ -60,4 +64,3 @@ export default function SeoContentSection() {
     </section>
   );
 }
-

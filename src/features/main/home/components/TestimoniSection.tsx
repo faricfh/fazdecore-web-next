@@ -1,32 +1,9 @@
 import Image from "next/image";
+import { TESTIMONIALS } from "@/data/testimonials";
 
 export default function TestimoniSection() {
-  const testimoniList = [
-    {
-      nama: "Anisa Rahma",
-      pekerjaan: "Event Organizer",
-      komentar:
-        "FazDecore benar-benar mengubah suasana acara saya! Dekorasinya elegan dan sesuai dengan tema yang saya inginkan.",
-      foto: "/images/testimoni1.jpg",
-    },
-    {
-      nama: "Rizky Pratama",
-      pekerjaan: "Wedding Planner",
-      komentar:
-        "Timnya sangat profesional dan hasilnya luar biasa. Klien saya sangat puas dengan dekorasinya.",
-      foto: "/images/testimoni2.jpg",
-    },
-    {
-      nama: "Sari Putri",
-      pekerjaan: "Influencer",
-      komentar:
-        "Estetikanya luar biasa, sangat instagramable! Saya pasti akan menggunakan jasa FazDecore lagi.",
-      foto: "/images/testimoni3.jpg",
-    },
-  ];
-
   return (
-    <div className="py-16">
+    <section className="py-16">
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-3xl lg:text-4xl font-semibold mb-2">
@@ -35,15 +12,14 @@ export default function TestimoniSection() {
           </h2>
           <div className="w-24 mx-auto h-[2px] bg-gold/80 my-4 rounded-full"></div>
           <p className="text-gray-300 text-sm lg:text-base max-w-2xl mx-auto">
-          Berikut adalah beberapa testimoni dari klien kami yang telah
-          menggunakan layanan dekorasi dari FazDecore.
+            Berikut adalah beberapa testimoni dari klien kami yang telah menggunakan layanan dekorasi dari FazDecore.
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimoniList.map((item, index) => (
+          {TESTIMONIALS.map((item, index) => (
             <div
-              key={index}
+              key={item.name + index}
               className="glass-panel p-6 rounded-2xl hover:scale-[1.02] transition-transform duration-300 ease-in-out h-full flex flex-col justify-between border border-white/10"
               data-aos="fade-up"
               data-aos-delay={index * 150}
@@ -52,8 +28,8 @@ export default function TestimoniSection() {
                 <div className="flex items-center gap-4 mb-4">
                   <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-gold">
                     <Image
-                      src={item.foto}
-                      alt={item.nama}
+                      src={item.photo}
+                      alt={item.name}
                       fill
                       style={{ objectFit: "cover" }}
                       sizes="56px"
@@ -61,18 +37,18 @@ export default function TestimoniSection() {
                     />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold">{item.nama}</h4>
-                    <p className="text-gray-400 text-sm">{item.pekerjaan}</p>
+                    <h4 className="text-white font-semibold">{item.name}</h4>
+                    <p className="text-gray-400 text-sm">{item.role}</p>
                   </div>
                 </div>
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed">
-                  {item.komentar}
-                </p>
+                <p className="text-gray-300 text-sm mb-4 leading-relaxed">{item.comment}</p>
               </div>
 
-              {/* Rating Bintang */}
-              <div className="flex gap-1 text-gold mt-2">
-                {Array(5)
+              <div
+                className="flex gap-1 text-gold mt-2"
+                aria-label={"Rating " + item.rating + " dari 5 bintang"}
+              >
+                {Array(item.rating)
                   .fill(0)
                   .map((_, i) => (
                     <svg
@@ -90,6 +66,6 @@ export default function TestimoniSection() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

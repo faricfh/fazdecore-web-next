@@ -10,7 +10,7 @@ export default function CTASection() {
       <div className="container-section">
         <div className="glass-panel rounded-2xl p-6 sm:p-8 md:p-10 border border-white/10 text-center mx-auto max-w-3xl">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">
-            Cek Katalog <span className="text-gold">Dekorasi</span> di Aplikasi Kami
+            Cek Katalog <span className="heading-gradient">Dekorasi</span> di Aplikasi Kami
           </h2>
 
           <p className="text-gray-300 text-sm sm:text-base md:text-lg mb-6 sm:mb-8">

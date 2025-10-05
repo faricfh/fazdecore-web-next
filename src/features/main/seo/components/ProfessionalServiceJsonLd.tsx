@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { SITE_LOGO, SITE_URL } from "@/constants/site";
+import { TESTIMONIALS } from "@/data/testimonials";
 
 interface Address {
   streetAddress: string;
@@ -49,14 +50,14 @@ export default function ProfessionalServiceJsonLd({
     "Dekorasi aqiqah",
     "Dekorasi rumah dan kantor",
   ],
-  priceRange = "Rp500.000 - Rp10.000.000",
+  priceRange = "Rp500.000 - Rp5.000.000",
   telephone = "081213480851",
   sameAs,
   address = DEFAULT_ADDRESS,
 }: ProfessionalServiceJsonLdProps) {
   const areaServedArray = Array.isArray(areaServed) ? areaServed : [areaServed];
 
-  const json = {
+  const json: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": type,
     name,
@@ -81,6 +82,42 @@ export default function ProfessionalServiceJsonLd({
     ...(telephone ? { telephone } : {}),
     ...(sameAs?.length ? { sameAs } : {}),
   };
+
+  if (TESTIMONIALS.length > 0) {
+    const reviewEntries = TESTIMONIALS.map((testimonial, index) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: testimonial.name,
+      },
+      datePublished: testimonial.date,
+      name: "Ulasan Layanan FazDecore " + (index + 1),
+      reviewBody: testimonial.comment,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: testimonial.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    }));
+
+    const totalRating = TESTIMONIALS.reduce(
+      (accumulator, testimonial) => accumulator + testimonial.rating,
+      0
+    );
+    const ratingCount = TESTIMONIALS.length;
+    const averageRating = Number((totalRating / ratingCount).toFixed(1));
+
+    json.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: averageRating,
+      reviewCount: ratingCount,
+      ratingCount,
+      bestRating: 5,
+      worstRating: 1,
+    };
+    json.review = reviewEntries;
+  }
 
   return (
     <Script

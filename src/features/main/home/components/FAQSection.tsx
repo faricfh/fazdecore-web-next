@@ -23,26 +23,34 @@ export const FAQS = [
 
 export default function FAQSection() {
   return (
-    <section className="py-16 bg-black text-white">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-semibold mb-8" data-aos="fade-up">
-          Pertanyaan Seputar Layanan Dekorasi Bandung
-        </h2>
-        <div className="space-y-6">
-          {FAQS.map((faq, index) => (
-            <div
-              key={faq.question}
-              className="border border-white/10 rounded-xl p-6 bg-dark-gray-300/40"
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-            >
-              <h3 className="text-xl font-semibold mb-3">{faq.question}</h3>
-              <p className="text-light-gray text-base leading-relaxed">{faq.answer}</p>
-            </div>
-          ))}
+    <section className="py-16">
+      <div className="container-section">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12">
+          <div className="lg:w-1/3">
+            <h2 className="text-3xl lg:text-4xl font-semibold mb-4" data-aos="fade-up">
+              <span className="heading-gradient">Pertanyaan</span>{" "}
+              <span className="text-white">yang Sering Diajukan</span>
+            </h2>
+            <p className="text-light-gray text-sm lg:text-base leading-relaxed" data-aos="fade-up" data-aos-delay="150">
+              Temukan jawaban atas kebutuhan dekorasi Anda di Bandung, mulai dari jenis layanan hingga proses pemesanan dan konsultasi.
+            </p>
+          </div>
+
+          <div className="flex-1 space-y-6 mt-10 lg:mt-0">
+            {FAQS.map((faq, index) => (
+              <div
+                key={faq.question}
+                className="glass-panel border border-white/10 rounded-2xl p-6"
+                data-aos="fade-up"
+                data-aos-delay={index * 120}
+              >
+                <h3 className="text-lg lg:text-xl font-semibold text-white mb-3">{faq.question}</h3>
+                <p className="text-light-gray text-sm lg:text-base leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

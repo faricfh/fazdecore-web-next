@@ -51,13 +51,13 @@ export default function Home() {
       <ProfessionalServiceJsonLd />
       <FaqJsonLd />
       <HeroSection />
-      <SliderProdukTerbaru />
-      <SliderProdukPopuler />
       <KategoriSection />
+      <SliderProdukPopuler />
+      <SliderProdukTerbaru />
       <GaleriSection />
-      <SeoContentSection />
-      <FAQSection />
       <TestimoniSection />
+      <FAQSection />
+      <SeoContentSection />
       <CTASection />
     </>
   );
