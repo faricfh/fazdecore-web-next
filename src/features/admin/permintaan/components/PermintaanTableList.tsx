@@ -16,7 +16,6 @@ type Props = {
 
 export default function PermintaanTableList({ data, page, perPage, total }: Props) {
   const columns: SimpleColumn<Permintaan>[] = [
-    { key: "id", header: "ID", className: "w-[80px]" },
     { key: "nama_pelanggan", header: "Pelanggan", className: "min-w-[180px]" },
     { key: "channel", header: "Channel", className: "w-[140px]" },
     { key: "sumber", header: "Sumber", className: "w-[140px]" },

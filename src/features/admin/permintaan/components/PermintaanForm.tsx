@@ -11,10 +11,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/Input";
 import PelangganService from "@/features/admin/pelanggan/api/pelanggan.service";
 import { useUpsertPermintaan } from "@/features/admin/permintaan/hooks/useUpsertPermintaan";
-import UserService from "@/features/admin/user/api/user.service";
+// import UserService from "@/features/admin/user/api/user.service";
 import type { Pelanggan } from "@/types/pelanggan";
 import type { Permintaan } from "@/types/permintaan";
-import type { User } from "@/types/user";
+import { Textarea } from "@/components/ui/Textarea";
+// import type { User } from "@/types/user";
 
 const DEFAULT_REDIRECT = "/admin/permintaan";
 
@@ -40,7 +41,7 @@ type Props = {
 
 export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, onCancel }: Props) {
   const router = useRouter();
-  const [users, setUsers] = useState<User[]>([]);
+  // const [users, setUsers] = useState<User[]>([]);
   const [pelanggan, setPelanggan] = useState<Pelanggan[]>([]);
   const form = useForm<FormValues>({
     defaultValues: {
@@ -67,10 +68,10 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
 
   useEffect(() => {
     const fetchRefs = async () => {
-      try {
-        const u = await UserService.getAllUser();
-        setUsers(u);
-      } catch {}
+      // try {
+      //   const u = await UserService.getAllUser();
+      //   setUsers(u);
+      // } catch {}
       try {
         const p = await PelangganService.getAll();
         setPelanggan(p);
@@ -98,7 +99,7 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
   const onSubmit = async (values: FormValues) => {
     const formData = new FormData();
     if (values.id != null) formData.append("id", String(values.id));
-    if (values.id_user != null) formData.append("id_user", String(values.id_user));
+    // if (values.id_user != null) formData.append("id_user", String(values.id_user));
     if (values.id_pelanggan != null) formData.append("id_pelanggan", String(values.id_pelanggan));
     if (values.channel) formData.append("channel", values.channel);
     if (values.sumber) formData.append("sumber", values.sumber);
@@ -138,7 +139,7 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
         ) : null}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <FormField
+          {/* <FormField
             control={form.control}
             name="id_user"
             render={({ field }) => (
@@ -155,7 +156,7 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
                 <FormMessage />
               </FormItem>
             )}
-          />
+          /> */}
 
           <FormField
             control={form.control}
@@ -224,21 +225,21 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
               </FormItem>
             )}
           />
-        </div>
 
-        <FormField
-          control={form.control}
-          name="lokasi_text"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Lokasi</FormLabel>
-              <FormControl>
-                <Input {...field} value={field.value ?? ""} placeholder="Lokasi acara" />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <FormField
+            control={form.control}
+            name="lokasi_text"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Lokasi</FormLabel>
+                <FormControl>
+                  <Input {...field} value={field.value ?? ""} placeholder="Lokasi acara" />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <FormField
           control={form.control}
@@ -247,7 +248,7 @@ export default function PermintaanForm({ data, redirectPath = DEFAULT_REDIRECT, 
             <FormItem>
               <FormLabel>Catatan</FormLabel>
               <FormControl>
-                <Input {...field} value={field.value ?? ""} placeholder="Catatan tambahan" />
+                <Textarea {...field} value={field.value ?? ""} placeholder="Catatan tambahan" />
               </FormControl>
               <FormMessage />
             </FormItem>

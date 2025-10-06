@@ -14,7 +14,7 @@ export default function Page() {
         <p className="text-muted-foreground">Isi detail produk untuk menambahkannya ke katalog.</p>
       </div>
       <Card className="w-full">
-        <CardContent className="p-6">
+        <CardContent>
           <ProdukForm />
         </CardContent>
       </Card>

@@ -33,7 +33,7 @@ export default async function Page({ params }: PageProps) {
         <p className="text-muted-foreground">Perbarui informasi produk sesuai kebutuhan.</p>
       </div>
       <Card className="w-full">
-        <CardContent className="p-6">
+        <CardContent>
           <ProdukForm produk={produk} />
         </CardContent>
       </Card>

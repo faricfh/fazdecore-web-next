@@ -14,7 +14,7 @@ export default function Page() {
         <p className="text-muted-foreground">Catat permintaan baru dari prospek atau pelanggan.</p>
       </div>
       <Card className="w-full">
-        <CardContent className="p-6">
+        <CardContent>
           <PermintaanForm />
         </CardContent>
       </Card>
