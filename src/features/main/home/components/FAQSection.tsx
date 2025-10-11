@@ -1,5 +1,10 @@
 export const FAQS = [
   {
+    question: "Apakah Fazdecore menyediakan jasa layanan dekorasi murah Bandung?",
+    answer:
+      "Ya. Fazdecore fokus pada jasa layanan dekorasi murah Bandung untuk akad nikah, ulang tahun, khitanan, launching brand, dan acara keluarga. Kami menyesuaikan paket dekorasi dengan tema dan anggaran Anda tanpa mengurangi kualitas hasil akhir.",
+  },
+  {
     question: "Apa saja layanan dekorasi yang tersedia di Bandung?",
     answer:
       "Fazdecore menyediakan dekorasi akad nikah, lamaran, ulang tahun, khitanan, aqiqah, dekorasi rumah, hingga styling panggung dan photobooth di wilayah Bandung dan sekitarnya.",

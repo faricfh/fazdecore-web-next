@@ -14,12 +14,9 @@ export default function CTASection() {
           </h2>
 
           <p className="text-gray-300 text-sm sm:text-base md:text-lg mb-6 sm:mb-8">
-            Semua dekorasi ada dalam satu aplikasi. Lihat-lihat dulu ide dan
-            inspirasinya, simpan favoritmu, lalu kalau cocok tinggal lanjut chat
-            sama tim FazDecore.{" "}
-            <span className="block mt-2 font-medium text-white">
-              Lebih cepat, praktis, dan selalu up-to-date ✨
-            </span>
+            Semua dekorasi ada dalam satu aplikasi. Lihat inspirasi, simpan favorit, lalu lanjutkan obrolan dengan tim
+            FazDecore untuk menyesuaikan paket jasa layanan dekorasi murah Bandung yang Anda butuhkan.{" "}
+            <span className="block mt-2 font-medium text-white">Lebih cepat, praktis, dan selalu up-to-date!</span>
           </p>
 
           <div className="flex items-center justify-center">
@@ -61,8 +58,8 @@ export default function CTASection() {
 
           <p className="text-xs sm:text-sm text-gray-400 mt-5 sm:mt-6">
             {COMING_SOON
-              ? "Belum tersedia — sebentar lagi bisa kamu gunakan untuk cek katalog dekorasi 🎀"
-              : "Sudah bisa kamu download di Google Play 🎉"}
+              ? "Belum tersedia - sebentar lagi bisa kamu gunakan untuk cek katalog jasa layanan dekorasi murah Bandung langsung dari ponselmu."
+              : "Sudah bisa kamu unduh di Google Play untuk melihat paket jasa layanan dekorasi murah Bandung dari FazDecore."}
           </p>
         </div>
       </div>

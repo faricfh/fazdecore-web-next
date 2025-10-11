@@ -10,12 +10,17 @@ import TestimoniSection from "@/features/main/home/components/TestimoniSection";
 import FaqJsonLd from "@/features/main/seo/components/FaqJsonLd";
 import ProfessionalServiceJsonLd from "@/features/main/seo/components/ProfessionalServiceJsonLd";
 import WebSiteJsonLd from "@/features/main/seo/components/WebSiteJsonLd";
+import ServiceCatalogJsonLd from "@/features/main/seo/components/ServiceCatalogJsonLd";
 import { Metadata } from "next";
+import { SITE_LOGO } from "@/constants/site";
 
-const PAGE_TITLE = "Jasa Dekorasi Bandung Murah dan Bagus";
+const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =
-  "Fazdecore menawarkan layanan dekorasi murah di Bandung untuk akad nikah, ulang tahun, khitanan, aqiqah, dan berbagai acara spesial lainnya.";
+  "Fazdecore menawarkan jasa layanan dekorasi murah Bandung untuk akad nikah, ulang tahun, khitanan, aqiqah, launching bisnis, dan berbagai acara spesial lainnya.";
 const PAGE_KEYWORDS = [
+  "jasa layanan dekorasi murah bandung",
+  "jasa dekorasi murah bandung",
+  "layanan dekorasi murah bandung",
   "dekorasi bandung",
   "dekorasi murah bandung",
   "layanan dekorasi bandung",
@@ -41,6 +46,14 @@ export const metadata: Metadata = {
     url: "/",
     type: "website",
     locale: "id_ID",
+    images: [
+      {
+        url: SITE_LOGO,
+        width: 1200,
+        height: 630,
+        alt: "Fazdecore - Jasa Layanan Dekorasi Murah Bandung",
+      },
+    ],
   },
 };
 
@@ -49,6 +62,7 @@ export default function Home() {
     <>
       <WebSiteJsonLd />
       <ProfessionalServiceJsonLd />
+      <ServiceCatalogJsonLd />
       <FaqJsonLd />
       <HeroSection />
       <KategoriSection />

@@ -5,10 +5,13 @@ import { SITE_URL } from "@/constants/site";
 import { Toaster } from "@/components/ui/Sonner";
 import { FlashToaster } from "@/components/FlashToaster";
 
-const DEFAULT_TITLE = "Jasa Dekorasi Bandung Murah & Elegan";
+const DEFAULT_TITLE = "Jasa Layanan Dekorasi Murah Bandung";
 const DEFAULT_DESCRIPTION =
-  "Fazdecore menghadirkan layanan dekorasi Bandung yang murah, kreatif, dan profesional untuk akad nikah, ulang tahun, khitanan, aqiqah, hingga dekorasi rumah.";
+  "Fazdecore menghadirkan jasa layanan dekorasi murah Bandung yang kreatif dan profesional untuk akad nikah, ulang tahun, khitanan, aqiqah, hingga dekorasi rumah.";
 const DEFAULT_KEYWORDS = [
+  "jasa layanan dekorasi murah bandung",
+  "jasa dekorasi murah bandung",
+  "layanan dekorasi murah bandung",
   "dekorasi",
   "dekorasi murah",
   "dekorasi bandung",

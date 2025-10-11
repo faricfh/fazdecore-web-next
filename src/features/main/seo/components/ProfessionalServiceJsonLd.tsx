@@ -20,10 +20,12 @@ interface ProfessionalServiceJsonLdProps {
     | "ProfessionalService"
     | "LocalBusiness"
     | "HomeAndConstructionBusiness"
-    | "EventVenue";
+    | "EventVenue"
+    | Array<"ProfessionalService" | "LocalBusiness" | "HomeAndConstructionBusiness" | "EventVenue">;
   serviceTypes?: string[];
   priceRange?: string;
   telephone?: string;
+  email?: string;
   sameAs?: string[];
   address?: Address;
 }
@@ -42,7 +44,7 @@ export default function ProfessionalServiceJsonLd({
     "Layanan dekorasi profesional untuk akad nikah, ulang tahun, khitanan, aqiqah, dan acara lainnya.",
   logo = SITE_LOGO,
   areaServed = "Bandung, Jawa Barat",
-  type = "ProfessionalService",
+  type = ["ProfessionalService", "LocalBusiness"],
   serviceTypes = [
     "Dekorasi akad nikah",
     "Dekorasi ulang tahun",
@@ -52,18 +54,21 @@ export default function ProfessionalServiceJsonLd({
   ],
   priceRange = "Rp500.000 - Rp5.000.000",
   telephone = "081213480851",
+  email = "halo@fazdecore.com",
   sameAs,
   address = DEFAULT_ADDRESS,
 }: ProfessionalServiceJsonLdProps) {
   const areaServedArray = Array.isArray(areaServed) ? areaServed : [areaServed];
+  const organizationTypes = Array.isArray(type) ? type : [type];
 
   const json: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": type,
+    "@type": organizationTypes,
     name,
     url,
     description,
     logo,
+    image: logo,
     inLanguage: "id-ID",
     serviceType: serviceTypes,
     priceRange,
@@ -80,6 +85,7 @@ export default function ProfessionalServiceJsonLd({
       addressCountry: address.addressCountry,
     },
     ...(telephone ? { telephone } : {}),
+    ...(email ? { email } : {}),
     ...(sameAs?.length ? { sameAs } : {}),
   };
 
