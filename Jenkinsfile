@@ -2,9 +2,27 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('Checkout') {
             steps {
-                echo 'Hello from Jenkins!'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'echo Building app...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'echo Running tests...'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'echo Deploying...'
             }
         }
     }
