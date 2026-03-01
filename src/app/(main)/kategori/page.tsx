@@ -1,9 +1,22 @@
 import KategoriItem from "@/features/main/kategori/components/KategoriItem";
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
+import { ABSOLUTE_URL } from "@/constants/site";
 
 export const metadata: Metadata = {
-  title: "Kategori",
+  title: "Kategori Dekorasi Acara Bandung",
+  description:
+    "Jelajahi kategori dekorasi FazDecore untuk akad, tunangan, ulang tahun, dan berbagai acara spesial di Bandung.",
+  alternates: {
+    canonical: ABSOLUTE_URL("/kategori"),
+  },
+  openGraph: {
+    title: "Kategori Dekorasi Acara Bandung",
+    description:
+      "Temukan kategori dekorasi berdasarkan jenis acara agar lebih cepat memilih konsep yang sesuai.",
+    url: ABSOLUTE_URL("/kategori"),
+    type: "website",
+  },
 };
 
 export default async function Kategori() {

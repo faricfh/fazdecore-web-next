@@ -4,9 +4,22 @@ import { ProdukFilterProvider } from "@/features/main/dekorasi/hooks/useProdukFi
 import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 import { Suspense } from "react";
+import { ABSOLUTE_URL } from "@/constants/site";
 
 export const metadata: Metadata = {
-  title: "Dekorasi",
+  title: "Katalog Dekorasi Bandung",
+  description:
+    "Lihat katalog dekorasi FazDecore di Bandung. Filter berdasarkan kategori dan harga untuk menemukan paket yang tepat.",
+  alternates: {
+    canonical: ABSOLUTE_URL("/dekorasi"),
+  },
+  openGraph: {
+    title: "Katalog Dekorasi Bandung",
+    description:
+      "Jelajahi koleksi dekorasi FazDecore dengan filter kategori dan budget untuk acara spesial Anda.",
+    url: ABSOLUTE_URL("/dekorasi"),
+    type: "website",
+  },
 };
 
 export default async function Dekorasi() {
