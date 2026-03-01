@@ -10,23 +10,20 @@ export default async function Kategori() {
   const listKategori = await KategoriService.getAllKategori();
 
   return (
-    <>
-      <div className="py-12">
-        <div className="container-section">
-          {/* Judul Halaman */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
-            <span className="heading-gradient">Kategori</span> yang Tersedia
-          </h1>
-          <div className="w-24 h-[2px] bg-gold/80 mb-8 rounded-full"></div>
-
-          {/* Daftar Kategori */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-            {listKategori.map((kategori, index) => {
-              return <KategoriItem key={index} kategori={kategori} />;
-            })}
-          </div>
-        </div>
+    <section className="container-section py-10 md:py-12">
+      <div className="mb-8">
+        <p className="section-kicker mb-2">Jelajahi Tema</p>
+        <h1 className="section-title text-4xl">Kategori Dekorasi yang Tersedia</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
+          Pilih kategori acara untuk menemukan inspirasi dekorasi yang paling relevan dengan momen spesial Anda.
+        </p>
       </div>
-    </>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {listKategori.map((kategori, index) => (
+          <KategoriItem key={index} kategori={kategori} />
+        ))}
+      </div>
+    </section>
   );
 }

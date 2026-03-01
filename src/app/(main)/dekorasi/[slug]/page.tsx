@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!produk) {
     return { title: "Dekorasi Tidak Ditemukan" };
   }
-  const stripHtml = (html?: string | null) => (html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined);
+  const stripHtml = (html?: string | null) =>
+    html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined;
   const description = stripHtml(produk.deskripsi)?.slice(0, 160);
   const url = ABSOLUTE_URL(`/dekorasi/${slug}`);
   return {
@@ -24,12 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: url },
     openGraph: {
       title: produk.nama ?? "Detail Dekorasi",
-      description: description,
+      description,
       url,
-      // Next.js Metadata API doesn't support OpenGraph type "product".
-      // Use "website" and rely on JSON-LD Product for rich results.
       type: "website",
-      images: produk.url_gambar ? [{ url: produk.url_gambar, width: 1200, height: 630, alt: produk.nama ?? "Dekorasi" }] : undefined,
+      images: produk.url_gambar
+        ? [{ url: produk.url_gambar, width: 1200, height: 630, alt: produk.nama ?? "Dekorasi" }]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
@@ -78,100 +79,81 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         images={produk.url_gambar ? [produk.url_gambar] : []}
         sku={produk.id ?? undefined}
         category={produk.nama_kategori}
-        offer={typeof produk.harga === "number" && produk.harga > 0 ? { price: produk.harga!, priceCurrency: "IDR", availability: "InStock" } : null}
+        offer={
+          typeof produk.harga === "number" && produk.harga > 0
+            ? { price: produk.harga!, priceCurrency: "IDR", availability: "InStock" }
+            : null
+        }
       />
-      <div className="py-12">
-        <div className="container-section">
-        {/* <EnsureToUpdateJumlahLihat produk={produk} /> */}
-        <div className="lg:flex lg:space-x-10">
-          {/* Gambar Produk */}
-          <div className="lg:w-1/2 mb-8 lg:mb-0">
+
+      <section className="container-section py-10 md:py-12">
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+          <div className="overflow-hidden rounded-3xl border border-[#e8ddcc] bg-white p-3 shadow-[0_18px_34px_-26px_rgb(80_56_26_/_0.8)]">
             <Image
-              width={700}
-              height={700}
+              width={900}
+              height={900}
               src={produk.url_gambar!}
               alt={produk.nama!}
-              className="w-full h-auto max-h-[700px] rounded-xl object-cover transition-transform duration-300 transform hover:scale-105 border border-white/10"
+              className="h-auto max-h-[720px] w-full rounded-2xl object-cover"
+              priority
             />
           </div>
 
-          {/* Informasi Produk */}
-          <div className="lg:w-1/2">
-            {/* Nama Kategori */}
-            <p className="text-sm text-gray-400 mb-2 uppercase tracking-wide">
-              {produk.nama_kategori}
-            </p>
-            {/* Nama Produk */}
-            <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-              {produk.nama}
-            </h1>
-            {/* Harga Produk */}
-            <p className="text-gold text-2xl font-semibold mb-6">
-              {formatRupiah(produk.harga!)}
-            </p>
+          <div className="section-shell p-6 md:p-8">
+            <p className="section-kicker mb-2">{produk.nama_kategori}</p>
+            <h1 className="text-3xl font-semibold text-[#4b3923] md:text-4xl">{produk.nama}</h1>
+            <p className="mt-3 text-2xl font-semibold text-[#9a7848]">{formatRupiah(produk.harga!)}</p>
 
-            {/* Deskripsi Produk */}
             <div
-              className="text-light-gray lg:text-lg mb-8 leading-relaxed whitespace-pre-line"
+              className="mt-5 text-sm leading-relaxed text-[#776a5a] md:text-base"
               dangerouslySetInnerHTML={{
                 __html: produk.deskripsi!,
               }}
-            ></div>
+            />
 
-            {/* Jumlah Dilihat dan Like */}
-            <div className="flex items-center space-x-6 mb-8">
-              <p className="text-light-gray">
-                Dilihat {produk.jumlah_lihat!.toLocaleString("id-ID")} Kali
-              </p>
-              {/* Tombol Like */}
-              {/* <button
-              //onClick={handleLike}
-              className="flex items-center space-x-2 text-light-gray hover:text-gold transition duration-300 ease-in-out"
-            >
-              <HandThumbUpIcon className="h-6 w-6" />
-              <span>100xxx</span>
-            </button> */}
+            <p className="mt-5 text-sm text-[#8b7b67]">
+              Dilihat {produk.jumlah_lihat!.toLocaleString("id-ID")} kali
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={produk?.link_hubungi_wa || ""}
+                target="_blank"
+                className="btn-gold"
+                rel="noopener noreferrer"
+              >
+                Hubungi Sekarang
+              </a>
             </div>
 
-            {/* Tombol Hubungi Sekarang */}
-            <a
-              href={produk?.link_hubungi_wa || ""}
-              target="_blank"
-              className="bg-gold text-white py-3 px-8 rounded-full hover:bg-gold/80 transition duration-300 ease-in-out shadow-[var(--shadow-elevated)]"
-            >
-              Hubungi Sekarang
-            </a>
-
-            {/* Tombol Share */}
             <ShareButtons produk={produk} />
           </div>
         </div>
 
-        {/* Produk Terkait */}
         <div className="mt-12">
-          <h2 className="text-xl lg:text-2xl font-semibold text-white mb-6">
-            <span className="heading-gradient">Rekomendasi</span> untuk anda
-          </h2>
-          {listProdukRekomendasi.length > 0 ? (
-            <SwiperProduk
-              listProduk={listProdukRekomendasi}
-              jumlahPlaceholder={4}
-              breakpoints={{
-                480: { slidesPerView: 2 },
-                640: { slidesPerView: 3 },
-                1024: { slidesPerView: 4 },
-              }}
-              classNameSwiper="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-              classNameSkeleton="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-rows-1 gap-5"
-            />
-          ) : (
-            <p className="text-white text-base italic">
-              Belum ada rekomendasi untuk dekorasi ini.
-            </p>
-          )}
+          <h2 className="text-3xl font-semibold text-[#4e3a24] md:text-4xl">Rekomendasi Dekorasi Serupa</h2>
+          <p className="mt-2 text-sm text-[#7a6c5b] md:text-base">
+            Lihat beberapa pilihan lain dengan gaya atau rentang harga yang mirip.
+          </p>
+          <div className="mt-5">
+            {listProdukRekomendasi.length > 0 ? (
+              <SwiperProduk
+                listProduk={listProdukRekomendasi}
+                jumlahPlaceholder={4}
+                breakpoints={{
+                  480: { slidesPerView: 2 },
+                  640: { slidesPerView: 3 },
+                  1024: { slidesPerView: 4 },
+                }}
+                classNameSwiper="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                classNameSkeleton="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-rows-1 gap-5"
+              />
+            ) : (
+              <p className="text-base italic text-[#7f715f]">Belum ada rekomendasi untuk dekorasi ini.</p>
+            )}
+          </div>
         </div>
-        </div>
-      </div>
+      </section>
     </>
   );
 }

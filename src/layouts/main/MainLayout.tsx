@@ -1,17 +1,16 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Aos from "./components/Aos";
+import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <canvas id="bg"></canvas>
-      <div className="flex flex-col min-h-screen">
-        <Aos />
-        <Header />
-        {children}
-        <Footer />
-      </div>
-    </>
+    <div className="main-surface flex min-h-screen flex-col">
+      <Aos />
+      <Header />
+      <main className="flex-1">{children}</main>
+      <Footer />
+      <FloatingWhatsAppButton />
+    </div>
   );
 }

@@ -3,18 +3,16 @@ import GridGaleri from "./GridGaleri";
 
 export default async function GaleriSection() {
   const { data: listGaleri } = await GaleriService.getListGaleri({
-    perPage: 10
+    perPage: 10,
   });
 
   return (
-    <section className="py-12">
-      <div className="container-section">
-        <h2 className="text-3xl lg:text-4xl font-semibold mb-8 text-center">
-          <span className="heading-gradient">Galeri</span>{" "}
-          <span className="text-white">Koleksi</span>
-        </h2>
-        <GridGaleri listGaleri={listGaleri} />
+    <section className="container-section py-10 md:py-12">
+      <div className="mb-7 text-center">
+        <p className="section-kicker mb-2">Portofolio Terpilih</p>
+        <h2 className="section-title text-3xl md:text-4xl">Galeri Karya FazDecore</h2>
       </div>
+      <GridGaleri listGaleri={listGaleri} />
     </section>
   );
 }

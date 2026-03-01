@@ -28,27 +28,26 @@ export default function GridGaleri({ listGaleri }: GridGaleriProps) {
   }, []);
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
       {listGaleri?.map((galeri, index) => (
         <a
           key={index}
           href={galeri.url_gambar!}
           data-fancybox="gallery"
           data-caption={`Gambar ${index + 1}`}
-          className="relative group overflow-hidden rounded-xl aspect-[1/1] transition duration-300 border border-white/10 hover:border-gold/60"
+          className="group relative aspect-square overflow-hidden rounded-2xl border border-[#eadfcf] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_-24px_rgb(80_56_26_/_0.7)]"
         >
           <Image
             width={500}
             height={500}
             src={galeri.url_gambar!}
             alt={`Gallery Image ${index + 1}`}
-            className="object-cover transform transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <span className="text-white text-base font-medium flex items-center gap-2">
-              Lihat
-            </span>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#201509]/55 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+          <div className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#533d22] opacity-0 transition group-hover:opacity-100">
+            Lihat Detail
           </div>
         </a>
       ))}

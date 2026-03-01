@@ -13,22 +13,21 @@ export default async function Dekorasi() {
   const listKategori = await KategoriService.getAllKategori();
 
   return (
-    <>
-      <div className="py-12">
-        <div className="container-section">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
-            Temukan <span className="heading-gradient">Dekorasi</span> Kami
-          </h1>
-          <div className="w-24 h-[2px] bg-gold/80 mb-8 rounded-full"></div>
-
-          <Suspense fallback={<p className="text-white">Memuat konten...</p>}>
-            <ProdukFilterProvider>
-              <FilterDekorasi listKategori={listKategori} />
-              <GridDekorasi />
-            </ProdukFilterProvider>
-          </Suspense>
-        </div>
+    <section className="container-section py-10 md:py-12">
+      <div className="mb-8">
+        <p className="section-kicker mb-2">Katalog FazDecore</p>
+        <h1 className="section-title text-4xl">Temukan Dekorasi Sesuai Budget dan Konsep</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
+          Gunakan filter kategori dan harga untuk mempercepat pencarian paket dekorasi yang tepat untuk acara Anda.
+        </p>
       </div>
-    </>
+
+      <Suspense fallback={<p className="text-[#776b5a]">Memuat konten...</p>}>
+        <ProdukFilterProvider>
+          <FilterDekorasi listKategori={listKategori} />
+          <GridDekorasi />
+        </ProdukFilterProvider>
+      </Suspense>
+    </section>
   );
 }

@@ -12,17 +12,12 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
   const { filter, handleSubmit } = useProdukFilter();
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="glass-panel p-6 rounded-xl mb-8 border border-white/10"
-    >
-      <h2 className="text-xl text-white mb-4">
-        <span className="heading-gradient">Filter</span> Dekorasi
-      </h2>
+    <form onSubmit={handleSubmit} className="section-shell mb-8 p-5 md:p-6">
+      <h2 className="mb-4 text-2xl font-semibold text-[#4f3d24]">Filter Dekorasi</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="nama" className="text-gray-300">
+          <label htmlFor="nama" className="text-sm text-[#7d6f5c]">
             Nama Dekorasi
           </label>
           <input
@@ -31,57 +26,46 @@ export default function FilterDekorasi({ listKategori }: FilterDekorasiProps) {
             id="nama"
             defaultValue={filter.nama}
             placeholder="Masukkan nama dekorasi"
-            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="input-clean mt-1"
           />
         </div>
 
         <div>
-          <label htmlFor="kategori" className="text-gray-300">
+          <label htmlFor="kategori" className="text-sm text-[#7d6f5c]">
             Kategori
           </label>
-          <select
-            name="kategori"
-            id="kategori"
-            defaultValue={filter.kategori!}
-            className="w-full p-2 mt-1 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-          >
+          <select name="kategori" id="kategori" defaultValue={filter.kategori!} className="input-clean mt-1">
             <option value="">Semua Kategori</option>
-            {listKategori &&
-              listKategori.map((kategori, index) => {
-                return (
-                  <option key={index} value={kategori.slug!}>
-                    {kategori.nama}
-                  </option>
-                );
-              })}
+            {listKategori?.map((kategori, index) => (
+              <option key={index} value={kategori.slug!}>
+                {kategori.nama}
+              </option>
+            ))}
           </select>
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="harga" className="text-gray-300">
+          <label htmlFor="harga" className="text-sm text-[#7d6f5c]">
             Harga (Rp)
           </label>
-          <div className="flex justify-between gap-4 mt-1">
+          <div className="mt-1 flex gap-3">
             <InputRupiah
               name="harga_min"
               placeholder="Minimal"
               defaultValue={filter.harga_min!}
-              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="input-clean"
             />
             <InputRupiah
               name="harga_max"
               placeholder="Maksimal"
               defaultValue={filter.harga_max!}
-              className="w-full p-2 bg-dark-gray-300 rounded-lg text-white border border-white/10 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="input-clean"
             />
           </div>
         </div>
       </div>
 
-      <button
-        type="submit"
-        className="mt-6 w-full bg-gold text-white py-2 rounded-full font-bold hover:bg-gold/80 transition duration-300 cursor-pointer shadow-[var(--shadow-elevated)]"
-      >
+      <button type="submit" className="btn-gold mt-5 w-full sm:w-auto">
         Terapkan Filter
       </button>
     </form>

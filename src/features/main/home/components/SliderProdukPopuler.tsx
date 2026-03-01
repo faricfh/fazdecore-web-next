@@ -8,28 +8,19 @@ export default async function SliderProdukPopuler() {
   });
 
   return (
-    <div className="py-12">
-      <div className="container-section flex flex-col lg:flex-row items-start">
-        {/* Bagian Judul dan Deskripsi */}
-        <div className="lg:w-1/3 mb-8 lg:mb-0">
-          <h2 className="text-3xl lg:text-4xl font-semibold mb-2">
-            <span className="heading-gradient">Dekorasi</span>{" "}
-            <span className="text-white">Populer</span>
-          </h2>
-          <div className="w-24 h-[2px] bg-gold/80 mb-4 rounded-full"></div>
-          <p className="text-sm text-light-gray lg:text-base">
-            Jelajahi koleksi dekorasi yang paling digemari oleh pelanggan kami.
-            Produk-produk populer ini telah menjadi pilihan utama untuk
-            mempercantik berbagai acara istimewa. Temukan dekorasi favorit Anda
-            dan jadikan momen spesial Anda semakin berkesan.
-          </p>
+    <section className="container-section py-10 md:py-12">
+      <div className="section-shell p-6 md:p-8">
+        <div className="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="section-kicker mb-2">Favorit Pelanggan</p>
+            <h2 className="section-title text-3xl md:text-4xl">Dekorasi Populer Minggu Ini</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#7a6d5d] md:text-base">
+              Rekomendasi dekorasi paling sering dipilih untuk menghadirkan suasana elegan, hangat, dan memorable.
+            </p>
+          </div>
         </div>
-
-        {/* Bagian Konten Produk */}
-        <div className="w-full lg:max-w-2/3 lg:ml-8">
-          <SwiperProduk listProduk={listProduk} />
-        </div>
+        <SwiperProduk listProduk={listProduk} />
       </div>
-    </div>
+    </section>
   );
 }

@@ -18,42 +18,36 @@ export default function ShareButtons({ produk }: ShareButtonsProps) {
     setShareLink(`${window.location.origin}/dekorasi/${produk.slug}`);
   }, [produk.slug]);
 
-  const shareText = `Lihat dekorasi ${produk.nama} dengan harga ${formatRupiah(
-    produk.harga!
-  )}`;
+  const shareText = `Lihat dekorasi ${produk.nama} dengan harga ${formatRupiah(produk.harga!)}`;
 
   return (
-    <div className="mt-8 flex space-x-4">
+    <div className="mt-8 flex items-center gap-3">
       <a
-        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-          shareLink
-        )}`}
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareLink)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition duration-300 ease-in-out"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#6e5637] transition hover:bg-[#f8f2e7]"
         aria-label="Share on Facebook"
       >
-        <FacebookIcon className="h-6 w-6" />
+        <FacebookIcon />
       </a>
       <a
         href={`https://www.instagram.com/?url=${encodeURIComponent(shareLink)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-3 rounded-full hover:from-pink-600 hover:to-purple-700 transition duration-300 ease-in-out"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#6e5637] transition hover:bg-[#f8f2e7]"
         aria-label="Share on Instagram"
       >
-        <InstagramIcon className="h-6 w-6" />
+        <InstagramIcon />
       </a>
       <a
-        href={`https://wa.me/?text=${encodeURIComponent(
-          shareText
-        )}%20${encodeURIComponent(shareLink)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(shareText)}%20${encodeURIComponent(shareLink)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-green-500 text-white p-3 rounded-full hover:bg-green-600 transition duration-300 ease-in-out"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#2a8a4c] transition hover:bg-[#f0fbf4]"
         aria-label="Share on WhatsApp"
       >
-        <WhatsAppIcon className="h-6 w-6" />
+        <WhatsAppIcon width={18} height={18} fill="currentColor" />
       </a>
     </div>
   );
