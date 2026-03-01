@@ -10,7 +10,7 @@ interface InstagramIconProps {
 export default function InstagramIcon({
   width = 40,
   height = 40,
-  fill = "#FFFFFF",
+  fill = "currentColor",
   className = "",
 }: InstagramIconProps) {
   return (

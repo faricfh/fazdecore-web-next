@@ -212,3 +212,11 @@ Catatan: Dokumen ini sengaja dibuat sebagai kontrak kerja refactor agar eksekusi
   - `npm.cmd run lint` lolos tanpa warning/error.
 - Next batch:
   - Final sign-off dari Anda, lalu freeze UI public untuk lanjut area auth/admin (jika diinstruksikan).
+## [2026-03-01] - Public UI Freeze
+- Keputusan:
+  - Refactor UI/UX area public (`src/app/(main)`) dinyatakan freeze.
+  - Area `auth/admin` ditunda sesuai arahan owner.
+- Cakupan freeze:
+  - Theme foundation, layout shell, home, kategori, dekorasi list, dekorasi detail, CTA WhatsApp.
+- Catatan:
+  - Perubahan berikutnya di area public hanya bugfix atau request minor eksplisit.

@@ -10,7 +10,7 @@ interface FacebookIconProps {
 export default function FacebookIcon({
   width = 40,
   height = 40,
-  fill = "#FFFFFF",
+  fill = "currentColor",
   className = "",
 }: FacebookIconProps) {
   return (
