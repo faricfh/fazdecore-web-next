@@ -91,7 +91,7 @@ h6 {
 }
 
 .btn-gold {
-  @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-300;
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-300;
   background: linear-gradient(120deg, #b38b50 0%, #d0b07a 50%, #ba9256 100%);
   color: #fffdfb;
   box-shadow: 0 14px 26px -20px rgb(73 49 19 / 0.85);
