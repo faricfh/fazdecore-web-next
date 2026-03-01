@@ -84,8 +84,8 @@ export default function SwiperProduk({
         </SwiperSlide>
       ))}
 
-      {withControls && <div className={`swiper-button ${nextClass}`} />}
-      {withControls && <div className={`swiper-button ${prevClass}`} />}
+      {withControls && <div className={`swiper-button swiper-button-next ${nextClass}`} />}
+      {withControls && <div className={`swiper-button swiper-button-prev ${prevClass}`} />}
     </Swiper>
   );
 }
