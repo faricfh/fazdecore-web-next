@@ -191,3 +191,24 @@ Catatan: Dokumen ini sengaja dibuat sebagai kontrak kerja refactor agar eksekusi
   - `npm.cmd run lint` lolos tanpa warning/error.
 - Next batch:
   - Final visual pass berbasis feedback Anda (spacing micro-level + penajaman copy CTA).
+## [2026-03-01] - Batch 3 (Final Conversion Polish)
+- Scope:
+  - Polishing ritme section homepage agar lebih jelas saat scroll.
+  - Penguatan CTA conversion pada halaman detail dekorasi untuk user mobile.
+  - Peningkatan aksesibilitas global via focus-visible state.
+- File utama yang diubah:
+  - `src/app/(main)/page.tsx`
+  - `src/features/main/home/components/HeroSection.tsx`
+  - `src/styles/main.css`
+  - `src/layouts/main/components/FloatingWhatsAppButton.tsx`
+  - `src/app/(main)/dekorasi/[slug]/page.tsx`
+- Dampak UI/UX:
+  - Alur home lebih terstruktur dengan transisi section bertahap.
+  - CTA "Hubungi Sekarang" selalu tersedia di detail produk pada mobile (sticky bar).
+  - Navigasi keyboard/focus jadi lebih jelas di semua elemen interaktif.
+- Risiko/Isu:
+  - Perlu feedback visual terakhir untuk tuning copy/spacing mikro.
+- Status QA:
+  - `npm.cmd run lint` lolos tanpa warning/error.
+- Next batch:
+  - Final sign-off dari Anda, lalu freeze UI public untuk lanjut area auth/admin (jika diinstruksikan).

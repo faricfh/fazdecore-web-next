@@ -131,6 +131,15 @@ h6 {
   box-shadow: var(--focus-ring);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .swiper-button {
   width: 2.25rem !important;
   height: 2.25rem !important;

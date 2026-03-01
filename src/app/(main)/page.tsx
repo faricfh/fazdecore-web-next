@@ -64,13 +64,24 @@ export default function Home() {
       <ProfessionalServiceJsonLd />
       <ServiceCatalogJsonLd />
       <FaqJsonLd />
+
       <HeroSection />
-      <KategoriSection />
-      <SliderProdukPopuler />
-      <SliderProdukTerbaru />
-      <GaleriSection />
-      <TestimoniSection />
-      <FAQSection />
+
+      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#fbf6ee_100%)]">
+        <KategoriSection />
+        <SliderProdukPopuler />
+      </div>
+
+      <div className="bg-[linear-gradient(180deg,#faf4ea_0%,#fffdf9_100%)]">
+        <SliderProdukTerbaru />
+        <GaleriSection />
+      </div>
+
+      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#f9f3e8_100%)]">
+        <TestimoniSection />
+        <FAQSection />
+      </div>
+
       <SeoContentSection />
       <CTASection />
     </>

@@ -86,7 +86,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         }
       />
 
-      <section className="container-section py-10 md:py-12">
+      <section className="container-section py-10 pb-28 md:py-12 md:pb-12">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="overflow-hidden rounded-3xl border border-[#e8ddcc] bg-white p-3 shadow-[0_18px_34px_-26px_rgb(80_56_26_/_0.8)]">
             <Image
@@ -115,7 +115,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
               Dilihat {produk.jumlah_lihat!.toLocaleString("id-ID")} kali
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 hidden flex-wrap items-center gap-3 md:flex">
               <a
                 href={produk?.link_hubungi_wa || ""}
                 target="_blank"
@@ -154,6 +154,23 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
           </div>
         </div>
       </section>
+
+      <div className="fixed inset-x-0 bottom-0 z-[65] border-t border-[#eadfcd] bg-[#fffdf9]/95 px-4 py-3 backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.12em] text-[#9b886d]">Mulai Dari</p>
+            <p className="text-sm font-semibold text-[#5a4328]">{formatRupiah(produk.harga!)}</p>
+          </div>
+          <a
+            href={produk?.link_hubungi_wa || ""}
+            target="_blank"
+            className="btn-gold px-5 py-2.5 text-xs"
+            rel="noopener noreferrer"
+          >
+            Hubungi Sekarang
+          </a>
+        </div>
+      </div>
     </>
   );
 }

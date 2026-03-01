@@ -26,6 +26,13 @@ export default async function HeroSection() {
             {pengaturan?.hero_content ||
               "Wujudkan acara yang berkelas dengan konsep dekorasi personal, tim profesional, dan hasil yang fotogenik untuk setiap momen penting Anda."}
           </p>
+
+          <div className="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Survey Lokasi</span>
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Konsultasi Gratis</span>
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Custom Sesuai Budget</span>
+          </div>
+
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <HubungiButton className="btn-gold">Hubungi Kami</HubungiButton>
             <Link href="/dekorasi" className="btn-outline border-white/60 bg-white/90 text-[#4f3b24]">
