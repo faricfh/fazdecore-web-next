@@ -35,7 +35,7 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-2 lg:order-2">
-            <HubungiButton className="btn-gold px-4 py-2 text-xs sm:text-sm">Hubungi Kami</HubungiButton>
+            <HubungiButton className="btn-gold !hidden px-4 py-2 text-sm lg:!inline-flex">Hubungi Kami</HubungiButton>
             <button
               onClick={toggleMenu}
               type="button"
@@ -80,7 +80,7 @@ export default function Header() {
           <div className="container-section flex items-center justify-between py-3">
             <Link href="/" className="flex items-center gap-3" onClick={closeMenu}>
               <Image height={38} width={38} src="/images/logo/logo.png" alt="Logo Fazdecore" />
-              <span className="text-lg font-semibold text-[#3d2f1d]">FazDecore</span>
+              <span className="text-lg font-semibold tracking-[0.03em] text-[#3d2f1d]">FazDecore</span>
             </Link>
             <button
               onClick={closeMenu}
