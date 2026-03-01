@@ -29,7 +29,7 @@ export default function ShareButtons({ produk }: ShareButtonsProps) {
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#6e5637] transition hover:bg-[#f8f2e7]"
         aria-label="Share on Facebook"
       >
-        <FacebookIcon />
+        <FacebookIcon width={18} height={18} />
       </a>
       <a
         href={`https://www.instagram.com/?url=${encodeURIComponent(shareLink)}`}
@@ -38,16 +38,16 @@ export default function ShareButtons({ produk }: ShareButtonsProps) {
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#6e5637] transition hover:bg-[#f8f2e7]"
         aria-label="Share on Instagram"
       >
-        <InstagramIcon />
+        <InstagramIcon width={18} height={18} />
       </a>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}%20${encodeURIComponent(shareLink)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#2a8a4c] transition hover:bg-[#f0fbf4]"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ded4c3] bg-white text-[#6e5637] transition hover:bg-[#f8f2e7]"
         aria-label="Share on WhatsApp"
       >
-        <WhatsAppIcon width={18} height={18} fill="currentColor" />
+        <WhatsAppIcon width={18} height={18} />
       </a>
     </div>
   );

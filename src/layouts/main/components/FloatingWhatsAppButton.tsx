@@ -13,8 +13,8 @@ export default async function FloatingWhatsAppButton() {
       aria-label="Hubungi Fazdecore lewat WhatsApp"
       className="fixed bottom-24 right-5 z-[70] inline-flex items-center gap-2 rounded-full border border-[#e7d7bc] bg-white px-4 py-3 text-sm font-semibold text-[#4f3b24] shadow-[0_16px_30px_-20px_rgb(80_56_26_/_0.9)] transition hover:-translate-y-0.5 hover:text-[#2f2416] sm:bottom-5"
     >
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#e5f6ea] text-[#1f8a45]">
-        <WhatsAppIcon className="h-4 w-4" />
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#dfd3bf] bg-white text-[#715838]">
+        <WhatsAppIcon width={18} height={18} />
       </span>
       WhatsApp
     </a>
