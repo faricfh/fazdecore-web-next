@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { SITE_LOGO, SITE_URL } from "@/constants/site";
 import { TESTIMONIALS } from "@/data/testimonials";
+import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 
 interface Address {
   streetAddress: string;
@@ -37,7 +38,7 @@ const DEFAULT_ADDRESS: Address = {
   addressCountry: "ID",
 };
 
-export default function ProfessionalServiceJsonLd({
+export default async function ProfessionalServiceJsonLd({
   name = "Fazdecore",
   url = SITE_URL,
   description =
@@ -58,8 +59,17 @@ export default function ProfessionalServiceJsonLd({
   sameAs,
   address = DEFAULT_ADDRESS,
 }: ProfessionalServiceJsonLdProps) {
+  const pengaturan = await PengaturanService.getDetailPengaturanAll().catch(() => null);
   const areaServedArray = Array.isArray(areaServed) ? areaServed : [areaServed];
   const organizationTypes = Array.isArray(type) ? type : [type];
+
+  const normalizedPhone = pengaturan?.telepon?.replace(/\s+/g, "") || telephone;
+  const normalizedEmail = pengaturan?.email || email;
+  const normalizedAddressText = pengaturan?.alamat || address.streetAddress;
+  const sameAsLinks =
+    sameAs && sameAs.length > 0
+      ? sameAs
+      : [pengaturan?.facebook, pengaturan?.instagram].filter(Boolean) as string[];
 
   const json: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -78,15 +88,15 @@ export default function ProfessionalServiceJsonLd({
     })),
     address: {
       "@type": "PostalAddress",
-      streetAddress: address.streetAddress,
+      streetAddress: normalizedAddressText,
       addressLocality: address.addressLocality,
       addressRegion: address.addressRegion,
       ...(address.postalCode ? { postalCode: address.postalCode } : {}),
       addressCountry: address.addressCountry,
     },
-    ...(telephone ? { telephone } : {}),
-    ...(email ? { email } : {}),
-    ...(sameAs?.length ? { sameAs } : {}),
+    ...(normalizedPhone ? { telephone: normalizedPhone } : {}),
+    ...(normalizedEmail ? { email: normalizedEmail } : {}),
+    ...(sameAsLinks?.length ? { sameAs: sameAsLinks } : {}),
   };
 
   if (TESTIMONIALS.length > 0) {

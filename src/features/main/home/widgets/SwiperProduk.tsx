@@ -34,44 +34,58 @@ export default function SwiperProduk({
   classNameSkeleton = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
 }: SwiperProdukProps) {
   const [isMounted, setIsMounted] = useState(false);
+  const [instanceId] = useState(() => Math.random().toString(36).slice(2, 9));
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  return !isMounted ? (
-    <div className={classNameSkeleton}>
-      {Array(jumlahPlaceholder)
-        .fill(null)
-        .map((_, index) => (
-          <ProdukItemSkeleton key={index} />
-        ))}
-    </div>
-  ) : (
+  if (!isMounted) {
+    return (
+      <div className={classNameSkeleton}>
+        {Array(jumlahPlaceholder)
+          .fill(null)
+          .map((_, index) => (
+            <ProdukItemSkeleton key={index} />
+          ))}
+      </div>
+    );
+  }
+
+  if (!listProduk?.length) {
+    return <p className="text-sm text-[#857562]">Belum ada produk untuk ditampilkan.</p>;
+  }
+
+  const prevClass = `swiper-button-prev-${instanceId}`;
+  const nextClass = `swiper-button-next-${instanceId}`;
+  const withControls = listProduk.length > 1;
+
+  return (
     <Swiper
       spaceBetween={20}
       slidesPerView={1}
       breakpoints={breakpoints}
-      loop={true}
-      pagination={{ clickable: true }}
-      navigation={{
-        prevEl: ".swiper-button-prev",
-        nextEl: ".swiper-button-next",
-      }}
+      loop={withControls}
+      pagination={withControls ? { clickable: true } : false}
+      navigation={
+        withControls
+          ? {
+              prevEl: `.${prevClass}`,
+              nextEl: `.${nextClass}`,
+            }
+          : false
+      }
       modules={[Pagination, Navigation]}
       className={classNameSwiper}
-      style={{}}
     >
-      {listProduk &&
-        listProduk.map((produk, index) => {
-          return (
-            <SwiperSlide key={index}>
-              <ProdukItem produk={produk} />
-            </SwiperSlide>
-          );
-        })}
-      <div className="swiper-button swiper-button-next"></div>
-      <div className="swiper-button swiper-button-prev"></div>
+      {listProduk.map((produk, index) => (
+        <SwiperSlide key={produk.id ?? `${produk.slug}-${index}`}>
+          <ProdukItem produk={produk} />
+        </SwiperSlide>
+      ))}
+
+      {withControls && <div className={`swiper-button swiper-button-next ${nextClass}`} />}
+      {withControls && <div className={`swiper-button swiper-button-prev ${prevClass}`} />}
     </Swiper>
   );
 }

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, ABSOLUTE_URL } from "@/constants/site";
-import KategoriService from "@features/admin/kategori/api/kategori.service";
 import ProdukService from "@features/admin/produk/api/produk.service";
 
 // Revalidate sitemap once per day (ISR). The file is still cached and
@@ -25,21 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
   ];
-
-  try {
-    const kategoriList = await KategoriService.getAllKategori();
-    for (const k of kategoriList) {
-      if (!k?.slug) continue;
-      // Listing by category lives at dekorasi with query param
-      entries.push({
-        url: `${SITE_URL}/dekorasi?kategori=${encodeURIComponent(k.slug)}`,
-        changeFrequency: "weekly",
-        priority: 0.6,
-      });
-    }
-  } catch {
-    // ignore category failures to avoid breaking sitemap
-  }
 
   try {
     const perPage = 100;

@@ -12,41 +12,26 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
     <Link
       href={`/dekorasi/${produk.slug}`}
       aria-label={`Lihat detail dekorasi ${produk.nama}`}
-      className="block relative rounded-xl overflow-hidden group cursor-pointer border border-white/10 transition duration-300 hover:-translate-y-1"
+      className="group relative block overflow-hidden rounded-2xl border border-[#e8dece] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_30px_-22px_rgb(78_56_28_/_0.75)]"
     >
-      {/* Gambar Produk */}
-      <div className="relative w-full aspect-[3/4] overflow-hidden">
+      <div className="relative aspect-[3/4] w-full overflow-hidden">
         <Image
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           src={produk.url_gambar!}
           alt={`Gambar ${produk.nama}`}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        {/* Overlay Gradien */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1d150c]/70 via-[#1d150c]/20 to-transparent" />
 
-        {/* Nama Produk dan Harga */}
-        <div className="absolute bottom-4 left-4 text-white transition-transform duration-300 group-hover:translate-y-[-60px]">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-semibold">
-            {produk.nama}
-          </h3>
-          <p className="text-md sm:text-lg md:text-xl font-bold">
-            {formatRupiah(produk.harga!)}
-          </p>
+        <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/90 p-3 backdrop-blur-sm">
+          <h3 className="text-base font-semibold text-[#4f3b24] sm:text-lg">{produk.nama}</h3>
+          <p className="mt-1 text-sm font-semibold text-[#8f6f45] sm:text-base">{formatRupiah(produk.harga!)}</p>
         </div>
       </div>
 
-      {/* Nama Kategori */}
-      <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm border border-white/10 text-white px-3 py-1 rounded-full text-xs sm:text-sm">
+      <div className="absolute left-4 top-4 rounded-full bg-[#fff6ea] px-3 py-1 text-xs font-medium text-[#7c5f39]">
         {produk.nama_kategori || "Tanpa Kategori"}
-      </div>
-
-      {/* Tombol Lihat Detail */}
-      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 transform translate-y-full transition duration-300 delay-75 ease-in-out group-hover:translate-y-0">
-        <div className="inline-block px-4 sm:px-5 py-2 text-sm sm:text-base bg-gold text-white rounded-full shadow-[var(--shadow-elevated)]">
-          Lihat Detail
-        </div>
       </div>
     </Link>
   );

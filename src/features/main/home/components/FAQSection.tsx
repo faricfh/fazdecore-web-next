@@ -28,32 +28,29 @@ export const FAQS = [
 
 export default function FAQSection() {
   return (
-    <section className="py-16">
-      <div className="container-section">
-        <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12">
-          <div className="lg:w-1/3">
-            <h2 className="text-3xl lg:text-4xl font-semibold mb-4" data-aos="fade-up">
-              <span className="heading-gradient">Pertanyaan</span>{" "}
-              <span className="text-white">yang Sering Diajukan</span>
-            </h2>
-            <p className="text-light-gray text-sm lg:text-base leading-relaxed" data-aos="fade-up" data-aos-delay="150">
-              Temukan jawaban atas kebutuhan dekorasi Anda di Bandung, mulai dari jenis layanan hingga proses pemesanan dan konsultasi.
-            </p>
-          </div>
+    <section className="container-section py-12 md:py-16">
+      <div className="section-shell grid gap-8 p-6 md:grid-cols-[0.95fr_1.3fr] md:p-8 lg:p-10">
+        <div>
+          <p className="section-kicker mb-2">FAQ</p>
+          <h2 className="section-title text-3xl md:text-4xl">Pertanyaan yang Sering Diajukan</h2>
+          <p className="mt-4 text-sm leading-relaxed text-[#776b5d] md:text-base">
+            Ringkasan cepat terkait layanan, paket, dan proses kerja FazDecore agar Anda bisa mengambil keputusan lebih
+            mudah.
+          </p>
+        </div>
 
-          <div className="flex-1 space-y-6 mt-10 lg:mt-0">
-            {FAQS.map((faq, index) => (
-              <div
-                key={faq.question}
-                className="glass-panel border border-white/10 rounded-2xl p-6"
-                data-aos="fade-up"
-                data-aos-delay={index * 120}
-              >
-                <h3 className="text-lg lg:text-xl font-semibold text-white mb-3">{faq.question}</h3>
-                <p className="text-light-gray text-sm lg:text-base leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+        <div className="space-y-4">
+          {FAQS.map((faq, index) => (
+            <div
+              key={faq.question}
+              className="rounded-2xl border border-[#e7dccb] bg-[#fffdfa] p-5"
+              data-aos="fade-up"
+              data-aos-delay={index * 90}
+            >
+              <h3 className="text-lg font-semibold text-[#4f3d24]">{faq.question}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#776b5d] md:text-base">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

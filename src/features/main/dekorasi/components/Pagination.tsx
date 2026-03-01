@@ -16,14 +16,17 @@ export function Pagination({
   const totalPages = Math.ceil(totalItems / itemsPerPage);
 
   const handleClick = (pageNumber: number) => {
-    if (
-      pageNumber !== currentPage &&
-      pageNumber > 0 &&
-      pageNumber <= totalPages
-    ) {
+    if (pageNumber !== currentPage && pageNumber > 0 && pageNumber <= totalPages) {
       onPageChange(pageNumber);
     }
   };
+
+  const pageButtonClass = (active: boolean) =>
+    `mx-1 rounded-full border px-3 py-1 text-sm transition ${
+      active
+        ? "border-transparent bg-[#c5a46d] text-white"
+        : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
+    }`;
 
   const renderPageNumbers = () => {
     const pageNumbers = [];
@@ -32,147 +35,100 @@ export function Pagination({
     if (totalPages <= maxPageNumbersToShow) {
       for (let i = 1; i <= totalPages; i++) {
         pageNumbers.push(
-          <button
-            key={i}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === i
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(i)}
-          >
+          <button key={i} className={pageButtonClass(currentPage === i)} onClick={() => handleClick(i)}>
             {i}
-          </button>
+          </button>,
         );
       }
-    } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 3; i++) {
-          pageNumbers.push(
-            <button
-              key={i}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === i
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(i)}
-          >
+      return pageNumbers;
+    }
+
+    if (currentPage <= 3) {
+      for (let i = 1; i <= 3; i++) {
+        pageNumbers.push(
+          <button key={i} className={pageButtonClass(currentPage === i)} onClick={() => handleClick(i)}>
             {i}
-          </button>
+          </button>,
         );
-        }
-        pageNumbers.push(
-          <span key="ellipsis" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === totalPages
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        );
-      } else if (currentPage > 3 && currentPage < totalPages - 2) {
-        pageNumbers.push(
-          <button
-            key={1}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === 1
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(1)}
-          >
-            1
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis1" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={currentPage}
-            className="mx-1 px-3 py-1 rounded-full bg-gold text-white border border-transparent"
-            onClick={() => handleClick(currentPage)}
-          >
-            {currentPage}
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis2" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        pageNumbers.push(
-          <button
-            key={totalPages}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === totalPages
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        );
-      } else {
-        pageNumbers.push(
-          <button
-            key={1}
-            className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-              currentPage === 1
-                ? "bg-gold text-white border-transparent"
-                : "border-white/10 text-gray-300 hover:bg-white/5"
-            }`}
-            onClick={() => handleClick(1)}
-          >
-            1
-          </button>
-        );
-        pageNumbers.push(
-          <span key="ellipsis" className="mx-1 px-3 py-1 text-gray-500">
-            ...
-          </span>
-        );
-        for (let i = totalPages - 2; i <= totalPages; i++) {
-          pageNumbers.push(
-            <button
-              key={i}
-              className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
-                currentPage === i
-                  ? "bg-gold text-white border-transparent"
-                  : "border-white/10 text-gray-300 hover:bg-white/5"
-              }`}
-              onClick={() => handleClick(i)}
-            >
-              {i}
-            </button>
-          );
-        }
       }
+      pageNumbers.push(
+        <span key="ellipsis" className="mx-1 px-2 py-1 text-[#9a8b77]">
+          ...
+        </span>,
+      );
+      pageNumbers.push(
+        <button
+          key={totalPages}
+          className={pageButtonClass(currentPage === totalPages)}
+          onClick={() => handleClick(totalPages)}
+        >
+          {totalPages}
+        </button>,
+      );
+      return pageNumbers;
+    }
+
+    if (currentPage > 3 && currentPage < totalPages - 2) {
+      pageNumbers.push(
+        <button key={1} className={pageButtonClass(currentPage === 1)} onClick={() => handleClick(1)}>
+          1
+        </button>,
+      );
+      pageNumbers.push(
+        <span key="ellipsis1" className="mx-1 px-2 py-1 text-[#9a8b77]">
+          ...
+        </span>,
+      );
+      pageNumbers.push(
+        <button key={currentPage} className={pageButtonClass(true)} onClick={() => handleClick(currentPage)}>
+          {currentPage}
+        </button>,
+      );
+      pageNumbers.push(
+        <span key="ellipsis2" className="mx-1 px-2 py-1 text-[#9a8b77]">
+          ...
+        </span>,
+      );
+      pageNumbers.push(
+        <button
+          key={totalPages}
+          className={pageButtonClass(currentPage === totalPages)}
+          onClick={() => handleClick(totalPages)}
+        >
+          {totalPages}
+        </button>,
+      );
+      return pageNumbers;
+    }
+
+    pageNumbers.push(
+      <button key={1} className={pageButtonClass(currentPage === 1)} onClick={() => handleClick(1)}>
+        1
+      </button>,
+    );
+    pageNumbers.push(
+      <span key="ellipsis" className="mx-1 px-2 py-1 text-[#9a8b77]">
+        ...
+      </span>,
+    );
+    for (let i = totalPages - 2; i <= totalPages; i++) {
+      pageNumbers.push(
+        <button key={i} className={pageButtonClass(currentPage === i)} onClick={() => handleClick(i)}>
+          {i}
+        </button>,
+      );
     }
 
     return pageNumbers;
   };
 
   return (
-    <div className="flex justify-center items-center mt-8 flex-wrap">
+    <div className="mt-8 flex flex-wrap items-center justify-center">
       <button
-        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
+        className={`mx-1 rounded-full border px-3 py-1 text-sm transition ${
           currentPage === 1
-            ? "border-white/10 text-gray-500 cursor-not-allowed"
-            : "border-white/10 text-gray-300 hover:bg-white/5"
+            ? "cursor-not-allowed border-[#efe5d8] text-[#b4a798]"
+            : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
         }`}
         onClick={() => handleClick(currentPage - 1)}
         disabled={currentPage === 1}
@@ -183,10 +139,10 @@ export function Pagination({
       {renderPageNumbers()}
 
       <button
-        className={`mx-1 px-3 py-1 rounded-full cursor-pointer border ${
+        className={`mx-1 rounded-full border px-3 py-1 text-sm transition ${
           currentPage === totalPages
-            ? "border-white/10 text-gray-500 cursor-not-allowed"
-            : "border-white/10 text-gray-300 hover:bg-white/5"
+            ? "cursor-not-allowed border-[#efe5d8] text-[#b4a798]"
+            : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
         }`}
         onClick={() => handleClick(currentPage + 1)}
         disabled={currentPage === totalPages}

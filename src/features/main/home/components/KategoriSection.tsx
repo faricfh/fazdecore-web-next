@@ -8,34 +8,27 @@ export default async function KategoriSection() {
   });
 
   return (
-    <div className="py-12">
-      <div className="container-section">
-        <div className="flex items-end justify-between mb-4">
-          <div className="text-3xl lg:text-4xl font-semibold">
-            <span className="heading-gradient">Kategori</span>{" "}
-            <span className="text-white">Pilihan</span>
-          </div>
-          <Link
-            href={"/kategori"}
-            className="text-gold font-semibold text-sm lg:text-lg hover:text-white transition duration-300"
-          >
-            Lihat Semua
-          </Link>
+    <section className="container-section py-10 md:py-12">
+      <div className="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="section-kicker mb-2">Kategori Acara</p>
+          <h2 className="section-title text-3xl md:text-4xl">Pilih Tema Dekorasi Sesuai Kebutuhan</h2>
         </div>
-        <div className="w-24 h-[2px] bg-gold/80 mb-6 rounded-full"></div>
-        <p className="text-sm text-light-gray lg:text-base mb-8">
-          Temukan berbagai kategori dekorasi yang kami tawarkan. Klik kategori di
-          bawah ini untuk menjelajahi lebih lanjut.
-        </p>
-
-        {/* Grid Kategori */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {listKategori &&
-            listKategori.map((kategori, index) => {
-              return <KategoriItem key={index} kategori={kategori} />;
-            })}
-        </div>
+        <Link href="/kategori" className="btn-outline px-4 py-2 text-xs sm:text-sm">
+          Lihat Semua
+        </Link>
       </div>
-    </div>
+
+      <p className="mb-7 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
+        Mulai dari akad, tunangan, ulang tahun, hingga event perusahaan. Semua kategori disusun agar Anda lebih cepat
+        menemukan konsep yang paling cocok.
+      </p>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {listKategori?.map((kategori, index) => (
+          <KategoriItem key={index} kategori={kategori} />
+        ))}
+      </div>
+    </section>
   );
 }

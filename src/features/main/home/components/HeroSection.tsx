@@ -1,82 +1,49 @@
 import { Pengaturan } from "@/types/pengaturan";
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import HubungiButton from "./HubungiButton";
+import Link from "next/link";
 
 export default async function HeroSection() {
-  const pengaturan: Pengaturan =
-    await PengaturanService.getDetailPengaturanAll();
-
-  const words = pengaturan?.hero_text?.split(" ");
-  const firstHeroText = words?.shift();
-  const remainingHeroText = words?.join(" ");
+  const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
 
   return (
-    <div className="relative flex items-center justify-center min-h-screen overflow-hidden">
-      {/* Background Animation */}
-      <div className="absolute inset-0 z-10" aria-hidden>
-        {/* Lingkaran Animasi dengan Background Image */}
-        <div
-          className="absolute h-24 w-24 md:h-56 md:w-56 bg-cover bg-center rounded-full top-10 left-10"
-          style={{
-            backgroundImage: "url('/images/decor1.jpg')",
-            animation: "floating 8s ease-in-out infinite",
-          }}
-        ></div>
-        <div
-          className="absolute h-20 w-20 md:h-44 md:w-44 bg-cover bg-center rounded-full bottom-20 left-1/4"
-          style={{
-            backgroundImage: "url('/images/decor2.jpg')",
-            animation: "floating 4s ease-in-out infinite",
-          }}
-        ></div>
-        <div
-          className="absolute h-14 w-14 md:h-28 md:w-28 bg-cover bg-center rounded-full top-1/4 right-10"
-          style={{
-            backgroundImage: "url('/images/decor3.jpg')",
-            animation: "floating 5s ease-in-out infinite",
-          }}
-        ></div>
-        <div
-          className="absolute h-16 w-16 md:h-36 md:w-36 bg-cover bg-center rounded-full top-2/3 left-2/3"
-          style={{
-            backgroundImage: "url('/images/decor4.jpg')",
-            animation: "floating 7s ease-in-out infinite",
-          }}
-        ></div>
-      </div>
+    <section className="container-section pb-8 pt-8 md:pb-12 md:pt-10">
+      <div
+        className="section-shell relative overflow-hidden px-5 py-12 sm:px-8 md:px-12 md:py-20"
+        style={{
+          backgroundImage:
+            "linear-gradient(100deg, rgba(26,18,10,0.52), rgba(26,18,10,0.2)), url('/images/decor4.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="max-w-3xl text-white">
+          <p className="section-kicker mb-4 inline-flex items-center gap-2 rounded-full border border-[#f3ddbb]/70 bg-[#2a1b0e]/55 px-4 py-1.5 text-[#ffefcf] shadow-[0_8px_20px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ffd89c]" />
+            FazDecore Bandung
+          </p>
+          <h1 className="text-4xl font-semibold leading-[1.16] sm:text-5xl lg:text-6xl">
+            {pengaturan?.hero_text || "Dekorasi Elegan untuk Momen Spesial Anda"}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#f2ebe1] sm:text-base">
+            {pengaturan?.hero_content ||
+              "Wujudkan acara yang berkelas dengan konsep dekorasi personal, tim profesional, dan hasil yang fotogenik untuk setiap momen penting Anda."}
+          </p>
 
-      {/* Text and Button */}
-      <div className="absolute inset-0 z-10" aria-hidden></div>
-      <div className="relative z-20 text-center px-6 lg:px-12 py-14 lg:py-0 max-w-5xl mx-auto">
-        <h1
-          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight"
-          data-aos="fade-up"
-        >
-          <span className="heading-gradient">{firstHeroText}</span>{" "}
-          <span className="text-white">{remainingHeroText}</span>
-        </h1>
-        <p
-          className="text-sm sm:text-base md:text-lg lg:text-xl text-light-gray max-w-3xl mx-auto"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          {pengaturan?.hero_content}
-        </p>
-        <div className="mt-10" data-aos="fade-up" data-aos-delay="400">
-          <HubungiButton className="btn-shine px-6 py-3 text-sm sm:text-base font-semibold tracking-wider text-white bg-gold rounded-full shadow-[var(--shadow-elevated)] hover:bg-gold/80 transition-all duration-300 cursor-pointer" />
+          <div className="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Survey Lokasi</span>
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Konsultasi Gratis</span>
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Custom Sesuai Budget</span>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <HubungiButton className="btn-gold">Hubungi Kami</HubungiButton>
+            <Link href="/dekorasi" className="btn-outline border-white/60 bg-white/90 text-[#4f3b24]">
+              Lihat Katalog
+            </Link>
+          </div>
         </div>
       </div>
-
-      {/* Decorative Elements */}
-      <div
-        className="absolute inset-x-0 bottom-10 z-20 flex justify-center space-x-3 sm:space-x-6"
-        data-aos="fade-up"
-        data-aos-delay="600"
-      >
-        <span className="block w-8 h-1 sm:w-12 bg-gold rounded-lg"></span>
-        <span className="block w-5 h-1 sm:w-8 bg-gold rounded-lg"></span>
-        <span className="block w-10 h-1 sm:w-16 bg-gold rounded-lg"></span>
-      </div>
-    </div>
+    </section>
   );
 }

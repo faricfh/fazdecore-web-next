@@ -17,30 +17,24 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
     { href: "/kategori", label: "Kategori" },
   ];
 
-  // Desktop: single sliding underline indicator
   const containerRef = useRef<HTMLUListElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const [indicator, setIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
 
   const updateIndicator = (href?: string) => {
     const activeHref = href ?? pathname;
-    if (!activeHref) {
-      return;
-    }
+    if (!activeHref) return;
+
     const container = containerRef.current;
     const linkEl = linkRefs.current[activeHref];
-    if (!container || !linkEl) {
-      return;
-    }
+    if (!container || !linkEl) return;
+
     const containerRect = container.getBoundingClientRect();
     const linkRect = linkEl.getBoundingClientRect();
-    const left = linkRect.left - containerRect.left;
-    const width = linkRect.width;
-    setIndicator({ left, width });
+    setIndicator({ left: linkRect.left - containerRect.left, width: linkRect.width });
   };
 
   useEffect(() => {
-    // initial + on route change
     updateIndicator();
     const onResize = () => updateIndicator();
     window.addEventListener("resize", onResize);
@@ -50,16 +44,16 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
 
   if (variant === "overlay") {
     return (
-      <ul className="flex flex-col items-center justify-center gap-3 text-base font-medium">
+      <ul className="flex flex-col items-center gap-4 text-base font-medium">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
               onClick={onNavigate}
-              className={`block rounded-full px-4 py-2 transition-colors ${
+              className={`block rounded-full px-6 py-3 transition ${
                 pathname === link.href
-                  ? "active text-white bg-gold/10"
-                  : "text-gold hover:text-white hover:bg-gold/10"
+                  ? "bg-[#f2e8d8] text-[#634828]"
+                  : "text-[#8b7352] hover:bg-[#f8f0e2] hover:text-[#503a22]"
               }`}
             >
               {link.label}
@@ -74,12 +68,9 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
     <ul
       ref={containerRef}
       onMouseLeave={() => updateIndicator()}
-      className="relative flex flex-col mt-4 font-medium lg:flex-row lg:gap-x-8 lg:mt-0"
+      className="relative mt-4 flex flex-col font-medium lg:mt-0 lg:flex-row lg:gap-x-8"
     >
-      <span
-        className="nav-underline-indicator"
-        style={{ left: `${indicator.left}px`, width: `${indicator.width}px` }}
-      />
+      <span className="nav-underline-indicator" style={{ left: indicator.left, width: indicator.width }} />
       {links.map((link) => (
         <li key={link.href}>
           <Link
@@ -88,8 +79,10 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
               linkRefs.current[link.href] = el;
             }}
             onMouseEnter={() => updateIndicator(link.href)}
-            className={`block py-2 pr-4 pl-3 lg:p-0 transition-colors ${
-              pathname === link.href ? "text-white font-semibold" : "text-gold hover:text-white"
+            className={`block px-3 py-2 transition-colors lg:px-0 lg:py-1 ${
+              pathname === link.href
+                ? "font-semibold text-[#5f472b]"
+                : "text-[#8f7758] hover:text-[#5c4429]"
             }`}
           >
             {link.label}

@@ -45,37 +45,33 @@ export default function GridDekorasi() {
   const totalItems = data?.meta?.total ?? 0;
 
   if (isError) {
-    return <p className="text-center text-white">Terjadi kesalahan.</p>;
+    return <p className="text-center text-[#7f6f5c]">Terjadi kesalahan.</p>;
   }
 
-  return (
+  return isLoading ? (
+    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+      {Array(itemsPerPage)
+        .fill(null)
+        .map((_, index) => (
+          <ProdukItemSkeleton key={index} />
+        ))}
+    </div>
+  ) : listProduk.length > 0 ? (
     <>
-      {isLoading ? (
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-          {Array(itemsPerPage)
-            .fill(null)
-            .map((_, index) => (
-              <ProdukItemSkeleton key={index} />
-            ))}
-        </div>
-      ) : listProduk.length > 0 ? (
-        <>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-            {listProduk.map((produk: Produk, index: number) => (
-              <ProdukItem key={index} produk={produk} />
-            ))}
-          </div>
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+        {listProduk.map((produk: Produk, index: number) => (
+          <ProdukItem key={index} produk={produk} />
+        ))}
+      </div>
 
-          <Pagination
-            totalItems={totalItems}
-            itemsPerPage={itemsPerPage}
-            currentPage={currentPage}
-            onPageChange={handleChangePage}
-          />
-        </>
-      ) : (
-        <p className="text-center text-white">Data tidak ditemukan.</p>
-      )}
+      <Pagination
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        currentPage={currentPage}
+        onPageChange={handleChangePage}
+      />
     </>
+  ) : (
+    <p className="text-center text-[#7f6f5c]">Data tidak ditemukan.</p>
   );
 }

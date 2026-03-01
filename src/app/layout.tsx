@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
+import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/providers/queryProvider";
 import { SITE_URL } from "@/constants/site";
 import { Toaster } from "@/components/ui/Sonner";
 import { FlashToaster } from "@/components/FlashToaster";
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 const DEFAULT_TITLE = "Jasa Layanan Dekorasi Murah Bandung";
 const DEFAULT_DESCRIPTION =
@@ -93,7 +108,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body>
+      <body className={`${playfairDisplay.variable} ${poppins.variable}`}>
         <QueryProvider>
           {children}
           <FlashToaster />
