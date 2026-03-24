@@ -10,12 +10,7 @@ import {
   Tags,
   Users,
   Contact,
-  ClipboardList,
-  FileText,
-  ShoppingCart,
-  CreditCard,
   MessageSquare,
-  CalendarCheck,
 } from "lucide-react"
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
@@ -74,49 +69,9 @@ const moduleGroups = [
         icon: Contact,
       },
       {
-        name: "Permintaan",
-        url: ROUTES.ADMIN.PERMINTAAN,
-        icon: ClipboardList,
-      },
-      {
         name: "Komentar",
         url: ROUTES.ADMIN.KOMENTAR,
         icon: MessageSquare,
-      },
-    ],
-  },
-  {
-    title: "Penawaran & Transaksi",
-    items: [
-      {
-        name: "Penawaran",
-        url: ROUTES.ADMIN.PENAWARAN,
-        icon: FileText,
-      },
-      {
-        name: "Pesanan",
-        url: ROUTES.ADMIN.PESANAN,
-        icon: ShoppingCart,
-      },
-      {
-        name: "Pembayaran",
-        url: ROUTES.ADMIN.PEMBAYARAN,
-        icon: CreditCard,
-      },
-    ],
-  },
-  {
-    title: "Event & Tim",
-    items: [
-      {
-        name: "Event Acara",
-        url: ROUTES.ADMIN.EVENT_ACARA,
-        icon: CalendarCheck,
-      },
-      {
-        name: "Event Tim",
-        url: ROUTES.ADMIN.EVENT_TIM,
-        icon: Users,
       },
     ],
   },
