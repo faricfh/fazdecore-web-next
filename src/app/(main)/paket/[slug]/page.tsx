@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Ambil paket by slug via list+filter
   const { data: list } = await PaketService.getListPaket({
-    is_active: true,
+    is_active: 1,
     perPage: 50,
   });
   const paket = list?.find((p) => p.slug === slug);

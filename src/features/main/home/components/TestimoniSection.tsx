@@ -3,7 +3,8 @@ import TestimoniService from "@features/admin/testimoni/api/testimoni.service";
 
 export default async function TestimoniSection() {
   const { data: listTestimoni } = await TestimoniService.getListTestimoni({
-    is_published: true,
+    is_published: 1,
+    is_featured: 1,
     sort: "-created_at",
     perPage: 6,
   });

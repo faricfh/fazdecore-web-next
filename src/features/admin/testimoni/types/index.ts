@@ -15,8 +15,8 @@ export interface Testimoni {
 export interface TestimoniFilter {
   page?: number | null;
   perPage?: number | null;
-  is_published?: boolean | null;
-  is_featured?: boolean | null;
+  is_published?: boolean | number | null;
+  is_featured?: boolean | number | null;
   rating?: number | null;
   search?: string | null;
   sort?: string | null;

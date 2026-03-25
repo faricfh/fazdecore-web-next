@@ -23,8 +23,8 @@ export interface Paket {
 export interface PaketFilter {
   page?: number | null;
   perPage?: number | null;
-  is_active?: boolean | null;
-  is_featured?: boolean | null;
+  is_active?: boolean | number | null;
+  is_featured?: boolean | number | null;
   search?: string | null;
   sort?: string | null;
 }

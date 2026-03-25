@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default async function PaketPage() {
   const { data: listPaket } = await PaketService.getListPaket({
-    is_active: true,
+    is_active: 1,
     sort: "urutan",
     perPage: 50,
   });
