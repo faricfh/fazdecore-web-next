@@ -69,4 +69,13 @@ export default class JadwalService {
     });
     return data;
   }
+
+  static async cekTanggal(tanggal: string): Promise<{ tersedia: boolean; data: Jadwal | null }> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/jadwal/cek-tanggal/${tanggal}`;
+    const res = await apiClient.get<Jadwal | null>(url);
+    return {
+      tersedia: (res as unknown as { tersedia: boolean }).tersedia ?? true,
+      data: res.data ?? null,
+    };
+  }
 }

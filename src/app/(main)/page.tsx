@@ -2,7 +2,9 @@ import CTASection from "@/features/main/home/components/CTASection";
 import FAQSection from "@/features/main/home/components/FAQSection";
 import GaleriSection from "@/features/main/home/components/GaleriSection";
 import HeroSection from "@/features/main/home/components/HeroSection";
+import JadwalSection from "@/features/main/home/components/JadwalSection";
 import KategoriSection from "@/features/main/home/components/KategoriSection";
+import PaketSection from "@/features/main/home/components/PaketSection";
 import SeoContentSection from "@/features/main/home/components/SeoContentSection";
 import SliderProdukPopuler from "@/features/main/home/components/SliderProdukPopuler";
 import SliderProdukTerbaru from "@/features/main/home/components/SliderProdukTerbaru";
@@ -75,6 +77,16 @@ export default function Home() {
       <div className="bg-[linear-gradient(180deg,#faf4ea_0%,#fffdf9_100%)]">
         <SliderProdukTerbaru />
         <GaleriSection />
+      </div>
+
+      {/* Paket Dekorasi */}
+      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#f5ede0_100%)]">
+        <PaketSection />
+      </div>
+
+      {/* Cek Ketersediaan Jadwal */}
+      <div className="bg-[linear-gradient(180deg,#f5ede0_0%,#fffdf9_100%)]">
+        <JadwalSection />
       </div>
 
       <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#f9f3e8_100%)]">

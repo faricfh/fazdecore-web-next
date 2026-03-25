@@ -15,6 +15,7 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
     { href: "/", label: "Beranda" },
     { href: "/dekorasi", label: "Dekorasi" },
     { href: "/kategori", label: "Kategori" },
+    { href: "/paket", label: "Paket" },
   ];
 
   const containerRef = useRef<HTMLUListElement | null>(null);
