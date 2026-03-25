@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
@@ -9,22 +9,24 @@ import { DialogFooter } from "@/components/ui/AppDialog";
 import { useUpsertKategori } from "@features/admin/kategori/hooks/useUpsertKategori";
 import type { Kategori } from "@/types/kategori";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
-interface CategoryFormValues {
+interface KategoriFormValues {
+  root?: string;
   id?: number | null;
   nama: string;
-  slug?: string | null;
-  deskripsi?: string | null;
+  gambar?: File | null;
 }
 
 export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: Kategori | null; onClosed?: () => void }) {
   const router = useRouter();
-  const form = useForm<CategoryFormValues>({
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const form = useForm<KategoriFormValues>({
     defaultValues: {
+      root: "",
       id: kategori?.id ?? null,
       nama: kategori?.nama ?? "",
-      slug: kategori?.slug ?? "",
-      deskripsi: kategori?.deskripsi ?? "",
+      gambar: null,
     },
     mode: "onSubmit",
   });
@@ -50,12 +52,11 @@ export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: 
     errorMessage,
   });
 
-  const onSubmit = async (values: CategoryFormValues) => {
+  const onSubmit = async (values: KategoriFormValues) => {
     const formData = new FormData();
     if (values.id != null) formData.append("id", String(values.id));
     formData.append("nama", values.nama);
-    if (values.slug) formData.append("slug", values.slug);
-    if (values.deskripsi) formData.append("deskripsi", values.deskripsi);
+    if (values.gambar instanceof File) formData.append("gambar", values.gambar);
 
     try {
       await mutateAsync(formData);
@@ -65,12 +66,24 @@ export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        {form.formState.errors.root ? (
+          <FormField
+            control={form.control}
+            name="root"
+            render={() => (
+              <FormItem>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        ) : null}
+
         <FormField
           control={form.control}
           name="nama"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nama</FormLabel>
+              <FormLabel>Nama <span className="text-destructive">*</span></FormLabel>
               <FormControl>
                 <Input {...field} placeholder="Masukkan nama kategori" />
               </FormControl>
@@ -81,27 +94,32 @@ export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: 
 
         <FormField
           control={form.control}
-          name="slug"
+          name="gambar"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Slug (opsional)</FormLabel>
+              <FormLabel>
+                Gambar {!isEdit && <span className="text-destructive">*</span>}
+              </FormLabel>
+              {isEdit && kategori?.url_gambar && !field.value && (
+                <div className="w-[80px] h-[80px] overflow-hidden rounded border bg-gray-100 mb-1">
+                  <Image
+                    src={kategori.url_gambar}
+                    alt={kategori.nama ?? "gambar"}
+                    width={80}
+                    height={80}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+              )}
               <FormControl>
-                <Input {...field} value={field.value ?? ""} placeholder="contoh-kategori" />
+                <Input
+                  type="file"
+                  accept="image/jpeg,image/png,image/jpg"
+                  ref={fileInputRef}
+                  onChange={(e) => field.onChange(e.target.files?.[0] ?? null)}
+                />
               </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="deskripsi"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Deskripsi</FormLabel>
-              <FormControl>
-                <Input {...field} value={field.value ?? ""} placeholder="Deskripsi singkat" />
-              </FormControl>
+              <p className="text-xs text-muted-foreground">jpeg/png/jpg, maks 2MB</p>
               <FormMessage />
             </FormItem>
           )}
@@ -112,7 +130,7 @@ export default function KategoriDialogForm({ kategori, onClosed }: { kategori?: 
             Batal
           </Button>
           <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
-            {isPending ? "Menyimpan..." : kategori?.id ? "Simpan Perubahan" : "Simpan"}
+            {isPending ? "Menyimpan..." : isEdit ? "Simpan Perubahan" : "Simpan"}
           </Button>
         </DialogFooter>
       </form>

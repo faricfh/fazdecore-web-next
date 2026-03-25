@@ -16,5 +16,11 @@ export const ROUTES = {
     USER: "/admin/user",
     USER_CREATE: "/admin/user/create",
     USER_CHANGE_PASSWORD: "/admin/user/change-password",
+    TAG: "/admin/tag",
+    JADWAL: "/admin/jadwal",
+    PAKET: "/admin/paket",
+    PAKET_CREATE: "/admin/paket/create",
+    TESTIMONI: "/admin/testimoni",
+    TESTIMONI_CREATE: "/admin/testimoni/create",
   },
 };

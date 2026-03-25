@@ -11,6 +11,9 @@ import {
   Users,
   Contact,
   MessageSquare,
+  CalendarDays,
+  Star,
+  Layers,
 } from "lucide-react"
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
@@ -49,8 +52,18 @@ const moduleGroups = [
         icon: Package,
       },
       {
+        name: "Paket Dekorasi",
+        url: ROUTES.ADMIN.PAKET,
+        icon: Layers,
+      },
+      {
         name: "Kategori",
         url: ROUTES.ADMIN.KATEGORI,
+        icon: Tags,
+      },
+      {
+        name: "Tag",
+        url: ROUTES.ADMIN.TAG,
         icon: Tags,
       },
       {
@@ -72,6 +85,21 @@ const moduleGroups = [
         name: "Komentar",
         url: ROUTES.ADMIN.KOMENTAR,
         icon: MessageSquare,
+      },
+      {
+        name: "Testimoni",
+        url: ROUTES.ADMIN.TESTIMONI,
+        icon: Star,
+      },
+    ],
+  },
+  {
+    title: "Operasional",
+    items: [
+      {
+        name: "Jadwal",
+        url: ROUTES.ADMIN.JADWAL,
+        icon: CalendarDays,
       },
     ],
   },

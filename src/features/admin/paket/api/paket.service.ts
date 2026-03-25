@@ -1,0 +1,107 @@
+import apiClient from "@/lib/apiClient";
+import { ApiResponse } from "@/types/api";
+import { Paket, PaketFilter, PaketItem } from "@features/admin/paket/types";
+import { AxiosError } from "axios";
+import { TokenService } from "@shared/auth/token.service";
+import { StatusCode } from "@/constants/statusCodes";
+
+export default class PaketService {
+  static token: string = "";
+
+  static async ensureToken() {
+    if (!this.token) {
+      this.token = await TokenService.getToken();
+    }
+  }
+
+  static async getListPaket(filter: PaketFilter): Promise<ApiResponse<Paket[]>> {
+    const queryParams = new URLSearchParams();
+    if (filter.page != null) queryParams.append("page", String(filter.page));
+    if (filter.perPage != null) queryParams.append("perPage", String(filter.perPage));
+    if (filter.search != null) queryParams.append("search", filter.search);
+    if (filter.is_active != null) queryParams.append("is_active", String(filter.is_active));
+    if (filter.is_featured != null) queryParams.append("is_featured", String(filter.is_featured));
+    if (filter.sort != null) queryParams.append("sort", filter.sort);
+
+    const queryString = queryParams.toString();
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket${queryString ? `?${queryString}` : ""}`;
+    return apiClient.get<Paket[]>(url);
+  }
+
+  static async getAllPaket(): Promise<Paket[]> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket?all=true`;
+    const { data } = await apiClient.get<Paket[]>(url);
+    return data;
+  }
+
+  static async getDetailPaket(id: number): Promise<Paket | null> {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`;
+      const { data } = await apiClient.get<Paket>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == StatusCode.NOT_FOUND) return null;
+      throw error;
+    }
+  }
+
+  static async save(body: FormData): Promise<Paket> {
+    const id = body.get("id");
+    const url = id
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket`;
+
+    await this.ensureToken();
+    if (id) body.append("_method", "PUT");
+
+    const { data } = await apiClient.post<Paket>(url, body, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+
+  static async delete(id: number): Promise<Paket> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`;
+    await this.ensureToken();
+    const { data } = await apiClient.delete<Paket>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+
+  // Paket Items
+  static async getItemsPaket(paketId: number): Promise<PaketItem[]> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${paketId}/items`;
+    const { data } = await apiClient.get<PaketItem[]>(url);
+    return data;
+  }
+
+  static async saveItem(body: Record<string, unknown>): Promise<PaketItem> {
+    const id = body["id"];
+    const url = id
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item/${id}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item`;
+
+    await this.ensureToken();
+
+    const { data } = id
+      ? await apiClient.put<PaketItem>(url, body, {
+          headers: { Authorization: `Bearer ${this.token}` },
+        })
+      : await apiClient.post<PaketItem>(url, body, {
+          headers: { Authorization: `Bearer ${this.token}` },
+        });
+
+    return data;
+  }
+
+  static async deleteItem(id: number): Promise<PaketItem> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item/${id}`;
+    await this.ensureToken();
+    const { data } = await apiClient.delete<PaketItem>(url, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    return data;
+  }
+}
