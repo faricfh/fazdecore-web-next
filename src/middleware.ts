@@ -7,17 +7,18 @@ export function middleware(request: NextRequest) {
 
   const token = request.cookies.get("token");
   const { pathname } = request.nextUrl;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL!;
 
   // Jika pengguna mencoba mengakses /login dan ada token, arahkan ke /admin/dashboard
   if (pathname === ROUTES.LOGIN && token) {
-    return NextResponse.redirect(new URL(ROUTES.ADMIN.DASHBOARD, request.url));
+    return NextResponse.redirect(new URL(ROUTES.ADMIN.DASHBOARD, baseUrl));
   }
 
   // Lindungi semua rute /admin/* kecuali /login
   if (pathname.startsWith(ROUTES.ADMIN.ROOT) && pathname !== ROUTES.LOGIN) {
     // Jika tidak ada token, redirect ke /login
     if (!token) {
-      return NextResponse.redirect(new URL(ROUTES.LOGIN, request.url));
+      return NextResponse.redirect(new URL(ROUTES.LOGIN, baseUrl));
     }
   }
 
