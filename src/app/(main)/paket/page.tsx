@@ -1,7 +1,7 @@
-import PaketService from "@features/admin/paket/api/paket.service";
-import PaketCard from "@/features/main/paket/components/PaketCard";
+import GridPaket from "@/features/main/paket/components/GridPaket";
 import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Paket Dekorasi Bandung — FazDecore",
@@ -17,13 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function PaketPage() {
-  const { data: listPaket } = await PaketService.getListPaket({
-    is_active: 1,
-    sort: "urutan",
-    perPage: 50,
-  });
-
+export default function PaketPage() {
   return (
     <section className="page-bg container-section py-10 md:py-12">
       <div className="mb-8">
@@ -35,17 +29,9 @@ export default async function PaketPage() {
         </p>
       </div>
 
-      {listPaket && listPaket.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {listPaket.map((paket, index) => (
-            <PaketCard key={paket.id ?? index} paket={paket} index={index} />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-2xl border border-[#e8dece] bg-white py-20 text-center">
-          <p className="text-[#a08060]">Belum ada paket tersedia saat ini.</p>
-        </div>
-      )}
+      <Suspense fallback={<p className="text-[#776b5a]">Memuat konten...</p>}>
+        <GridPaket />
+      </Suspense>
     </section>
   );
 }
