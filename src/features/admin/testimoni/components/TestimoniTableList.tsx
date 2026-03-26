@@ -42,9 +42,9 @@ export default function TestimoniTableList({ data, page, perPage, total }: Props
     {
       key: "pesan",
       header: "Pesan",
-      className: "min-w-[200px]",
+      className: "min-w-[200px] max-w-[320px]",
       render: (t) => (
-        <span className="text-sm line-clamp-2 text-muted-foreground">{t.pesan ?? "-"}</span>
+        <span className="text-sm line-clamp-3 text-muted-foreground break-words whitespace-normal">{t.pesan ?? "-"}</span>
       ),
     },
     {

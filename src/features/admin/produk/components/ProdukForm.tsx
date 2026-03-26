@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import InputNominal from "@/components/form/InputNominal";
 import KategoriService from "@/features/admin/kategori/api/kategori.service";
 import { useUpsertProduk } from "@/features/admin/produk/hooks/useUpsertProduk";
 import type { Produk } from "@/types/produk";
@@ -139,9 +140,11 @@ export default function ProdukForm({ produk, redirectPath = DEFAULT_REDIRECT, on
           render={({ field }) => (
             <FormItem>
               <FormLabel>Harga</FormLabel>
-              <FormControl>
-                <Input type="number" {...field} placeholder="Masukkan harga" />
-              </FormControl>
+              <InputNominal
+                value={field.value}
+                onChange={(raw: string) => field.onChange(raw)}
+                placeholder="Masukkan harga"
+              />
               <FormMessage />
             </FormItem>
           )}

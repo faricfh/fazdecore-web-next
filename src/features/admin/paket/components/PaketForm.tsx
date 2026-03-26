@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import InputNominal from "@/components/form/InputNominal";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import Image from "next/image";
@@ -156,9 +157,11 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Harga Minimum</FormLabel>
-                <FormControl>
-                  <Input type="number" min={0} {...field} value={field.value ?? ""} placeholder="1500000" />
-                </FormControl>
+                <InputNominal
+                  value={field.value ?? ""}
+                  onChange={(raw: string) => field.onChange(raw)}
+                  placeholder="1.500.000"
+                />
                 <FormMessage />
               </FormItem>
             )}
@@ -170,9 +173,11 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Harga Maksimum</FormLabel>
-                <FormControl>
-                  <Input type="number" min={0} {...field} value={field.value ?? ""} placeholder="2500000" />
-                </FormControl>
+                <InputNominal
+                  value={field.value ?? ""}
+                  onChange={(raw: string) => field.onChange(raw)}
+                  placeholder="2.500.000"
+                />
                 <FormMessage />
               </FormItem>
             )}
