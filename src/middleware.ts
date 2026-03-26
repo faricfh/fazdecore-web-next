@@ -3,25 +3,21 @@ import type { NextRequest } from "next/server";
 import { ROUTES } from "@/constants/routes";
 
 export function middleware(request: NextRequest) {
-  console.log('Middleware triggered for:', request.nextUrl.pathname);
+  console.log("Middleware triggered for:", request.nextUrl.pathname);
 
   const token = request.cookies.get("token");
   const { pathname } = request.nextUrl;
 
   // Jika pengguna mencoba mengakses /login dan ada token, arahkan ke /admin/dashboard
   if (pathname === ROUTES.LOGIN && token) {
-    const url = request.nextUrl.clone();
-    url.pathname = ROUTES.ADMIN.DASHBOARD;
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(new URL(ROUTES.ADMIN.DASHBOARD, request.url));
   }
 
   // Lindungi semua rute /admin/* kecuali /login
   if (pathname.startsWith(ROUTES.ADMIN.ROOT) && pathname !== ROUTES.LOGIN) {
     // Jika tidak ada token, redirect ke /login
     if (!token) {
-      const url = request.nextUrl.clone();
-      url.pathname = ROUTES.LOGIN;
-      return NextResponse.redirect(url);
+      return NextResponse.redirect(new URL(ROUTES.LOGIN, request.url));
     }
   }
 
