@@ -69,33 +69,32 @@ export default function Home() {
 
       <HeroSection />
 
-      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#fbf6ee_100%)]">
+      <div className="home-bg-katalog">
         <KategoriSection />
         <SliderProdukPopuler />
-      </div>
-
-      <div className="bg-[linear-gradient(180deg,#faf4ea_0%,#fffdf9_100%)]">
         <SliderProdukTerbaru />
-        <GaleriSection />
       </div>
 
       {/* Paket Dekorasi */}
-      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#f5ede0_100%)]">
+      <div className="home-bg-paket">
         <PaketSection />
       </div>
 
-      {/* Cek Ketersediaan Jadwal */}
-      <div className="bg-[linear-gradient(180deg,#f5ede0_0%,#fffdf9_100%)]">
-        <JadwalSection />
-      </div>
-
-      <div className="bg-[linear-gradient(180deg,#fffdf9_0%,#f9f3e8_100%)]">
+      <div className="home-bg-trust">
+        <GaleriSection />
         <TestimoniSection />
         <FAQSection />
       </div>
 
-      <SeoContentSection />
-      <CTASection />
+      {/* Cek Ketersediaan Jadwal */}
+      <div className="home-bg-jadwal">
+        <JadwalSection />
+      </div>
+
+      <div className="home-bg-closing">
+        <SeoContentSection />
+        <CTASection />
+      </div>
     </>
   );
 }

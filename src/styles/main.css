@@ -51,8 +51,8 @@ h6 {
 
 .main-surface {
   background:
-    radial-gradient(circle at 15% 0%, #f7efe2 0%, transparent 38%),
-    radial-gradient(circle at 85% 100%, #f3ede2 0%, transparent 42%),
+    radial-gradient(circle at 15% 0%, var(--bg-soft) 0%, transparent 38%),
+    radial-gradient(circle at 85% 100%, var(--bg-muted) 0%, transparent 42%),
     var(--bg-main);
 }
 
@@ -194,4 +194,129 @@ textarea:focus-visible {
   .nav-underline-indicator {
     transition: none;
   }
+}
+
+/* ─── Background system (public / main layout) ───────────────────────────────
+   Semua warna mengacu pada CSS variables tema: --bg-main, --bg-soft, --bg-muted,
+   --border-soft. Tidak ada warna hardcode di komponen manapun.
+
+   Alur warna beranda (atas → bawah, seamless):
+   Header (bg-main/80)
+   → Hero
+   → home-bg-katalog  : bg-main  → bg-soft
+   → home-bg-paket    : bg-soft  → bg-muted
+   → home-bg-trust    : bg-muted → bg-main
+   → home-bg-jadwal   : bg-main  → bg-soft
+   → home-bg-closing  : bg-soft  → bg-main
+   → Footer (bg-main)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Katalog (Kategori + Produk Populer + Produk Terbaru) */
+.home-bg-katalog {
+  background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-soft) 100%);
+}
+
+/* Paket: lebih dalam & premium */
+.home-bg-paket {
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-muted) 100%);
+}
+
+/* Galeri + Testimoni + FAQ: kembali ke terang, terbuka */
+.home-bg-trust {
+  background: linear-gradient(180deg, var(--bg-muted) 0%, var(--bg-main) 100%);
+}
+
+/* Jadwal: mendorong action */
+.home-bg-jadwal {
+  background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-soft) 100%);
+}
+
+/* SeoContent + CTA: menyeberang kembali ke bg-main sebelum footer */
+.home-bg-closing {
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-main) 100%);
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+.header-default {
+  background-color: color-mix(in srgb, var(--bg-main) 80%, transparent);
+  border-color: transparent;
+}
+
+.header-scrolled {
+  background-color: color-mix(in srgb, var(--bg-main) 95%, transparent);
+  border-color: var(--border-soft);
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+.footer-bg {
+  background-color: var(--bg-main);
+  border-color: var(--border-soft);
+}
+
+/* Border antar section di footer (copyright bar) */
+.footer-divider {
+  border-color: var(--border-soft);
+}
+
+/* ─── Inner pages (/dekorasi, /kategori, /paket, detail) ─────────────────── */
+.page-bg {
+  background-color: var(--bg-main);
+}
+
+/* ─── Komponen level ─────────────────────────────────────────────────────── */
+
+/* Image placeholder saat gambar tidak tersedia */
+.bg-image-placeholder {
+  background-color: var(--bg-muted);
+}
+
+/* Fixed bottom bar mobile (detail dekorasi) */
+.bg-bar-main {
+  background-color: color-mix(in srgb, var(--bg-main) 95%, transparent);
+}
+
+/* ─── Image overlays (dark gradient di atas foto) ────────────────────────── */
+
+/* Overlay standar: dipakai di card produk & kategori */
+.image-overlay {
+  background: linear-gradient(to top, rgb(29 21 12 / 0.65) 0%, rgb(29 21 12 / 0.2) 50%, transparent 100%);
+}
+
+/* Overlay ringan: dipakai di card paket */
+.image-overlay-subtle {
+  background: linear-gradient(to top, rgb(29 21 12 / 0.30) 0%, transparent 100%);
+}
+
+/* ─── Badge kategori pada card produk ────────────────────────────────────── */
+.badge-bg {
+  background-color: var(--bg-soft);
+}
+
+/* ─── Skeleton loading ───────────────────────────────────────────────────── */
+.skeleton-bg {
+  background-color: var(--bg-soft);
+}
+
+.skeleton-shimmer {
+  background-color: var(--bg-muted);
+}
+
+/* ─── Pagination ─────────────────────────────────────────────────────────── */
+.pagination-btn:hover:not(:disabled) {
+  background-color: var(--bg-soft);
+}
+
+.pagination-btn-active {
+  background-color: var(--color-gold);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* ─── Hero section ───────────────────────────────────────────────────────── */
+.hero-bg {
+  background-image:
+    linear-gradient(100deg, rgb(26 18 10 / 0.52), rgb(26 18 10 / 0.20)),
+    url('/images/decor4.jpg');
+  background-size: cover;
+  background-position: center;
 }

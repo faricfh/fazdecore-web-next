@@ -22,7 +22,7 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
           alt={`Gambar ${produk.nama}`}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1d150c]/70 via-[#1d150c]/20 to-transparent" />
+        <div className="image-overlay absolute inset-0" />
 
         <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/90 p-3 backdrop-blur-sm">
           <h3 className="text-base font-semibold text-[#4f3b24] sm:text-lg">{produk.nama}</h3>
@@ -30,7 +30,7 @@ export default function ProdukItem({ produk }: ProdukItemProps) {
         </div>
       </div>
 
-      <div className="absolute left-4 top-4 rounded-full bg-[#fff6ea] px-3 py-1 text-xs font-medium text-[#7c5f39]">
+      <div className="badge-bg absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-medium text-[#7c5f39]">
         {produk.nama_kategori || "Tanpa Kategori"}
       </div>
     </Link>

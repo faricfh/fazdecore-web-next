@@ -8,15 +8,7 @@ export default async function HeroSection() {
 
   return (
     <section className="container-section pb-8 pt-8 md:pb-12 md:pt-10">
-      <div
-        className="section-shell relative overflow-hidden px-5 py-12 sm:px-8 md:px-12 md:py-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(100deg, rgba(26,18,10,0.52), rgba(26,18,10,0.2)), url('/images/decor4.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <div className="hero-bg section-shell relative overflow-hidden px-5 py-12 sm:px-8 md:px-12 md:py-20">
         <div className="max-w-3xl text-white">
           <p className="section-kicker mb-4 inline-flex items-center gap-2 rounded-full border border-[#f3ddbb]/70 bg-[#2a1b0e]/55 px-4 py-1.5 text-[#ffefcf] shadow-[0_8px_20px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ffd89c]" />

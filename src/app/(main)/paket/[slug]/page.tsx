@@ -55,7 +55,7 @@ export default async function PaketDetailPage({ params }: Props) {
   const items: { id?: number; nama?: string }[] = paket.items ?? [];
 
   return (
-    <section className="container-section py-10 md:py-14">
+    <section className="page-bg container-section py-10 md:py-14">
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-sm text-[#a08060]">
         <Link href="/" className="hover:text-[#7c5f39] transition">Beranda</Link>
@@ -67,7 +67,7 @@ export default async function PaketDetailPage({ params }: Props) {
 
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Gambar */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#e8dece] bg-[#f5efe3]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#e8dece] bg-image-placeholder">
           {paket.url_gambar ? (
             <Image
               src={paket.url_gambar}

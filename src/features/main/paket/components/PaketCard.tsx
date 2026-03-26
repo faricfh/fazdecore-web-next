@@ -19,7 +19,7 @@ export default function PaketCard({ paket, index = 0 }: Props) {
       data-aos-delay={index * 100}
     >
       {/* Gambar */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f5efe3]">
+      <div className="bg-image-placeholder relative aspect-[4/3] w-full overflow-hidden">
         {paket.url_gambar ? (
           <Image
             src={paket.url_gambar}
@@ -47,11 +47,11 @@ export default function PaketCard({ paket, index = 0 }: Props) {
           </div>
         )}
         {paket.is_featured && (
-          <div className="absolute left-4 top-4 rounded-full bg-[#c5a46d] px-3 py-1 text-xs font-semibold text-white shadow">
+          <div className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
             Unggulan
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1d150c]/30 to-transparent" />
+        <div className="image-overlay-subtle absolute inset-0" />
       </div>
 
       {/* Konten */}

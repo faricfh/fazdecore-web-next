@@ -9,7 +9,7 @@ export default async function Footer() {
   const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
 
   return (
-    <footer className="mt-auto border-t border-[#e8dece] bg-[#fcf8f1] text-[#59462d]">
+    <footer className="footer-bg mt-auto border-t text-[#59462d]">
       <div className="container-section py-12">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr_0.8fr]">
           <div>
@@ -89,7 +89,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-[#eadfce] py-4 text-center text-sm text-[#8b7a62]">
+      <div className="footer-divider border-t py-4 text-center text-sm text-[#8b7a62]">
         &copy; {new Date().getFullYear()} FazDecore. All rights reserved.
       </div>
     </footer>

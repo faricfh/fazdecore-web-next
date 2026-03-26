@@ -86,7 +86,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         }
       />
 
-      <section className="container-section py-10 pb-28 md:py-12 md:pb-12">
+      <section className="page-bg container-section py-10 pb-28 md:py-12 md:pb-12">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="overflow-hidden rounded-3xl border border-[#e8ddcc] bg-white p-3 shadow-[0_18px_34px_-26px_rgb(80_56_26_/_0.8)]">
             <Image
@@ -155,7 +155,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-[65] border-t border-[#eadfcd] bg-[#fffdf9]/95 px-4 py-3 backdrop-blur md:hidden">
+      <div className="bg-bar-main fixed inset-x-0 bottom-0 z-[65] border-t border-[#eadfcd] px-4 py-3 backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <div>
             <p className="text-[11px] uppercase tracking-[0.12em] text-[#9b886d]">Mulai Dari</p>

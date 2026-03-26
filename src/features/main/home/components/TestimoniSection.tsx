@@ -30,7 +30,7 @@ export default async function TestimoniSection() {
             data-aos-delay={index * 120}
           >
             <div className="mb-4 flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#d5be94] bg-[#f5efe3]">
+              <div className="bg-image-placeholder relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#d5be94]">
                 {item.url_foto_klien ? (
                   <Image
                     src={item.url_foto_klien}

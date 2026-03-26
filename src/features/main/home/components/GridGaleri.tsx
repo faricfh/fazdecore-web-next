@@ -45,7 +45,7 @@ export default function GridGaleri({ listGaleri }: GridGaleriProps) {
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#201509]/55 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+          <div className="image-overlay absolute inset-0 opacity-0 transition group-hover:opacity-100" />
           <div className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#533d22] opacity-0 transition group-hover:opacity-100">
             Lihat Detail
           </div>

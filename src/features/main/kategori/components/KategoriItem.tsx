@@ -20,7 +20,7 @@ export default function KategoriItem({ kategori }: KategoriItemProps) {
         alt={kategori.nama!}
         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#21170b]/65 via-[#21170b]/20 to-transparent" />
+      <div className="image-overlay absolute inset-0" />
       <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/88 px-3 py-2 text-center backdrop-blur-sm">
         <h3 className="text-base font-semibold text-[#4d3a22] md:text-lg">{kategori.nama}</h3>
       </div>

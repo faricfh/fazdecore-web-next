@@ -22,9 +22,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? "border-[#eadfcd] bg-[#fffdf9]/95 backdrop-blur"
-          : "border-transparent bg-[#fffdf9]/80"
+        isScrolled ? "header-scrolled backdrop-blur" : "header-default"
       }`}
     >
       <nav className="container-section py-3">
@@ -75,7 +73,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           id="mobile-menu"
-          className="fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto bg-[#fffdf9]"
+          className="page-bg fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto"
         >
           <div className="container-section flex items-center justify-between py-3">
             <Link href="/" className="flex items-center gap-3" onClick={closeMenu}>

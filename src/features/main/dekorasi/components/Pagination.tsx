@@ -24,8 +24,8 @@ export function Pagination({
   const pageButtonClass = (active: boolean) =>
     `mx-1 rounded-full border px-3 py-1 text-sm transition ${
       active
-        ? "border-transparent bg-[#c5a46d] text-white"
-        : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
+        ? "pagination-btn-active"
+        : "pagination-btn border-[#e3d8c7] text-[#7a6c59]"
     }`;
 
   const renderPageNumbers = () => {
@@ -128,7 +128,7 @@ export function Pagination({
         className={`mx-1 rounded-full border px-3 py-1 text-sm transition ${
           currentPage === 1
             ? "cursor-not-allowed border-[#efe5d8] text-[#b4a798]"
-            : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
+            : "border-[#e3d8c7] text-[#7a6c59] pagination-btn"
         }`}
         onClick={() => handleClick(currentPage - 1)}
         disabled={currentPage === 1}
@@ -142,7 +142,7 @@ export function Pagination({
         className={`mx-1 rounded-full border px-3 py-1 text-sm transition ${
           currentPage === totalPages
             ? "cursor-not-allowed border-[#efe5d8] text-[#b4a798]"
-            : "border-[#e3d8c7] text-[#7a6c59] hover:bg-[#faf5ed]"
+            : "border-[#e3d8c7] text-[#7a6c59] pagination-btn"
         }`}
         onClick={() => handleClick(currentPage + 1)}
         disabled={currentPage === totalPages}
