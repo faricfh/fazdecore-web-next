@@ -71,6 +71,82 @@ Authorization: Bearer <jwt-token>
 
 ---
 
+## ADMIN DASHBOARD
+
+### Data Dashboard
+```
+GET /api/admin/dashboard
+```
+> Auth.
+
+**Query Parameter:**
+
+| Parameter | Tipe | Wajib | Keterangan |
+|-----------|------|-------|------------|
+| `bulan` | integer | Tidak | Bulan 1–12. Default: bulan saat ini |
+| `tahun` | integer | Tidak | Tahun. Default: tahun saat ini |
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Data dashboard berhasil diambil",
+  "data": {
+    "stats": {
+      "total_produk": 12,
+      "total_paket": 5,
+      "total_pelanggan": 48,
+      "total_testimoni": 30,
+      "total_komentar": 15,
+      "total_jadwal_terpesan": 7
+    },
+    "jadwal_bulan_ini": [
+      {
+        "id": 1,
+        "tanggal": "2026-03-15",
+        "status": "terpesan",
+        "catatan": "Wedding outdoor"
+      }
+    ],
+    "testimoni_terbaru": [
+      {
+        "id": 10,
+        "nama_klien": "Budi Santoso",
+        "foto_klien": null,
+        "url_foto_klien": null,
+        "rating": 5,
+        "pesan": "Dekorasi sangat indah!",
+        "acara": "Pernikahan",
+        "tanggal_acara": "2026-03-10",
+        "is_featured": false,
+        "is_published": true,
+        "created_at": "2026-03-10T12:00:00.000000Z"
+      }
+    ],
+    "komentar_terbaru": [
+      {
+        "id": 20,
+        "nama": "Siti Rahma",
+        "uraian": "Apakah tersedia untuk acara di luar Bandung?",
+        "nama_produk": "Dekorasi Akad Minimalis",
+        "rating": 4
+      }
+    ]
+  }
+}
+```
+
+**Keterangan field:**
+
+| Field | Keterangan |
+|-------|------------|
+| `stats.total_jadwal_terpesan` | Jadwal dengan `status = terpesan` pada bulan & tahun yang dipilih |
+| `jadwal_bulan_ini` | Maks 20 item, semua status, filter bulan & tahun |
+| `testimoni_terbaru` | 5 item terbaru, urut `id` desc |
+| `komentar_terbaru` | 5 item terbaru, urut `id` desc |
+
+---
+
 ## AUTH
 
 ### Login

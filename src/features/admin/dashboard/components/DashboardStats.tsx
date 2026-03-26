@@ -39,7 +39,7 @@ interface Props {
   totalPaket: number;
   totalPelanggan: number;
   totalTestimoni: number;
-  totalKomentarPending: number;
+  totalKomentar: number;
   totalJadwalTerpesan: number;
   bulan: number;
   tahun: number;
@@ -50,7 +50,7 @@ export default function DashboardStats({
   totalPaket,
   totalPelanggan,
   totalTestimoni,
-  totalKomentarPending,
+  totalKomentar,
   totalJadwalTerpesan,
   bulan,
   tahun,
@@ -86,11 +86,11 @@ export default function DashboardStats({
         description="Testimoni dari pelanggan"
       />
       <StatCard
-        title="Komentar Pending"
-        value={totalKomentarPending}
+        title="Total Komentar"
+        value={totalKomentar}
         href="/admin/komentar"
         icon={<MessageCircle className="h-4 w-4" />}
-        description="Menunggu moderasi"
+        description="Semua komentar produk"
       />
       <StatCard
         title="Jadwal Terpesan"

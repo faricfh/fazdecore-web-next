@@ -1,15 +1,9 @@
 import { Metadata } from "next";
-import ProdukService from "@features/admin/produk/api/produk.service";
-import PaketService from "@features/admin/paket/api/paket.service";
-import PelangganService from "@features/admin/pelanggan/api/pelanggan.service";
-import TestimoniService from "@features/admin/testimoni/api/testimoni.service";
-import KomentarService from "@features/admin/komentar/api/komentar.service";
-import JadwalService from "@features/admin/jadwal/api/jadwal.service";
+import DashboardService from "@features/admin/dashboard/api/dashboard.service";
 import DashboardStats from "@features/admin/dashboard/components/DashboardStats";
 import JadwalDashboard from "@features/admin/dashboard/components/JadwalDashboard";
 import TestimoniDashboard from "@features/admin/dashboard/components/TestimoniDashboard";
 import KomentarDashboard from "@features/admin/dashboard/components/KomentarDashboard";
-import { ApiResponse } from "@/types/api";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -20,42 +14,12 @@ export default async function Page() {
   const bulan = now.getMonth() + 1;
   const tahun = now.getFullYear();
 
-  const [
-    produkRes,
-    paketRes,
-    pelangganRes,
-    testimoniRes,
-    komentarPendingRes,
-    jadwalTerpesanRes,
-    jadwalBulanIniRes,
-    testimoniRecentRes,
-    komentarRecentRes,
-  ] = await Promise.allSettled([
-    ProdukService.getListProduk({ page: 1, perPage: 1 }),
-    PaketService.getListPaket({ page: 1, perPage: 1 }),
-    PelangganService.getList({ page: 1, perPage: 1 }),
-    TestimoniService.getListTestimoni({ page: 1, perPage: 1 }),
-    KomentarService.getList({ page: 1, perPage: 1, status: "pending" }),
-    JadwalService.getListJadwal({ page: 1, perPage: 1, status: "terpesan", bulan, tahun }),
-    JadwalService.getListJadwal({ bulan, tahun, perPage: 20 }),
-    TestimoniService.getListTestimoni({ page: 1, perPage: 5, sort: "id:desc" }),
-    KomentarService.getList({ page: 1, perPage: 5, sort: "id:desc" }),
-  ]);
+  const data = await DashboardService.getDashboard(bulan, tahun).catch(() => null);
 
-  function getTotal(res: PromiseSettledResult<ApiResponse<unknown[]>>) {
-    return res.status === "fulfilled" ? (res.value.meta?.total ?? 0) : 0;
-  }
-
-  const totalProduk = getTotal(produkRes);
-  const totalPaket = getTotal(paketRes);
-  const totalPelanggan = getTotal(pelangganRes);
-  const totalTestimoni = getTotal(testimoniRes);
-  const totalKomentarPending = getTotal(komentarPendingRes);
-  const totalJadwalTerpesan = getTotal(jadwalTerpesanRes);
-
-  const jadwalBulanIni = jadwalBulanIniRes.status === "fulfilled" ? jadwalBulanIniRes.value.data : [];
-  const testimoniRecent = testimoniRecentRes.status === "fulfilled" ? testimoniRecentRes.value.data : [];
-  const komentarRecent = komentarRecentRes.status === "fulfilled" ? komentarRecentRes.value.data : [];
+  const stats = data?.stats;
+  const jadwalBulanIni = data?.jadwal_bulan_ini ?? [];
+  const testimoniRecent = data?.testimoni_terbaru ?? [];
+  const komentarRecent = data?.komentar_terbaru ?? [];
 
   return (
     <div className="flex flex-col p-4 gap-6">
@@ -65,12 +29,12 @@ export default async function Page() {
       </div>
 
       <DashboardStats
-        totalProduk={totalProduk}
-        totalPaket={totalPaket}
-        totalPelanggan={totalPelanggan}
-        totalTestimoni={totalTestimoni}
-        totalKomentarPending={totalKomentarPending}
-        totalJadwalTerpesan={totalJadwalTerpesan}
+        totalProduk={stats?.total_produk ?? 0}
+        totalPaket={stats?.total_paket ?? 0}
+        totalPelanggan={stats?.total_pelanggan ?? 0}
+        totalTestimoni={stats?.total_testimoni ?? 0}
+        totalKomentar={stats?.total_komentar ?? 0}
+        totalJadwalTerpesan={stats?.total_jadwal_terpesan ?? 0}
         bulan={bulan}
         tahun={tahun}
       />

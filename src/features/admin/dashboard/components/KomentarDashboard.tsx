@@ -1,23 +1,11 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
-import { Komentar } from "@/types/komentar";
+import { DashboardKomentar } from "@features/admin/dashboard/types";
 import { ROUTES } from "@/constants/routes";
-import { MessageCircle } from "lucide-react";
-
-const STATUS_LABEL: Record<string, string> = {
-  pending: "Pending",
-  approved: "Disetujui",
-  rejected: "Ditolak",
-};
-
-const STATUS_CLASS: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-700",
-  approved: "bg-green-100 text-green-700",
-  rejected: "bg-red-100 text-red-700",
-};
+import { MessageCircle, Star } from "lucide-react";
 
 interface Props {
-  komentar: Komentar[];
+  komentar: DashboardKomentar[];
 }
 
 export default function KomentarDashboard({ komentar }: Props) {
@@ -47,21 +35,20 @@ export default function KomentarDashboard({ komentar }: Props) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium">{k.nama ?? "-"}</p>
-                    {k.email && (
-                      <p className="text-xs text-muted-foreground truncate">{k.email}</p>
+                    {k.nama_produk && (
+                      <p className="text-xs text-muted-foreground truncate">{k.nama_produk}</p>
                     )}
                   </div>
-                  {k.isi && (
-                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{k.isi}</p>
+                  {k.uraian && (
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{k.uraian}</p>
                   )}
                 </div>
-                <span
-                  className={`text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${
-                    STATUS_CLASS[k.status ?? ""] ?? "bg-gray-100 text-gray-700"
-                  }`}
-                >
-                  {STATUS_LABEL[k.status ?? ""] ?? k.status ?? "-"}
-                </span>
+                {k.rating != null && (
+                  <div className="flex items-center gap-0.5 shrink-0">
+                    <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                    <span className="text-xs font-medium">{k.rating}</span>
+                  </div>
+                )}
               </div>
             ))}
           </div>
