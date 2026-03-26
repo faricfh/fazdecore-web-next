@@ -3,6 +3,7 @@ import { AppError } from "@/types/app";
 import { useMutation } from "@tanstack/react-query";
 import { ProdukError } from "../types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export default function useDeleteProduk(onDeleted?: () => void) {
   const { setFlash } = useFlashStore();
@@ -12,6 +13,7 @@ export default function useDeleteProduk(onDeleted?: () => void) {
       return await ProdukService.delete(id);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/", "/dekorasi/[slug]"]);
       setFlash("success", "Berhasil", "Data berhasil dihapus");
       if (onDeleted) onDeleted();
     },

@@ -5,6 +5,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { KategoriError } from "@features/admin/kategori/types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useUpsertKategori<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -22,6 +23,7 @@ export function useUpsertKategori<TFieldValues extends FieldValues>(
       return await KategoriService.save(formData);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/", "/dekorasi", "/kategori"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Kategori berhasil disimpan");
       opts?.onSuccess?.();

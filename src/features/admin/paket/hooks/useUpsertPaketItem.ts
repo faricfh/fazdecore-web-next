@@ -5,6 +5,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { PaketItemError } from "@features/admin/paket/types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useUpsertPaketItem<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -22,6 +23,7 @@ export function useUpsertPaketItem<TFieldValues extends FieldValues>(
       return await PaketService.saveItem(body);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/", "/paket/[slug]"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Item berhasil disimpan");
       opts?.onSuccess?.();

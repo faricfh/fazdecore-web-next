@@ -4,6 +4,7 @@ import { AppError } from "@/types/app";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { GaleriError } from "@features/admin/galeri/types";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useSaveGaleri<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -14,6 +15,7 @@ export function useSaveGaleri<TFieldValues extends FieldValues>(
       return await GaleriService.save(formData);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/"]);
       form.clearErrors();
       opts?.onSuccess?.();
     },

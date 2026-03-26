@@ -5,6 +5,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { ProdukError } from "@features/admin/produk/types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useUpsertProduk<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -22,6 +23,7 @@ export function useUpsertProduk<TFieldValues extends FieldValues>(
       return await ProdukService.save(formData);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/", "/dekorasi/[slug]"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Produk berhasil disimpan");
       opts?.onSuccess?.();

@@ -5,6 +5,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { TestimoniError } from "@features/admin/testimoni/types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useUpsertTestimoni<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -22,6 +23,7 @@ export function useUpsertTestimoni<TFieldValues extends FieldValues>(
       return await TestimoniService.save(formData);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Testimoni berhasil disimpan");
       opts?.onSuccess?.();
