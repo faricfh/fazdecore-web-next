@@ -237,7 +237,7 @@ export default function TestimoniForm({ testimoni, redirectPath = DEFAULT_REDIRE
                 </FormControl>
                 <div>
                   <FormLabel className="text-base cursor-pointer">Publikasikan</FormLabel>
-                  <p className="text-sm text-muted-foreground">Tampilkan testimoni di katalog</p>
+                  <p className="text-sm text-muted-foreground">Testimoni akan tampil di halaman publik</p>
                 </div>
               </FormItem>
             )}
@@ -252,8 +252,8 @@ export default function TestimoniForm({ testimoni, redirectPath = DEFAULT_REDIRE
                   <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
                 <div>
-                  <FormLabel className="text-base cursor-pointer">Unggulan</FormLabel>
-                  <p className="text-sm text-muted-foreground">Tampilkan sebagai highlight</p>
+                  <FormLabel className="text-base cursor-pointer">Tampilkan di Beranda</FormLabel>
+                  <p className="text-sm text-muted-foreground">Muncul di section testimoni halaman utama</p>
                 </div>
               </FormItem>
             )}

@@ -236,7 +236,7 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
                 </FormControl>
                 <div>
                   <FormLabel className="text-base cursor-pointer">Aktif</FormLabel>
-                  <p className="text-sm text-muted-foreground">Tampilkan paket di katalog</p>
+                  <p className="text-sm text-muted-foreground">Paket akan tampil di halaman publik</p>
                 </div>
               </FormItem>
             )}
@@ -251,8 +251,8 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
                   <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
                 <div>
-                  <FormLabel className="text-base cursor-pointer">Unggulan</FormLabel>
-                  <p className="text-sm text-muted-foreground">Tandai sebagai paket unggulan</p>
+                  <FormLabel className="text-base cursor-pointer">Tampilkan di Beranda</FormLabel>
+                  <p className="text-sm text-muted-foreground">Muncul di section paket halaman utama</p>
                 </div>
               </FormItem>
             )}

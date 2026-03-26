@@ -5,6 +5,7 @@ import PaketCard from "@/features/main/paket/components/PaketCard";
 export default async function PaketSection() {
   const { data: listPaket } = await PaketService.getListPaket({
     is_active: 1,
+    is_featured: 1,
     sort: "urutan",
     perPage: 3,
   });
