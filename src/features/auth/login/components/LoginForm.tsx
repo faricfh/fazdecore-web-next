@@ -17,6 +17,7 @@ import { Loader2Icon } from "lucide-react";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
+import { PasswordInput } from "./PasswordInput";
 
 type LoginFormValues = { username: string; password: string; root?: string };
 
@@ -26,10 +27,8 @@ export function LoginForm({
 }: React.ComponentProps<"div">) {
 
   const {
-    // showPassword,
-    // setShowPassword,
-    // isChecked,
-    // setIsChecked,
+    showPassword,
+    setShowPassword,
   } = useLoginForm();
 
   const form = useForm<LoginFormValues>({
@@ -97,7 +96,12 @@ export function LoginForm({
                     <FormItem>
                       <FormLabel>Password</FormLabel>
                       <FormControl>
-                        <Input type="password" {...field} autoComplete="current-password" />
+                        <PasswordInput
+                          {...field}
+                          autoComplete="current-password"
+                          showPassword={showPassword}
+                          onToggle={() => setShowPassword(!showPassword)}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
