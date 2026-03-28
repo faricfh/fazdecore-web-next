@@ -5,7 +5,7 @@ import { DashboardData } from "@features/admin/dashboard/types";
 export default class DashboardService {
   static async getDashboard(bulan: number, tahun: number): Promise<DashboardData> {
     const token = await TokenService.getToken();
-    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/admin/dashboard?bulan=${bulan}&tahun=${tahun}`;
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/dashboard?bulan=${bulan}&tahun=${tahun}`;
     const res = await apiClient.get<DashboardData>(url, {
       headers: { Authorization: `Bearer ${token}` },
     });
