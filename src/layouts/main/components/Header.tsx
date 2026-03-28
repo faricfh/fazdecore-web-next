@@ -73,7 +73,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           id="mobile-menu"
-          className="page-bg fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto"
+          className="fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto"
         >
           <div className="container-section flex items-center justify-between py-3">
             <Link href="/" className="flex items-center gap-3" onClick={closeMenu}>

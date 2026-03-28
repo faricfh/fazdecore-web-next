@@ -55,7 +55,7 @@ export default async function PaketDetailPage({ params }: Props) {
   const items: { id?: number; nama?: string }[] = paket.items ?? [];
 
   return (
-    <section className="page-bg container-section py-10 md:py-14">
+    <section className="container-section py-10 md:py-14">
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-sm text-[#a08060]">
         <Link href="/" className="hover:text-[#7c5f39] transition">Beranda</Link>

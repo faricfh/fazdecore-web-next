@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function PaketPage() {
   return (
-    <section className="page-bg container-section py-10 md:py-12">
+    <section className="container-section py-10 md:py-12">
       <div className="mb-8">
         <p className="section-kicker mb-2">Layanan Bundel</p>
         <h1 className="section-title text-4xl">Paket Dekorasi FazDecore</h1>

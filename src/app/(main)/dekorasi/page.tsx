@@ -26,7 +26,7 @@ export default async function Dekorasi() {
   const listKategori = await KategoriService.getAllKategori();
 
   return (
-    <section className="page-bg container-section py-10 md:py-12">
+    <section className="container-section py-10 md:py-12">
       <div className="mb-8">
         <p className="section-kicker mb-2">Katalog FazDecore</p>
         <h1 className="section-title text-4xl">Temukan Dekorasi Sesuai Budget dan Konsep</h1>

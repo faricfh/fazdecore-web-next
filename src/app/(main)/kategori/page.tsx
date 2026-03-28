@@ -23,7 +23,7 @@ export default async function Kategori() {
   const listKategori = await KategoriService.getAllKategori();
 
   return (
-    <section className="page-bg container-section py-10 md:py-12">
+    <section className="container-section py-10 md:py-12">
       <div className="mb-8">
         <p className="section-kicker mb-2">Jelajahi Tema</p>
         <h1 className="section-title text-4xl">Kategori Dekorasi yang Tersedia</h1>

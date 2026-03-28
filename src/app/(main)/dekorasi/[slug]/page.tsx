@@ -86,7 +86,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
         }
       />
 
-      <section className="page-bg container-section py-10 pb-28 md:py-12 md:pb-12">
+      <section className="container-section py-10 pb-28 md:py-12 md:pb-12">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="overflow-hidden rounded-3xl border border-[#e8ddcc] bg-white p-3 shadow-[0_18px_34px_-26px_rgb(80_56_26_/_0.8)]">
             <Image
