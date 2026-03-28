@@ -73,9 +73,9 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           id="mobile-menu"
-          className="fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto"
+          className="mobile-overlay fixed inset-0 z-[100] flex h-dvh w-screen flex-col overflow-y-auto"
         >
-          <div className="container-section flex items-center justify-between py-3">
+          <div className="container-section flex items-center justify-between border-b border-[#e8dfd1] py-3">
             <Link href="/" className="flex items-center gap-3" onClick={closeMenu}>
               <Image height={38} width={38} src="/images/logo/logo.png" alt="Logo Fazdecore" />
               <span className="text-lg font-semibold tracking-[0.03em] text-[#3d2f1d]">FazDecore</span>
@@ -94,8 +94,11 @@ export default function Header() {
               </svg>
             </button>
           </div>
-          <div className="flex flex-1 items-center justify-center px-6">
+          <div className="flex flex-1 items-center justify-center px-8">
             <NavLinks variant="overlay" onNavigate={closeMenu} />
+          </div>
+          <div className="border-t border-[#e8dfd1] px-6 pb-10 pt-5">
+            <HubungiButton className="btn-gold w-full py-3 text-base">Hubungi Kami</HubungiButton>
           </div>
         </div>
       )}

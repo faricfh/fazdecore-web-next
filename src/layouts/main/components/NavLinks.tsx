@@ -47,18 +47,21 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
 
   if (variant === "overlay") {
     return (
-      <ul className="flex flex-col items-center gap-4 text-base font-medium">
+      <ul className="flex w-full max-w-xs flex-col items-stretch gap-1">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
               onClick={onNavigate}
-              className={`block rounded-full px-6 py-3 transition ${
+              className={`relative flex items-center justify-center rounded-2xl px-8 py-4 text-lg tracking-wide transition-all duration-200 ${
                 pathname === link.href
-                  ? "bg-[#f2e8d8] text-[#634828]"
-                  : "text-[#8b7352] hover:bg-[#f8f0e2] hover:text-[#503a22]"
+                  ? "bg-[#f2e8d8] font-semibold text-[#5a3e20]"
+                  : "font-medium text-[#8b7352] hover:bg-[#f8f0e2] hover:text-[#503a22]"
               }`}
             >
+              {pathname === link.href && (
+                <span className="absolute left-5 h-1.5 w-1.5 rounded-full bg-[#c5a46d]" />
+              )}
               {link.label}
             </Link>
           </li>

@@ -236,6 +236,11 @@ textarea:focus-visible {
   background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-main) 100%);
 }
 
+/* ─── Mobile menu overlay ────────────────────────────────────────────────── */
+.mobile-overlay {
+  background-color: var(--bg-main);
+}
+
 /* ─── Header ──────────────────────────────────────────────────────────────── */
 .header-default {
   background-color: color-mix(in srgb, var(--bg-main) 80%, transparent);
