@@ -38,7 +38,17 @@ export default async function Footer() {
               </li>
               <li>
                 <Link href="/paket" className="transition hover:text-[#4d3922]">
-                  Paket Dekorasi
+                  Paket
+                </Link>
+              </li>
+              <li>
+                <Link href="/layanan" className="transition hover:text-[#4d3922]">
+                  Layanan
+                </Link>
+              </li>
+              <li>
+                <Link href="/testimoni" className="transition hover:text-[#4d3922]">
+                  Testimoni
                 </Link>
               </li>
             </ul>

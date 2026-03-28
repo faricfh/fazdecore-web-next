@@ -9,7 +9,7 @@ export default function CTASection() {
   return (
     <section className="container-section py-12 md:py-16">
       <div className="section-shell overflow-hidden p-6 text-center md:p-10">
-        <p className="section-kicker mb-2">Ready to Book</p>
+        <p className="section-kicker mb-2">Mulai Sekarang</p>
         <h2 className="section-title text-3xl md:text-4xl">Siap Wujudkan Dekorasi Acara Anda?</h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#776b5b] md:text-base">
