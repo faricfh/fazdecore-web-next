@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import SwiperProduk from "@/features/main/home/widgets/SwiperProduk";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
+import ViewTracker from "@/features/main/dekorasi/components/ViewTracker";
 import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 import { ABSOLUTE_URL } from "@/constants/site";
@@ -61,10 +62,9 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
     harga_max: produk.harga! * 1.5,
   });
 
-  await ProdukService.updateJumlahLihat(produk.id!);
-
   return (
     <>
+      <ViewTracker produkId={produk.id!} />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: ABSOLUTE_URL("/") },
