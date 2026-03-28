@@ -23,7 +23,7 @@ export default async function HeroSection() {
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
-            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Survey Lokasi</span>
+            <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Survei Lokasi</span>
             <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Konsultasi Gratis</span>
             <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1">Custom Sesuai Budget</span>
           </div>

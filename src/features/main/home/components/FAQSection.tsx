@@ -1,32 +1,9 @@
-export const FAQS = [
-  {
-    question: "Apakah Fazdecore menyediakan jasa layanan dekorasi murah Bandung?",
-    answer:
-      "Ya. Fazdecore fokus pada jasa layanan dekorasi murah Bandung untuk akad nikah, ulang tahun, khitanan, launching brand, dan acara keluarga. Kami menyesuaikan paket dekorasi dengan tema dan anggaran Anda tanpa mengurangi kualitas hasil akhir.",
-  },
-  {
-    question: "Apa saja layanan dekorasi yang tersedia di Bandung?",
-    answer:
-      "Fazdecore menyediakan dekorasi akad nikah, lamaran, ulang tahun, khitanan, aqiqah, dekorasi rumah, hingga styling panggung dan photobooth di wilayah Bandung dan sekitarnya.",
-  },
-  {
-    question: "Apakah ada paket dekorasi murah untuk acara keluarga?",
-    answer:
-      "Kami memiliki paket dekorasi murah Bandung yang fleksibel untuk acara keluarga. Tim kami membantu menyesuaikan konsep dan dekorasi agar tetap elegan tanpa melebihi budget.",
-  },
-  {
-    question: "Bisakah survey lokasi dilakukan sebelum menentukan dekorasi?",
-    answer:
-      "Ya, kami siap melakukan survey lokasi di Bandung untuk memastikan dekorasi sesuai kebutuhan acara serta menyesuaikan ukuran venue dan alur tamu.",
-  },
-  {
-    question: "Bagaimana cara memesan layanan dekorasi Fazdecore?",
-    answer:
-      "Anda dapat menghubungi tim Fazdecore melalui WhatsApp atau formulir kontak. Kami akan menjadwalkan konsultasi, memberikan rekomendasi dekorasi Bandung terbaik, dan menyiapkan penawaran resmi.",
-  },
-];
+import Link from "next/link";
+import { FAQS, FAQ_HOME_COUNT } from "@/features/main/faq/data";
 
 export default function FAQSection() {
+  const visibleFaqs = FAQS.slice(0, FAQ_HOME_COUNT);
+
   return (
     <section className="container-section py-12 md:py-16">
       <div className="section-shell grid gap-8 p-6 md:grid-cols-[0.95fr_1.3fr] md:p-8 lg:p-10">
@@ -37,10 +14,31 @@ export default function FAQSection() {
             Ringkasan cepat terkait layanan, paket, dan proses kerja FazDecore agar Anda bisa mengambil keputusan lebih
             mudah.
           </p>
+          <Link
+            href="/faq"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#c5a46d] underline-offset-4 hover:underline"
+          >
+            Lihat semua pertanyaan
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </Link>
         </div>
 
         <div className="space-y-4">
-          {FAQS.map((faq, index) => (
+          {visibleFaqs.map((faq, index) => (
             <div
               key={faq.question}
               className="rounded-2xl border border-[#e7dccb] bg-[#fffdfa] p-5"
@@ -51,6 +49,19 @@ export default function FAQSection() {
               <p className="mt-2 text-sm leading-relaxed text-[#776b5d] md:text-base">{faq.answer}</p>
             </div>
           ))}
+
+          <div
+            className="rounded-2xl border border-dashed border-[#e7dccb] bg-[#fdf8f2] p-5 text-center"
+            data-aos="fade-up"
+            data-aos-delay={FAQ_HOME_COUNT * 90}
+          >
+            <p className="text-sm text-[#776b5d]">
+              Masih ada pertanyaan lain?{" "}
+              <Link href="/faq" className="font-medium text-[#c5a46d] underline-offset-4 hover:underline">
+                Baca halaman FAQ lengkap
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </section>

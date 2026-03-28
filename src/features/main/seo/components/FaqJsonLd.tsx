@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { FAQS } from "@/features/main/home/components/FAQSection";
+import { FAQS } from "@/features/main/faq/data";
 
 export default function FaqJsonLd() {
   const json = {
