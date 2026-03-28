@@ -23,7 +23,7 @@ export function useUpsertTestimoni<TFieldValues extends FieldValues>(
       return await TestimoniService.save(formData);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/"]);
+      revalidatePublicPaths(["/", "/testimoni"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Testimoni berhasil disimpan");
       opts?.onSuccess?.();

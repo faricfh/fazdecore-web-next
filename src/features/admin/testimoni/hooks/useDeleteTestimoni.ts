@@ -9,7 +9,7 @@ export default function useDeleteTestimoni(onDeleted?: () => void) {
   return useMutation({
     mutationFn: (id: number) => TestimoniService.delete(id),
     onSuccess: () => {
-      revalidatePublicPaths(["/"]);
+      revalidatePublicPaths(["/", "/testimoni"]);
       setFlash("success", "Berhasil", "Testimoni berhasil dihapus");
       onDeleted?.();
     },
