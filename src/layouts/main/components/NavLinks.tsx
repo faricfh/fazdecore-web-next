@@ -16,6 +16,7 @@ export default function NavLinks({ variant = "default", onNavigate }: NavLinksPr
     { href: "/dekorasi", label: "Dekorasi" },
     { href: "/kategori", label: "Kategori" },
     { href: "/paket", label: "Paket" },
+    { href: "/layanan", label: "Layanan" },
     { href: "/testimoni", label: "Testimoni" },
   ];
 

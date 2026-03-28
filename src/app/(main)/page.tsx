@@ -5,7 +5,6 @@ import HeroSection from "@/features/main/home/components/HeroSection";
 import JadwalSection from "@/features/main/home/components/JadwalSection";
 import KategoriSection from "@/features/main/home/components/KategoriSection";
 import PaketSection from "@/features/main/home/components/PaketSection";
-import SeoContentSection from "@/features/main/home/components/SeoContentSection";
 import SliderProdukPopuler from "@/features/main/home/components/SliderProdukPopuler";
 import SliderProdukTerbaru from "@/features/main/home/components/SliderProdukTerbaru";
 import TestimoniSection from "@/features/main/home/components/TestimoniSection";
@@ -92,7 +91,6 @@ export default function Home() {
       </div>
 
       <div className="home-bg-closing">
-        <SeoContentSection />
         <CTASection />
       </div>
     </>
