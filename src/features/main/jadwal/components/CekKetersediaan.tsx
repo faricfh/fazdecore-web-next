@@ -13,19 +13,19 @@ type ResultState =
 const STATUS_INFO: Record<JadwalStatus, { label: string; desc: string; bg: string; icon: string }> = {
   tersedia: {
     label: "Tersedia",
-    desc: "Tanggal ini tercatat tersedia.",
+    desc: "Tanggal ini tersedia. Segera hubungi kami untuk konsultasi dan booking.",
     bg: "bg-green-50 border-green-200 text-green-800",
     icon: "✓",
   },
   terpesan: {
     label: "Terpesan",
-    desc: "Maaf, tanggal ini sudah terpesan. Silakan pilih tanggal lain.",
+    desc: "Tanggal ini sudah dipesan. Silakan pilih tanggal lain atau hubungi kami untuk informasi lebih lanjut.",
     bg: "bg-yellow-50 border-yellow-200 text-yellow-800",
     icon: "⚠",
   },
   blokir: {
     label: "Tidak Tersedia",
-    desc: "Tanggal ini tidak tersedia. Silakan pilih tanggal lain.",
+    desc: "Tanggal ini tidak bisa dipilih. Silakan pilih tanggal lain.",
     bg: "bg-red-50 border-red-200 text-red-800",
     icon: "✕",
   },
@@ -80,7 +80,7 @@ export default function CekKetersediaan() {
           Cek Tanggal Acara Anda
         </h2>
         <p className="mb-6 text-center text-sm text-[#786b5b] md:text-base">
-          Pastikan tanggal acara Anda tersedia sebelum melakukan pemesanan.
+          Masukkan tanggal acara Anda untuk mengecek ketersediaan jadwal dekorasi.
         </p>
 
         <form onSubmit={handleCek} className="flex flex-col gap-3 sm:flex-row">
@@ -126,7 +126,7 @@ export default function CekKetersediaan() {
                 {tanggal ? formatTanggal(tanggal) : "Tanggal ini"} tersedia!
               </p>
               <p className="mt-0.5 text-sm text-green-700">
-                Tanggal tersebut masih bebas. Segera hubungi kami untuk booking.
+                Tanggal tersebut masih tersedia. Segera hubungi kami untuk konsultasi dan booking.
               </p>
             </div>
           </div>
