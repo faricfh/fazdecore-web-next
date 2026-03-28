@@ -1,7 +1,6 @@
 import TestimoniGrid from "@/features/main/testimoni/components/TestimoniGrid";
 import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Testimoni Klien — FazDecore",
@@ -28,9 +27,7 @@ export default function TestimoniPage() {
         </p>
       </div>
 
-      <Suspense fallback={<p className="text-[#776b5a]">Memuat testimoni...</p>}>
-        <TestimoniGrid />
-      </Suspense>
+      <TestimoniGrid />
     </section>
   );
 }
