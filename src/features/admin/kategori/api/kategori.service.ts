@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class KategoriService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListKategori(
     filter: KategoriFilter
   ): Promise<ApiResponse<Kategori[]>> {
@@ -57,16 +49,14 @@ export default class KategoriService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     if (id) {
       body.append('_method', 'PUT');
     }
 
     const { data } = await apiClient.post<Kategori>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     return data;
@@ -74,11 +64,9 @@ export default class KategoriService {
 
   static async delete(id: number): Promise<Kategori> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/kategori/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Kategori>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

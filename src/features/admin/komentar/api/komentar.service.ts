@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class KomentarService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getList(filter: KomentarFilter): Promise<ApiResponse<Komentar[]>> {
     const params = new URLSearchParams();
     if (filter.page != null) params.append("page", String(filter.page));
@@ -24,15 +16,15 @@ export default class KomentarService {
     if (filter.sort) params.append("sort", filter.sort);
 
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar${params.toString() ? `?${params.toString()}` : ""}`;
-    await this.ensureToken();
-    return apiClient.get<Komentar[]>(url, { headers: { Authorization: `Bearer ${this.token}` } });
+    const token = await TokenService.getToken();
+    return apiClient.get<Komentar[]>(url, { headers: { Authorization: `Bearer ${token}` } });
   }
 
   static async getDetail(id: number): Promise<Komentar | null> {
     try {
       const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}`;
-      await this.ensureToken();
-      const { data } = await apiClient.get<Komentar>(url, { headers: { Authorization: `Bearer ${this.token}` } });
+      const token = await TokenService.getToken();
+      const { data } = await apiClient.get<Komentar>(url, { headers: { Authorization: `Bearer ${token}` } });
       return data;
     } catch (e) {
       const error = e as AxiosError;
@@ -44,16 +36,16 @@ export default class KomentarService {
   static async save(body: FormData): Promise<Komentar> {
     const id = body.get("id");
     const url = id ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}` : `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     if (id) body.append("_method", "PUT");
-    const { data } = await apiClient.post<Komentar>(url, body, { headers: { Authorization: `Bearer ${this.token}` } });
+    const { data } = await apiClient.post<Komentar>(url, body, { headers: { Authorization: `Bearer ${token}` } });
     return data;
   }
 
   static async delete(id: number): Promise<Komentar> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/komentar/${id}`;
-    await this.ensureToken();
-    const { data } = await apiClient.delete<Komentar>(url, { headers: { Authorization: `Bearer ${this.token}` } });
+    const token = await TokenService.getToken();
+    const { data } = await apiClient.delete<Komentar>(url, { headers: { Authorization: `Bearer ${token}` } });
     return data;
   }
 }

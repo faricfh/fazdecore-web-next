@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class ProdukService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListProduk(
     filter: ProdukFilter
   ): Promise<ApiResponse<Produk[]>> {
@@ -73,16 +65,14 @@ export default class ProdukService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     if (id) {
       body.append('_method', 'PUT');
     }
 
     const { data } = await apiClient.post<Produk>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     return data;
@@ -96,11 +86,9 @@ export default class ProdukService {
 
   static async delete(id: number): Promise<Produk> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/produk/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Produk>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

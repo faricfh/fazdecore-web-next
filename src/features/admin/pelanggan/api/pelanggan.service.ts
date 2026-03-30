@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class PelangganService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getList(filter: PelangganFilter): Promise<ApiResponse<Pelanggan[]>> {
     const queryParams = new URLSearchParams();
 
@@ -27,18 +19,18 @@ export default class PelangganService {
     const queryString = queryParams.toString();
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan${queryString ? `?${queryString}` : ""}`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     return apiClient.get<Pelanggan[]>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
   }
 
   static async getDetail(id: number): Promise<Pelanggan | null> {
     try {
       const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`;
-      await this.ensureToken();
+      const token = await TokenService.getToken();
       const { data } = await apiClient.get<Pelanggan>(url, {
-        headers: { Authorization: `Bearer ${this.token}` },
+        headers: { Authorization: `Bearer ${token}` },
       });
       return data;
     } catch (e) {
@@ -50,9 +42,9 @@ export default class PelangganService {
 
   static async getAll(): Promise<Pelanggan[]> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan?all=true`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.get<Pelanggan[]>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
@@ -63,14 +55,14 @@ export default class PelangganService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     if (id) {
       body.append("_method", "PUT");
     }
 
     const { data } = await apiClient.post<Pelanggan>(url, body, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     return data;
@@ -78,9 +70,9 @@ export default class PelangganService {
 
   static async delete(id: number): Promise<Pelanggan> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/pelanggan/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Pelanggan>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

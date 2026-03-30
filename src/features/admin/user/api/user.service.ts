@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class UserService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListUser(filter: UserFilter): Promise<ApiResponse<User[]>> {
     const queryParams = new URLSearchParams();
 
@@ -32,21 +24,17 @@ export default class UserService {
       queryString ? `?${queryString}` : ""
     }`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     return apiClient.get<User[]>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
   }
 
   static async getAllUser(): Promise<User[]> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user?all=true`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.get<User[]>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
@@ -54,11 +42,9 @@ export default class UserService {
   static async getDetailUser(id: number): Promise<User | null> {
     try {
       const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`;
-      await this.ensureToken();
+      const token = await TokenService.getToken();
       const { data } = await apiClient.get<User>(url, {
-        headers: {
-          Authorization: `Bearer ${this.token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
       return data;
     } catch (e) {
@@ -74,16 +60,14 @@ export default class UserService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/user`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     if (id) {
       body.append('_method', 'PUT');
     }
 
     const { data } = await apiClient.post<User>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     return data;
@@ -92,22 +76,18 @@ export default class UserService {
   static async resetPassword(body: FormData): Promise<User> {
     const id = body.get("id");
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}/password`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.post<User>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
 
   static async delete(id: number): Promise<User> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<User>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

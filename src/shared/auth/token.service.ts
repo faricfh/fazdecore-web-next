@@ -19,15 +19,15 @@ export class TokenService {
   }
 
   static async getToken(): Promise<string> {
-    if (tokenCache) return tokenCache;
-
     if (this.isServer()) {
+      // Jangan cache di server-side: setiap request punya cookie berbeda
       const cookieStore = await this.getServerCookies();
-      tokenCache = cookieStore.get("token")?.value || "";
-    } else {
-      tokenCache = this.getClientToken();
+      return cookieStore.get("token")?.value || "";
     }
 
+    if (!tokenCache) {
+      tokenCache = this.getClientToken();
+    }
     return tokenCache;
   }
 

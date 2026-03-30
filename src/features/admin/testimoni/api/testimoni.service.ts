@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class TestimoniService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListTestimoni(filter: TestimoniFilter): Promise<ApiResponse<Testimoni[]>> {
     const queryParams = new URLSearchParams();
     if (filter.page != null) queryParams.append("page", String(filter.page));
@@ -47,20 +39,20 @@ export default class TestimoniService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/testimoni/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/testimoni`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     if (id) body.append("_method", "PUT");
 
     const { data } = await apiClient.post<Testimoni>(url, body, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
 
   static async delete(id: number): Promise<Testimoni> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/testimoni/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Testimoni>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

@@ -6,14 +6,6 @@ import { TokenService } from "@shared/auth/token.service";
 import { StatusCode } from "@/constants/statusCodes";
 
 export default class PaketService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListPaket(filter: PaketFilter): Promise<ApiResponse<Paket[]>> {
     const queryParams = new URLSearchParams();
     if (filter.page != null) queryParams.append("page", String(filter.page));
@@ -52,20 +44,20 @@ export default class PaketService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     if (id) body.append("_method", "PUT");
 
     const { data } = await apiClient.post<Paket>(url, body, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
 
   static async delete(id: number): Promise<Paket> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Paket>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
@@ -83,14 +75,14 @@ export default class PaketService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     const { data } = id
       ? await apiClient.put<PaketItem>(url, body, {
-          headers: { Authorization: `Bearer ${this.token}` },
+          headers: { Authorization: `Bearer ${token}` },
         })
       : await apiClient.post<PaketItem>(url, body, {
-          headers: { Authorization: `Bearer ${this.token}` },
+          headers: { Authorization: `Bearer ${token}` },
         });
 
     return data;
@@ -98,9 +90,9 @@ export default class PaketService {
 
   static async deleteItem(id: number): Promise<PaketItem> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket-item/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<PaketItem>(url, {
-      headers: { Authorization: `Bearer ${this.token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }

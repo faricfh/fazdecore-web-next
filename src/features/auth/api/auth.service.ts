@@ -3,14 +3,6 @@ import { AuthLogin, AuthLogout } from "@/types/auth";
 import { TokenService } from "@shared/auth/token.service";
 
 export default class AuthService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async login(body: FormData): Promise<AuthLogin> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/login`;
 
@@ -32,10 +24,10 @@ export default class AuthService {
 
   static async logout() {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/logout`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const data: AuthLogout = await apiClient.post(url, null, {
       headers: {
-        Authorization: `Bearer ${this.token}`,
+        Authorization: `Bearer ${token}`,
       },
     });
 

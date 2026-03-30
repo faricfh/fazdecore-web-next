@@ -4,14 +4,6 @@ import { Galeri, GaleriFilter } from "@/types/galeri";
 import { TokenService } from "@shared/auth/token.service";
 
 export default class GaleriService {
-  static token: string = "";
-
-  static async ensureToken() {
-    if (!this.token) {
-      this.token = await TokenService.getToken();
-    }
-  }
-
   static async getListGaleri(
     filter?: GaleriFilter
   ): Promise<ApiResponse<Galeri[]>> {
@@ -47,16 +39,14 @@ export default class GaleriService {
       ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri/${id}`
       : `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri`;
 
-    await this.ensureToken();
+    const token = await TokenService.getToken();
 
     if (id) {
       body.append('_method', 'PUT');
     }
 
     const { data } = await apiClient.post<Galeri>(url, body, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     return data;
@@ -64,11 +54,9 @@ export default class GaleriService {
 
   static async delete(id: number): Promise<Galeri> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/galeri/${id}`;
-    await this.ensureToken();
+    const token = await TokenService.getToken();
     const { data } = await apiClient.delete<Galeri>(url, {
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return data;
   }
