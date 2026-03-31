@@ -19,7 +19,6 @@ type PaketFormValues = {
   root?: string;
   id?: number | null;
   nama: string;
-  slug?: string | null;
   deskripsi?: string | null;
   harga_min?: string | null;
   harga_max?: string | null;
@@ -42,7 +41,6 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
       root: "",
       id: paket?.id ?? null,
       nama: paket?.nama ?? "",
-      slug: paket?.slug ?? "",
       deskripsi: paket?.deskripsi ?? "",
       harga_min: paket?.harga_min != null ? String(paket.harga_min) : "",
       harga_max: paket?.harga_max != null ? String(paket.harga_max) : "",
@@ -73,7 +71,6 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
     const formData = new FormData();
     if (values.id != null) formData.append("id", String(values.id));
     formData.append("nama", values.nama);
-    if (values.slug) formData.append("slug", values.slug);
     if (values.deskripsi) formData.append("deskripsi", values.deskripsi);
     if (values.harga_min) formData.append("harga_min", values.harga_min);
     if (values.harga_max) formData.append("harga_max", values.harga_max);
@@ -106,35 +103,19 @@ export default function PaketForm({ paket, redirectPath = DEFAULT_REDIRECT, onCa
           />
         ) : null}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormField
-            control={form.control}
-            name="nama"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Nama <span className="text-destructive">*</span></FormLabel>
-                <FormControl>
-                  <Input {...field} placeholder="Masukkan nama paket" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="slug"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Slug <span className="text-muted-foreground text-xs">(opsional, auto-generate)</span></FormLabel>
-                <FormControl>
-                  <Input {...field} value={field.value ?? ""} placeholder="paket-basic" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
+        <FormField
+          control={form.control}
+          name="nama"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Nama <span className="text-destructive">*</span></FormLabel>
+              <FormControl>
+                <Input {...field} placeholder="Masukkan nama paket" />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
         <FormField
           control={form.control}
