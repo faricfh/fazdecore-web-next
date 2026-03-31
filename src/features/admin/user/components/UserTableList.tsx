@@ -22,7 +22,10 @@ export default function UserTableList({ data, page, perPage, total }: Props) {
       key: "id_user_role",
       header: "Role",
       className: "w-[150px]",
-      render: (u) => (u.id_user_role === "1" ? "Admin" : u.id_user_role ?? "-"),
+      render: (u) => {
+        const roles: Record<string, string> = { "1": "Admin", "2": "Customer" };
+        return roles[u.id_user_role ?? ""] ?? "-";
+      },
     },
     {
       key: "aksi",
