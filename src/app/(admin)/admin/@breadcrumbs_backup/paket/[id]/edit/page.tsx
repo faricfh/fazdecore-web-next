@@ -1,13 +1,14 @@
 import React from "react";
+import Link from "next/link";
+
 import {
   Breadcrumb,
   BreadcrumbItem,
-  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbLink,
   BreadcrumbSeparator,
 } from "@/components/ui/Breadcrumb";
-import Link from "next/link";
 
 export default function Page() {
   return (
@@ -21,12 +22,12 @@ export default function Page() {
         <BreadcrumbSeparator className="hidden md:block" />
         <BreadcrumbItem className="hidden md:block">
           <BreadcrumbLink asChild>
-            <Link href="/admin/kategori">Kategori</Link>
+            <Link href="/admin/paket">Paket Dekorasi</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator className="hidden md:block" />
         <BreadcrumbItem className="hidden md:block">
-          <BreadcrumbPage>Detail</BreadcrumbPage>
+          <BreadcrumbPage>Ubah</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

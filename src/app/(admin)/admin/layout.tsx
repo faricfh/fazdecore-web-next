@@ -21,13 +21,11 @@ export const metadata: Metadata = {
 
 export default function Layout({
   children,
-  breadcrumbs,
 }: {
   children: React.ReactNode;
-  breadcrumbs: React.ReactNode;
 }) {
   return (
-    <AdminLayout breadcrumbs={breadcrumbs}>
+    <AdminLayout>
       <NextTopLoader showSpinner={false} color='var(--primary)' />
       {children}
     </AdminLayout>

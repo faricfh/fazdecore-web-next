@@ -61,11 +61,11 @@ const moduleGroups = [
         url: ROUTES.ADMIN.KATEGORI,
         icon: Tags,
       },
-      {
-        name: "Tag",
-        url: ROUTES.ADMIN.TAG,
-        icon: Tags,
-      },
+      // {
+      //   name: "Tag",
+      //   url: ROUTES.ADMIN.TAG,
+      //   icon: Tags,
+      // },
       {
         name: "Galeri",
         url: ROUTES.ADMIN.GALERI,

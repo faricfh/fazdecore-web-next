@@ -1,5 +1,6 @@
 import React from "react"
 import { AppSidebar } from "@/layouts/admin/components/AppSidebar"
+import AdminBreadcrumbs from "@/layouts/admin/components/AdminBreadcrumbs"
 import { Separator } from "@/components/ui/Separator"
 import {
   SidebarInset,
@@ -9,10 +10,8 @@ import {
 
 export default function AdminLayout({
   children,
-  breadcrumbs,
 }: {
   children: React.ReactNode;
-  breadcrumbs?: React.ReactNode;
 }) {
   return (
     <SidebarProvider>
@@ -25,7 +24,7 @@ export default function AdminLayout({
               orientation="vertical"
               className="mr-2 data-[orientation=vertical]:h-4"
             />
-            {breadcrumbs}
+            <AdminBreadcrumbs />
           </div>
         </header>
         {children}
