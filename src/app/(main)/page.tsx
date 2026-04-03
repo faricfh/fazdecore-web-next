@@ -83,10 +83,9 @@ export default function Home() {
 
       <div className="home-bg-trust">
         <GaleriSection />
-        <TestimoniSection />
-        
       </div>
 
+      <TestimoniSection />
       <JadwalSection />
       <FAQSection />
       <CTASection
