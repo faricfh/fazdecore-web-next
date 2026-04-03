@@ -1,34 +1,43 @@
-import Link from "next/link";
-import KategoriService from "@features/admin/kategori/api/kategori.service";
-import KategoriItem from "../../kategori/components/KategoriItem";
+import Link from 'next/link'
+import { SectionTag } from '@/components/public-ui/SectionTag'
+import KategoriService from '@/features/admin/kategori/api/kategori.service';
 
 export default async function KategoriSection() {
   const { data: listKategori } = await KategoriService.getListKategori({
-    perPage: 4,
+    perPage: 7,
   });
 
   return (
-    <section className="container-section py-10 md:py-12">
-      <div className="mb-8 flex items-end justify-between gap-4">
+    <section className="fd-section">
+      <div className="fd-section__header">
         <div>
-          <p className="section-kicker mb-2">Kategori Acara</p>
-          <h2 className="section-title text-3xl md:text-4xl">Pilih Tema Dekorasi Sesuai Kebutuhan</h2>
+          <SectionTag>Kategori</SectionTag>
+          <h2 className="heading-display" style={{ fontSize: '2.25rem' }}>
+            Pilih Tema <em>Sesuai</em> Acara
+          </h2>
         </div>
-        <Link href="/kategori" className="btn-outline px-4 py-2 text-xs sm:text-sm">
-          Lihat Semua
+        <Link href="/kategori" className="fd-section__link">
+          Lihat Semua →
         </Link>
       </div>
 
-      <p className="mb-7 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
-        Mulai dari akad, tunangan, ulang tahun, hingga event perusahaan. Semua kategori disusun agar Anda lebih cepat
-        menemukan konsep yang paling cocok.
-      </p>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {listKategori?.map((kategori, index) => (
-          <KategoriItem key={index} kategori={kategori} />
+      <div className="fd-kategori-grid">
+        {listKategori?.map((kategori) => (
+          <Link
+            key={kategori.id}
+            href={`/dekorasi?kategori=${kategori.slug}`}
+            className="fd-kategori-card"
+          >
+            <div className="fd-kategori-card__img fd-img-placeholder">
+              <span className="fd-img-placeholder__icon">💐</span>
+            </div>
+            <div className="fd-kategori-card__overlay">
+              <p className="fd-kategori-card__name">{kategori.nama}</p>
+              <p className="fd-kategori-card__sub">{kategori.jumlah_produk} desain tersedia</p>
+            </div>
+          </Link>
         ))}
       </div>
     </section>
-  );
+  )
 }

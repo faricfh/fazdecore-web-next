@@ -69,9 +69,9 @@ export default function Home() {
 
       <HeroSection />
       <StripSection />
+      <KategoriSection />
 
       <div className="home-bg-katalog">
-        <KategoriSection />
         <SliderProdukPopuler />
         <SliderProdukTerbaru />
       </div>
