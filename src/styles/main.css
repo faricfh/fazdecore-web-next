@@ -569,6 +569,7 @@
   }
 
   .fd-kategori-card__img {
+    position: relative;
     aspect-ratio: 3/4;
     background: linear-gradient(
       160deg,

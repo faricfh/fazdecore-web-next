@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { SectionTag } from '@/components/public-ui/SectionTag'
 import KategoriService from '@/features/admin/kategori/api/kategori.service';
 
@@ -22,14 +23,21 @@ export default async function KategoriSection() {
       </div>
 
       <div className="fd-kategori-grid">
-        {listKategori?.map((kategori) => (
+        {listKategori?.map((kategori, index) => (
           <Link
             key={kategori.id}
             href={`/dekorasi?kategori=${kategori.slug}`}
             className="fd-kategori-card"
           >
-            <div className="fd-kategori-card__img fd-img-placeholder">
-              <span className="fd-img-placeholder__icon">💐</span>
+            <div className="fd-kategori-card__img">
+              <Image
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                src={kategori.url_gambar!}
+                alt={kategori.nama!}
+                className="object-cover"
+                priority={index === 0}
+              />
             </div>
             <div className="fd-kategori-card__overlay">
               <p className="fd-kategori-card__name">{kategori.nama}</p>
