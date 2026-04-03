@@ -3,9 +3,6 @@ import FAQSection from "@/features/main/home/components/FAQSection";
 import GaleriSection from "@/features/main/home/components/GaleriSection";
 import HeroSection from "@/features/main/home/components/HeroSection";
 import KategoriSection from "@/features/main/home/components/KategoriSection";
-import PaketSection from "@/features/main/home/components/PaketSection";
-import SliderProdukPopuler from "@/features/main/home/components/SliderProdukPopuler";
-import SliderProdukTerbaru from "@/features/main/home/components/SliderProdukTerbaru";
 import TestimoniSection from "@/features/main/home/components/TestimoniSection";
 import FaqJsonLd from "@/features/main/seo/components/FaqJsonLd";
 import ProfessionalServiceJsonLd from "@/features/main/seo/components/ProfessionalServiceJsonLd";
@@ -15,6 +12,8 @@ import { Metadata } from "next";
 import { SITE_LOGO } from "@/constants/site";
 import JadwalSection from "@/features/main/home/components/JadwalSection";
 import StripSection from "@/features/main/home/components/StripSection";
+import ProdukPopulerSection from "@/features/main/home/components/ProdukPopulerSection";
+import ProdukTerbaruSection from "@/features/main/home/components/ProdukTerbaruSection";
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =
@@ -70,16 +69,8 @@ export default function Home() {
       <HeroSection />
       <StripSection />
       <KategoriSection />
-
-      <div className="home-bg-katalog">
-        <SliderProdukPopuler />
-        <SliderProdukTerbaru />
-      </div>
-
-      {/* Paket Dekorasi */}
-      <div className="home-bg-paket">
-        <PaketSection />
-      </div>
+      <ProdukPopulerSection />
+      <ProdukTerbaruSection />
 
       <div className="home-bg-trust">
         <GaleriSection />
