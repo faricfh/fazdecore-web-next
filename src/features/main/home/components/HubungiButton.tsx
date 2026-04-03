@@ -1,13 +1,16 @@
 "use client";
 
-interface HubungiButtonProps {
-  className?: string;
+import type { ButtonHTMLAttributes } from "react";
+
+interface HubungiButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;
 }
 
 export default function HubungiButton({
   className,
   children = "Hubungi Kami",
+  ...props
 }: HubungiButtonProps) {
   const handleClick = () => {
     const input = document.getElementById("wa-link") as HTMLInputElement | null;
@@ -17,7 +20,7 @@ export default function HubungiButton({
   };
 
   return (
-    <button type="button" onClick={handleClick} className={className}>
+    <button onClick={handleClick} className={className} {...props}>
       {children}
     </button>
   );

@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Poppins } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import "./globals.css";
 import { QueryProvider } from "@/providers/queryProvider";
 import { SITE_URL } from "@/constants/site";
 import { Toaster } from "@/components/ui/Sonner";
 import { FlashToaster } from "@/components/FlashToaster";
 
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["600", "700"],
-  display: "swap",
-});
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-fd-sans',
+})
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-fd-serif',
+})
 
 const DEFAULT_TITLE = "Jasa Layanan Dekorasi Murah Bandung";
 const DEFAULT_DESCRIPTION =
@@ -107,8 +106,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className={`${playfairDisplay.variable} ${poppins.variable}`}>
+    <html lang="id" className={`${dmSans.variable} ${cormorant.variable}`}>
+      <body>
         <QueryProvider>
           {children}
           <FlashToaster />

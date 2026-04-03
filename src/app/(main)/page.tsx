@@ -82,17 +82,15 @@ export default function Home() {
       <div className="home-bg-trust">
         <GaleriSection />
         <TestimoniSection />
-        <FAQSection />
+        
       </div>
 
-      {/* Cek Ketersediaan Jadwal */}
-      <div className="home-bg-jadwal">
-        <JadwalSection />
-      </div>
-
-      <div className="home-bg-closing">
-        <CTASection />
-      </div>
+      <JadwalSection />
+      <FAQSection />
+      <CTASection
+        title="Siap Wujudkan Dekorasi Impian?"
+        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+      />
     </>
   );
 }
