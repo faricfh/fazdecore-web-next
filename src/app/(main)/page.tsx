@@ -2,7 +2,6 @@ import CTASection from "@/features/main/home/components/CTASection";
 import FAQSection from "@/features/main/home/components/FAQSection";
 import GaleriSection from "@/features/main/home/components/GaleriSection";
 import HeroSection from "@/features/main/home/components/HeroSection";
-import JadwalSection from "@/features/main/home/components/JadwalSection";
 import KategoriSection from "@/features/main/home/components/KategoriSection";
 import PaketSection from "@/features/main/home/components/PaketSection";
 import SliderProdukPopuler from "@/features/main/home/components/SliderProdukPopuler";
@@ -14,6 +13,7 @@ import WebSiteJsonLd from "@/features/main/seo/components/WebSiteJsonLd";
 import ServiceCatalogJsonLd from "@/features/main/seo/components/ServiceCatalogJsonLd";
 import { Metadata } from "next";
 import { SITE_LOGO } from "@/constants/site";
+import JadwalSection from "@/features/main/home/components/JadwalSection";
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =

@@ -825,9 +825,21 @@
     border-color: color-mix(in srgb, var(--color-fd-gold) 60%, transparent);
   }
 
+  .fd-cek-form__input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
   .fd-cek-form__select option {
     background: var(--color-fd-dark-2);
     color: var(--color-fd-cream);
+  }
+
+  .fd-cek-form__result-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .fd-cek-form__result {
@@ -838,6 +850,17 @@
     text-align: center;
     min-height: 20px;
     color: var(--color-fd-gold-70);
+  }
+
+  .fd-cek-form__result-catatan {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-fd-gold-70);
+  }
+
+  .fd-cek-form__result-catatan span {
+    font-weight: 600;
   }
 
   /* --- FAQ --- */

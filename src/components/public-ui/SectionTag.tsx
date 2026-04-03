@@ -7,7 +7,7 @@ interface SectionTagProps {
   centered?: boolean
 }
 
-export default function SectionTag({ children, light, className, centered }: SectionTagProps) {
+export function SectionTag({ children, light, className, centered }: SectionTagProps) {
   return (
     <div className={cn(
       'fd-section-tag',

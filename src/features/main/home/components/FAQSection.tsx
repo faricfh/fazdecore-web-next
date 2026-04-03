@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import SectionTag from '@/components/public-ui/SectionTag'
+import { SectionTag } from '@/components/public-ui/SectionTag'
 
 const faqItems = [
   {
