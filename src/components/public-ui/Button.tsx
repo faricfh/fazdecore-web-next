@@ -1,4 +1,5 @@
 import { type ButtonHTMLAttributes, forwardRef } from "react";
+import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "dark" | "gold" | "outline" | "nav";
@@ -6,6 +7,7 @@ type ButtonVariant = "dark" | "gold" | "outline" | "nav";
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   fullWidth?: boolean;
+  asChild?: boolean;
 }
 
 const variantClass: Record<ButtonVariant, string> = {
@@ -16,15 +18,22 @@ const variantClass: Record<ButtonVariant, string> = {
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ variant = "dark", fullWidth, className, children, ...props }, ref) => (
-    <button
-      ref={ref}
-      className={cn(variantClass[variant], fullWidth && "w-full", className)}
-      {...props}
-    >
-      {children}
-    </button>
-  ),
+  (
+    { variant = "dark", fullWidth, className, children, asChild = false, ...props },
+    ref
+  ) => {
+    const Comp = asChild ? Slot : "button";
+
+    return (
+      <Comp
+        ref={ref}
+        className={cn(variantClass[variant], fullWidth && "w-full", className)}
+        {...props}
+      >
+        {children}
+      </Comp>
+    );
+  }
 );
 
 Button.displayName = "Button";
