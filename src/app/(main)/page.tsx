@@ -14,6 +14,7 @@ import ServiceCatalogJsonLd from "@/features/main/seo/components/ServiceCatalogJ
 import { Metadata } from "next";
 import { SITE_LOGO } from "@/constants/site";
 import JadwalSection from "@/features/main/home/components/JadwalSection";
+import StripSection from "@/features/main/home/components/StripSection";
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =
@@ -67,6 +68,7 @@ export default function Home() {
       <FaqJsonLd />
 
       <HeroSection />
+      <StripSection />
 
       <div className="home-bg-katalog">
         <KategoriSection />
