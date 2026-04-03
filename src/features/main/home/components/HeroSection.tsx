@@ -2,8 +2,13 @@ import Image from 'next/image'
 import { Button } from '@/components/public-ui/Button'
 import HubungiButton from './HubungiButton'
 import Link from 'next/link'
+import { Pengaturan } from '@/types/pengaturan';
+import PengaturanService from '@/features/admin/pengaturan/api/pengaturan.service';
 
-export default function HeroSection() {
+export default async function HeroSection() {
+
+  const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
+
   return (
     <section className="fd-hero">
       <div className="fd-hero__left">
@@ -12,8 +17,8 @@ export default function HeroSection() {
           Wujudkan Momen <em>Tak Terlupakan</em>
         </h1>
         <p className="fd-hero__sub">
-          Dekorasi elegan untuk akad, ulang tahun, aqiqah, dan event spesial Anda.
-          Konsultasi gratis, custom sesuai budget.
+          {pengaturan?.hero_content ||
+            "Wujudkan acara yang berkelas dengan konsep dekorasi personal, tim profesional, dan hasil yang fotogenik untuk setiap momen penting Anda."}
         </p>
         <div className="flex gap-3">
           <Button asChild variant="dark">
