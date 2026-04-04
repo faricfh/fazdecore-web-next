@@ -1,9 +1,9 @@
+import { Suspense } from 'react'
 import ProdukService from '@/features/admin/produk/api/produk.service';
 import ProdukGrid from '../../produk/components/ProdukGrid'
+import { ProdukGridSkeleton } from '../../produk/components/ProdukGridSkeleton'
 
-
-export default async function ProdukTerbaruSection({ isLoading }: { isLoading?: boolean }) {
-
+async function ProdukTerbaruContent() {
   const { data: listProduk } = await ProdukService.getListProduk({
     perPage: 3,
   });
@@ -13,7 +13,15 @@ export default async function ProdukTerbaruSection({ isLoading }: { isLoading?: 
       tag="Baru"
       title={<>Pilihan Dekorasi <em>Terbaru</em></>}
       items={listProduk}
-      isLoading={isLoading}
+      tinted
     />
+  )
+}
+
+export default function ProdukTerbaruSection() {
+  return (
+    <Suspense fallback={<ProdukGridSkeleton tinted />}>
+      <ProdukTerbaruContent />
+    </Suspense>
   )
 }

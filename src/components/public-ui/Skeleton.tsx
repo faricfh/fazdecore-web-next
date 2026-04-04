@@ -14,17 +14,6 @@ export function Skeleton({ className, light }: SkeletonProps) {
   )
 }
 
-export function SkeletonProdukCard({ light }: { light?: boolean }) {
-  const S = (p: SkeletonProps) => <Skeleton light={light} {...p} />
-  return (
-    <div>
-      <S className="aspect-[4/3] rounded-[2px] mb-3" />
-      <S className="h-[18px] w-3/4 mb-2" />
-      <S className="h-[13px] w-2/5" />
-    </div>
-  )
-}
-
 export function SkeletonKatalogCard({ light }: { light?: boolean }) {
   const S = (p: SkeletonProps) => <Skeleton light={light} {...p} />
   return (

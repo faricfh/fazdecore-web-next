@@ -1,9 +1,9 @@
+import { Suspense } from 'react'
 import ProdukService from '@/features/admin/produk/api/produk.service';
 import ProdukGrid from '../../produk/components/ProdukGrid'
+import { ProdukGridSkeleton } from '../../produk/components/ProdukGridSkeleton'
 
-
-export default async function ProdukPopulerSection({ isLoading }: { isLoading?: boolean }) {
-
+async function ProdukPopulerContent() {
   const { data: listProduk } = await ProdukService.getListProduk({
     perPage: 3,
     sort: "-jumlah_lihat",
@@ -14,7 +14,14 @@ export default async function ProdukPopulerSection({ isLoading }: { isLoading?: 
       tag="Terpopuler"
       title={<>Favorit <em>Klien</em> Kami</>}
       items={listProduk}
-      isLoading={isLoading}
     />
+  )
+}
+
+export default function ProdukPopulerSection() {
+  return (
+    <Suspense fallback={<ProdukGridSkeleton />}>
+      <ProdukPopulerContent />
+    </Suspense>
   )
 }

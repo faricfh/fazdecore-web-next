@@ -1,5 +1,4 @@
 import { SectionTag } from "@/components/public-ui/SectionTag"
-import { SkeletonProdukCard } from "@/components/public-ui/Skeleton"
 import { Produk } from "@/types/produk"
 import Link from "next/link"
 import ProdukCard from "./ProdukCard"
@@ -11,11 +10,10 @@ interface ProdukGridProps {
   items: Produk[]
   linkHref?: string
   tinted?: boolean
-  isLoading?: boolean
 }
 
 export default function ProdukGrid({
-  title, tag, items, linkHref = '/dekorasi', tinted, isLoading,
+  title, tag, items, linkHref = '/dekorasi', tinted,
 }: ProdukGridProps) {
   return (
     <section className={cn('fd-section', tinted && 'fd-section--tinted')}>
@@ -32,10 +30,7 @@ export default function ProdukGrid({
       </div>
 
       <div className="fd-produk-grid">
-        {isLoading
-          ? Array(3).fill(0).map((_, i) => <SkeletonProdukCard key={i} light />)
-          : items.map(item => <ProdukCard key={item.id} item={item} />)
-        }
+        {items.map(item => <ProdukCard key={item.id} item={item} />)}
       </div>
     </section>
   )
