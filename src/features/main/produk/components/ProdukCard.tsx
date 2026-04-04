@@ -12,8 +12,8 @@ export default function ProdukCard({ item }: { item: Produk }) {
             src={item.url_gambar!}
             alt={item.nama ?? "Dekorasi"}
             fill
-            className="fd-produk-card__img-src"
-            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
           <span className="fd-img-placeholder__icon">💐</span>
