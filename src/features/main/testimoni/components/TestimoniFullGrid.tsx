@@ -27,15 +27,6 @@ export default function TestimoniFullGrid() {
   const listTestimoni = data?.data ?? [];
   const totalItems = data?.meta?.total ?? 0;
 
-  if (isError) {
-    return (
-      <ErrorState
-        message="Terjadi kesalahan saat memuat testimoni."
-        onRetry={() => window.location.reload()}
-      />
-    )
-  }
-
   if (isLoading) {
     return (
       <div className="fd-tp-grid">
@@ -43,6 +34,15 @@ export default function TestimoniFullGrid() {
           <TestimoniCardSkeleton key={i} />
         ))}
       </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        message="Terjadi kesalahan saat memuat testimoni."
+        onRetry={() => window.location.reload()}
+      />
     )
   }
 

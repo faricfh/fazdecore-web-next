@@ -2374,4 +2374,90 @@
     border-color: var(--color-fd-gold-12);
     cursor: not-allowed;
   }
+
+  /* --- GALERI FULL PAGE GRID --- */
+  .fd-galeri-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+
+  .fd-galeri-full-item {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: var(--radius-fd-sharp);
+    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    cursor: pointer;
+    min-width: 0;
+  }
+
+  .fd-galeri-full-item--wide {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+    min-width: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .fd-galeri-full-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fd-galeri-full-item--wide {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fd-galeri-full-grid {
+      grid-template-columns: 1fr;
+      gap: 0.375rem;
+    }
+    .fd-galeri-full-item--wide {
+      grid-column: span 1;
+      aspect-ratio: 4/3;
+    }
+  }
+
+  /* --- SKELETON GALERI FULL GRID --- */
+
+  .fd-skel-galeri-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+
+  .fd-skel-galeri-full-item {
+    border-radius: var(--radius-fd-sharp);
+    aspect-ratio: 4/3;
+    min-width: 0;
+  }
+
+  .fd-skel-galeri-full-item--wide {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+    min-width: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .fd-skel-galeri-full-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fd-skel-galeri-full-item--wide {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fd-skel-galeri-full-grid {
+      grid-template-columns: 1fr;
+    }
+    .fd-skel-galeri-full-item--wide {
+      grid-column: span 1;
+      aspect-ratio: 4/3;
+    }
+  }
 }
