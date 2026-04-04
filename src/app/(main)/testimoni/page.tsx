@@ -1,6 +1,9 @@
-import TestimoniGrid from "@/features/main/testimoni/components/TestimoniGrid";
 import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
+import PageHero from "@/features/main/shared/components/PageHero";
+import TestimoniStats from "@/features/main/testimoni/components/TestimoniStats";
+import TestimoniFullGrid from "@/features/main/testimoni/components/TestimoniFullGrid";
+import CTASection from "@/features/main/shared/components/CTASection";
 
 export const metadata: Metadata = {
   title: "Testimoni Klien — FazDecore",
@@ -18,16 +21,23 @@ export const metadata: Metadata = {
 
 export default function TestimoniPage() {
   return (
-    <section className="container-section py-10 md:py-12">
-      <div className="mb-8">
-        <p className="section-kicker mb-2">Ulasan Klien</p>
-        <h1 className="section-title text-4xl">Apa Kata Klien FazDecore</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
-          Review jujur dari semua klien yang sudah mempercayakan dekorasi acara spesial mereka kepada kami.
-        </p>
-      </div>
+    <>
+      <PageHero
+        tag="Ulasan Klien"
+        title={<>Apa Kata <em className="italic text-fd-gold">Klien</em> FazDecore</>}
+        subtitle="Review jujur dari semua klien yang sudah mempercayakan dekorasi acara spesial mereka kepada kami."
+      />
 
-      <TestimoniGrid />
-    </section>
+      <section className="px-10 py-16">
+        <TestimoniStats />
+        <TestimoniFullGrid />
+      </section>
+
+      <CTASection
+        title="Jadilah Bagian dari Cerita Kami"
+        subtitle="Konsultasikan acara Anda sekarang — gratis dan tanpa komitmen"
+        buttonLabel="Hubungi via WhatsApp"
+      />
+    </>
   );
 }
