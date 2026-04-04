@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
-import PageHero from "@/features/main/shared/components/PageHero";
 import TestimoniStats from "@/features/main/testimoni/components/TestimoniStats";
 import TestimoniFullGrid from "@/features/main/testimoni/components/TestimoniFullGrid";
 import CTASection from "@/features/main/shared/components/CTASection";
+import PageHero from "@/components/public-ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Testimoni Klien — FazDecore",
