@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/paket', label: 'Paket' },
   { href: '/layanan', label: 'Layanan' },
   { href: '/testimoni', label: 'Testimoni' },
+  { href: '/galeri', label: 'Galeri' },
 ]
 
 export default function Navbar() {

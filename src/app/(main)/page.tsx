@@ -71,11 +71,7 @@ export default function Home() {
       <KategoriSection />
       <ProdukPopulerSection />
       <ProdukTerbaruSection />
-
-      <div className="home-bg-trust">
-        <GaleriSection />
-      </div>
-
+      <GaleriSection />
       <TestimoniSection />
       <JadwalSection />
       <FAQSection />
