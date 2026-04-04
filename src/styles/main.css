@@ -630,6 +630,8 @@
   }
 
   .fd-produk-card__img {
+    position: relative;
+    overflow: hidden;
     aspect-ratio: 4/3;
     border-radius: var(--radius-fd-sharp);
     background: linear-gradient(
