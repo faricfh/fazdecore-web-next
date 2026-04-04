@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/utils/currency";
 import type { Paket } from "@features/admin/paket/types";
-import HubungiButton from "@/features/main/home/components/HubungiButton";
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 interface Props {
   paket: Paket;

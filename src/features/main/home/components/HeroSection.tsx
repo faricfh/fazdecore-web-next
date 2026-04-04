@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import { Button } from '@/components/public-ui/Button'
-import HubungiButton from './HubungiButton'
 import Link from 'next/link'
 import { Pengaturan } from '@/types/pengaturan';
 import PengaturanService from '@/features/admin/pengaturan/api/pengaturan.service';
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 export default async function HeroSection() {
 

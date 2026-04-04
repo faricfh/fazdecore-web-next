@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import PaketService from "@features/admin/paket/api/paket.service";
 import { formatRupiah } from "@/utils/currency";
 import { ABSOLUTE_URL } from "@/constants/site";
-import HubungiButton from "@/features/main/home/components/HubungiButton";
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 type Props = { params: Promise<{ slug: string }> };
 

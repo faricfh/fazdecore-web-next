@@ -1,7 +1,7 @@
 import { Pengaturan } from "@/types/pengaturan";
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
-import HubungiButton from "./HubungiButton";
 import Link from "next/link";
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 export default async function HeroSection_2() {
   const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();

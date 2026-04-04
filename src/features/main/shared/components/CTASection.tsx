@@ -1,4 +1,5 @@
-import HubungiButton from "./HubungiButton"
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
+
 
 interface CtaSectionProps {
   title: string

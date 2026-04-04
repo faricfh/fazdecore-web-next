@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import HubungiButton from '@/features/main/home/components/HubungiButton'
+import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 const navLinks = [
   { href: '/', label: 'Beranda' },
@@ -72,12 +72,9 @@ export default function Navbar() {
           </Link>
         ))}
 
-        <button
-          className="fd-btn fd-btn--gold mt-4"
-          onClick={() => setMenuOpen(false)}
-        >
+        <HubungiButton className="fd-btn fd-btn--gold mt-4">
           Hubungi Kami
-        </button>
+        </HubungiButton>
       </div>
     </>
   )
