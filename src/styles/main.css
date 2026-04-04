@@ -712,6 +712,10 @@
     color: var(--color-fd-gold-light);
   }
 
+  .fd-galeri-full-item:hover .fd-galeri-item__overlay {
+    opacity: 1;
+  }
+
   /* --- TESTIMONI --- */
 
   .fd-testi-grid {

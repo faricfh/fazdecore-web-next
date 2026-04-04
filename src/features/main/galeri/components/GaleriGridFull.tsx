@@ -1,8 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
+import { Fancybox } from '@fancyapps/ui'
+import '@fancyapps/ui/dist/fancybox/fancybox.css'
 import { Pagination } from '@/components/public-ui/Pagination'
 import { EmptyState, ErrorState } from '@/components/public-ui/StateDisplay'
 import GaleriService from '@/features/admin/galeri/api/galeri.service'
@@ -13,6 +15,22 @@ import SkeletonGaleriFullGrid from './SkeletonGaleriFullGrid'
 export default function GaleriGridFull() {
   const ITEMS_PER_PAGE = 12
   const [currentPage, setCurrentPage] = useState(1)
+
+  useEffect(() => {
+    Fancybox.bind('[data-fancybox="galeri-full-grid"]', {
+      Toolbar: {
+        display: {
+          left: [],
+          middle: ["zoom", "thumbs", "fullscreen"],
+          right: ["close"],
+        },
+      },
+    });
+
+    return () => {
+      Fancybox.unbind('[data-fancybox="galeri-full-grid"]');
+    };
+  }, []);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["list-testimoni-publik", currentPage],
@@ -56,8 +74,11 @@ export default function GaleriGridFull() {
     <section className="fd-section">
       <div className="fd-galeri-full-grid">
         {listGaleri.map((item, i) => (
-          <div
+          <a
             key={item.id}
+            href={item.url_gambar!}
+            data-fancybox="galeri-full-grid"
+            data-caption={`Galeri FazDecore ${i + 1}`}
             className={cn(
               'fd-galeri-full-item',
               i % 7 === 0 && 'fd-galeri-full-item--wide',
@@ -65,17 +86,15 @@ export default function GaleriGridFull() {
           >
             <Image
               src={item.url_gambar!}
-              alt={'Galeri FazDecore' + (i + 1)}
+              alt={'Galeri FazDecore ' + (i + 1)}
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
             <div className="fd-galeri-item__overlay">
-              <span className="fd-galeri-item__label">
-                {'Lihat Detail'}
-              </span>
+              <span className="fd-galeri-item__label">Lihat Detail</span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 

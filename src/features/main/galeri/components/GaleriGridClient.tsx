@@ -35,13 +35,13 @@ export default function GaleriGridClient({ listGaleri }: GaleriGridClientProps) 
           key={item.id}
           href={item.url_gambar!}
           data-fancybox="galeri-grid"
-          data-caption={`Galeri ${i + 1}`}
+          data-caption={`Galeri Fazdecore ${i + 1}`}
           className={`fd-galeri-item col-span-${getColSpan(i)} fd-img-placeholder`}
         >
           {item.url_gambar && (
             <Image
               src={item.url_gambar}
-              alt={`Galeri ${i + 1}`}
+              alt={`Galeri Fazdecore ${i + 1}`}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
