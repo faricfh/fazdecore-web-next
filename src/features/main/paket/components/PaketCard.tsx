@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PaketItem } from "../types";
 import { Button } from "@/components/public-ui/Button";
 import { cn } from "@/lib/utils";
+import { Paket } from "@/features/admin/paket/types";
+import { formatRupiah } from "@/utils/currency";
 
-export default function PaketCard({ item }: { item: PaketItem }) {
+export default function PaketCard({ item }: { item: Paket }) {
   return (
-    <Link href={`/paket/${item.id}`} className={cn(
+    <Link href={`/paket/${item.slug}`} className={cn(
       'fd-paket-card',
-      item.is_unggulan && 'fd-paket-card--featured'
+      item.is_featured && 'fd-paket-card--featured'
     )}>
       {/* Gambar */}
       <div className="fd-paket-card__img">
-        {item.gambar ? (
+        {item.url_gambar ? (
           <Image
-            src={item.gambar}
-            alt={item.nama}
+            src={item.url_gambar}
+            alt={"Foto paket " + item.nama}
             fill
             className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -25,7 +26,7 @@ export default function PaketCard({ item }: { item: PaketItem }) {
             <span className="fd-img-placeholder__icon">💐</span>
           </div>
         )}
-        {item.is_unggulan && (
+        {item.is_featured && (
           <span className="fd-paket-card__badge">Populer</span>
         )}
       </div>
@@ -57,9 +58,9 @@ export default function PaketCard({ item }: { item: PaketItem }) {
 
         <div className="fd-paket-card__price-range">
           <span className="fd-paket-card__price-label">Mulai dari</span>
-          <span className="fd-paket-card__price">{item.harga_min_label}</span>
+          <span className="fd-paket-card__price">{formatRupiah(item.harga_min!)}</span>
           {item.harga_max && (
-            <span className="fd-paket-card__price-max">— {item.harga_max_label}</span>
+            <span className="fd-paket-card__price-max">— {formatRupiah(item.harga_max)}</span>
           )}
         </div>
       </div>

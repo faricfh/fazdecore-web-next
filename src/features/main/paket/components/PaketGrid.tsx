@@ -1,20 +1,66 @@
-import { paketDummy } from "../lib/data"
+"use client";
+
+import { useState } from "react";
 import PaketCard from "./PaketCard"
 import PaketCardSkeleton from "./PaketCardSkeleton"
+import { useQuery } from "@tanstack/react-query";
+import PaketService from "@/features/admin/paket/api/paket.service";
+import { ErrorState } from "@/components/public-ui/StateDisplay";
+import { Pagination } from "@/components/public-ui/Pagination";
 
-interface PaketGridProps {
-  isLoading?: boolean
-}
+export default function PaketGrid() {
 
-export default function PaketGrid({ isLoading }: PaketGridProps) {
+  const ITEMS_PER_PAGE = 6;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["list-paket", currentPage],
+    queryFn: () =>
+      PaketService.getListPaket({
+        is_active: 1,
+        sort: "urutan",
+        page: currentPage,
+        perPage: ITEMS_PER_PAGE,
+      }),
+  });
+
+  const listPaket = data?.data ?? [];
+  const totalItems = data?.meta?.total ?? 0;
+
+  if (isLoading) {
+    return (
+      <div className="fd-section">
+        <div className="fd-paket-grid">
+          {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
+            <PaketCardSkeleton key={i} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        message="Terjadi kesalahan saat memuat paket."
+        onRetry={() => window.location.reload()}
+      />
+    )
+  }
+
   return (
     <section className="fd-section">
       <div className="fd-paket-grid">
-        {isLoading
-          ? Array(3).fill(0).map((_, i) => <PaketCardSkeleton key={i} light />)
-          : paketDummy.map(item => <PaketCard key={item.id} item={item} />)
-        }
+        {listPaket.map(item => <PaketCard key={item.id} item={item} />)}
       </div>
+
+      <Pagination
+        totalItems={totalItems}
+        itemsPerPage={ITEMS_PER_PAGE}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
+
       <p className="fd-paket-grid__note">
         Semua paket dapat dikustomisasi · Harga menyesuaikan kebutuhan venue · Konsultasi gratis
       </p>
