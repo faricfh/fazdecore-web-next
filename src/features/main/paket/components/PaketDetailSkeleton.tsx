@@ -12,6 +12,19 @@ export default function PaketCardSkeleton() {
         <Skeleton light className="fd-skel-paket-detail__desc-1" />
         <Skeleton light className="fd-skel-paket-detail__desc-2" />
         <Skeleton light className="fd-skel-paket-detail__desc-3" />
+
+        <div className="fd-skel-paket-detail__items">
+          <Skeleton light className="fd-skel-paket-detail__items-title" />
+          {Array(5).fill(0).map((_, i) => (
+            <Skeleton
+              key={i}
+              light
+              className="fd-skel-paket-detail__item-row"
+              style={{ width: `${[100, 85, 90, 75, 80][i]}%` }}
+            />
+          ))}
+        </div>
+
         <div className="fd-paket-detail__actions">
           <Skeleton light className="fd-skel-paket-detail__btn-1" />
           <Skeleton light className="fd-skel-paket-detail__btn-2" />

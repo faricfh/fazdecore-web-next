@@ -8,7 +8,7 @@ export default function PaketCard({ item }: { item: PaketItem }) {
   return (
     <Link href={`/paket/${item.id}`} className={cn(
       'fd-paket-card',
-      item.tampil_di_beranda && 'fd-paket-card--featured'
+      item.is_unggulan && 'fd-paket-card--featured'
     )}>
       {/* Gambar */}
       <div className="fd-paket-card__img">
@@ -25,7 +25,7 @@ export default function PaketCard({ item }: { item: PaketItem }) {
             <span className="fd-img-placeholder__icon">💐</span>
           </div>
         )}
-        {item.tampil_di_beranda && (
+        {item.is_unggulan && (
           <span className="fd-paket-card__badge">Populer</span>
         )}
       </div>
@@ -38,15 +38,28 @@ export default function PaketCard({ item }: { item: PaketItem }) {
           <p className="fd-paket-card__desc">{item.deskripsi}</p>
         )}
 
+        {/* Items / Keuntungan */}
+        {item.items && item.items.length > 0 && (
+          <ul className="fd-paket-card__items">
+            {item.items.slice(0, 5).map(f => (
+              <li key={f.id} className="fd-paket-card__item">
+                <span className="fd-paket-card__check">✦</span>
+                {f.nama}
+              </li>
+            ))}
+            {item.items.length > 5 && (
+              <li className="fd-paket-card__item-more">
+                +{item.items.length - 5} lainnya
+              </li>
+            )}
+          </ul>
+        )}
+
         <div className="fd-paket-card__price-range">
           <span className="fd-paket-card__price-label">Mulai dari</span>
-          <span className="fd-paket-card__price">
-            {item.harga_min_label}
-          </span>
+          <span className="fd-paket-card__price">{item.harga_min_label}</span>
           {item.harga_max && (
-            <span className="fd-paket-card__price-max">
-              — {item.harga_max_label}
-            </span>
+            <span className="fd-paket-card__price-max">— {item.harga_max_label}</span>
           )}
         </div>
       </div>
