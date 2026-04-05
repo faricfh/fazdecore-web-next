@@ -16,7 +16,7 @@ export default function PaketCard({ item }: { item: Paket }) {
         {item.url_gambar ? (
           <Image
             src={item.url_gambar}
-            alt={"Foto paket " + item.nama}
+            alt={"Gambar paket " + item.nama}
             fill
             className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
