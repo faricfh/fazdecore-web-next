@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import PaketService from "@features/admin/paket/api/paket.service";
 import { ABSOLUTE_URL } from "@/constants/site";
 import { Button } from "@/components/public-ui/Button";
-import CTASection from "@/features/main/shared/components/CTASection";
+import CTASection from "@/components/public-ui/CTASection";;
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { formatRupiah } from "@/utils/currency";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";

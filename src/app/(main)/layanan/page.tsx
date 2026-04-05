@@ -6,7 +6,7 @@ import LayananHero from "@/features/main/layanan/components/LayananHero";
 import LayananList from "@/features/main/layanan/components/LayananList";
 import ProsesKerja from "@/features/main/layanan/components/ProsesKerja";
 import AreaPelayanan from "@/features/main/layanan/components/AreaPelayanan";
-import CTASection from "@/features/main/shared/components/CTASection";
+import CTASection from "@/components/public-ui/CTASection";;
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara — FazDecore";
 const PAGE_DESCRIPTION =

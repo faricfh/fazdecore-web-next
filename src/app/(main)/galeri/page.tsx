@@ -1,6 +1,6 @@
 import PageHero from "@/components/public-ui/PageHero"
 import GaleriGridFull from "@/features/main/galeri/components/GaleriGridFull"
-import CTASection from "@/features/main/shared/components/CTASection"
+import CTASection from "@/components/public-ui/CTASection";
 
 
 export const metadata = {

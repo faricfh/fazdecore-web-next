@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
 import KategoriGrid from "@/features/main/kategori/components/KategoriGrid";
-import CTASection from "@/features/main/shared/components/CTASection";
+import CTASection from "@/components/public-ui/CTASection";;
 
 export const metadata: Metadata = {
   title: "Kategori Dekorasi Acara Bandung",

@@ -13,7 +13,7 @@ import JadwalSection from "@/features/main/home/components/JadwalSection";
 import StripSection from "@/features/main/home/components/StripSection";
 import ProdukPopulerSection from "@/features/main/home/components/ProdukPopulerSection";
 import ProdukTerbaruSection from "@/features/main/home/components/ProdukTerbaruSection";
-import CTASection from "@/features/main/shared/components/CTASection";
+import CTASection from "@/components/public-ui/CTASection";
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =
