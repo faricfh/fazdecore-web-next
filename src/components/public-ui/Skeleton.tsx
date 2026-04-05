@@ -1,16 +1,21 @@
 import { cn } from '@/lib/utils'
+import { CSSProperties } from 'react'
 
 interface SkeletonProps {
   className?: string
   light?: boolean
+  style?: CSSProperties
 }
 
-export function Skeleton({ className, light }: SkeletonProps) {
+export function Skeleton({ className, light, style }: SkeletonProps) {
   return (
-    <div className={cn(
-      light ? 'fd-skeleton-light' : 'fd-skeleton',
-      className
-    )} />
+    <div
+      className={cn(
+        light ? 'fd-skeleton-light' : 'fd-skeleton',
+        className
+      )}
+      style={style}
+    />
   )
 }
 
@@ -24,19 +29,6 @@ export function SkeletonKatalogCard({ light }: { light?: boolean }) {
         <S className="fd-skel-katalog__name" />
         <S className="fd-skel-katalog__price" />
       </div>
-    </div>
-  )
-}
-
-export function SkeletonTpCard() {
-  return (
-    <div className="fd-skel-tp">
-      <Skeleton light className="fd-skel-tp__stars" />
-      <Skeleton light className="fd-skel-tp__line1" />
-      <Skeleton light className="fd-skel-tp__line2" />
-      <Skeleton light className="fd-skel-tp__line3" />
-      <Skeleton light className="fd-skel-tp__name" />
-      <Skeleton light className="fd-skel-tp__role" />
     </div>
   )
 }

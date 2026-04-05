@@ -10,7 +10,7 @@ import { Pagination } from "@/components/public-ui/Pagination";
 
 export default function TestimoniFullGrid() {
 
-  const ITEMS_PER_PAGE = 9;
+  const ITEMS_PER_PAGE = 6;
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data, isLoading, isError } = useQuery({
@@ -31,7 +31,7 @@ export default function TestimoniFullGrid() {
     return (
       <div className="fd-tp-grid">
         {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-          <TestimoniCardSkeleton key={i} />
+          <TestimoniCardSkeleton key={i} variant="tp" />
         ))}
       </div>
     )

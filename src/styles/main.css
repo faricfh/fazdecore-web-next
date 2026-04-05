@@ -1143,81 +1143,213 @@
     gap: 1rem;
   }
 
+  /* --- PAKET CARD UPDATE --- */
+
   .fd-paket-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
     border: 0.5px solid var(--color-fd-gold-20);
     border-radius: var(--radius-fd-sharp);
     overflow: hidden;
+    transition: border-color 0.2s var(--ease-fd-luxury);
+  }
+
+  .fd-paket-card:hover {
+    border-color: var(--color-fd-gold-45);
   }
 
   .fd-paket-card--featured {
     border: 1.5px solid var(--color-fd-gold);
   }
 
-  .fd-paket-card__head {
-    padding: 1.5rem 1.5rem 1.2rem;
-    border-bottom: 0.5px solid var(--color-fd-gold-12);
+  .fd-paket-card__img {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
   }
 
   .fd-paket-card__badge {
-    line-height: 1;
-    display: inline-block;
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
     background: var(--color-fd-gold);
     color: var(--color-fd-dark);
+    font-family: var(--font-fd-sans);
     font-size: 0.625rem;
+    font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 2px 9px;
+    line-height: 1;
+    padding: 4px 8px;
     border-radius: var(--radius-fd-sharp);
-    margin-bottom: 8px;
-    font-weight: 500;
   }
 
-  .fd-paket-card__name {
-    font-family: var(--font-fd-serif);
-    font-size: 1.375rem;
-    color: var(--color-fd-dark);
-    line-height: 1.3;
+  .fd-paket-card__body {
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fd-paket-card__desc {
+    font-size: 0.8125rem;
+    color: var(--color-fd-muted);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fd-paket-card__price-range {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .fd-paket-card__price-label {
+    font-size: 0.6875rem;
+    color: var(--color-fd-muted);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    width: 100%;
   }
 
   .fd-paket-card__price {
     font-family: var(--font-fd-serif);
-    font-size: 1.625rem;
+    font-size: 1.25rem;
+    font-weight: 300;
     color: var(--color-fd-gold);
-    margin-top: 6px;
-    line-height: 1.3;
+    line-height: 1.2;
   }
 
-  .fd-paket-card__price span {
+  .fd-paket-card__price-max {
+    font-family: var(--font-fd-serif);
+    font-size: 1rem;
+    color: var(--color-fd-muted);
+    line-height: 1.2;
+  }
+
+  .fd-paket-grid__note {
+    text-align: center;
     font-size: 0.75rem;
     color: var(--color-fd-muted);
-    font-family: var(--font-fd-sans);
-    font-weight: 400;
+    line-height: 1.6;
+    margin-top: 1.5rem;
   }
 
-  .fd-paket-card__body {
-    padding: 1.3rem 1.5rem;
+  /* --- PAKET DETAIL --- */
+
+  .fd-paket-detail {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0;
+    min-height: 520px;
   }
 
-  .fd-paket-card__item {
+  .fd-paket-detail__img {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    min-height: 400px;
+  }
+
+  .fd-paket-detail__content {
+    padding: 3.5rem 3rem;
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.8125rem;
-    color: var(--color-fd-muted);
-    margin-bottom: 10px;
-    line-height: 1.4;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: var(--color-fd-cream);
   }
 
-  .fd-paket-card__check {
-    line-height: 1;
-    color: var(--color-fd-gold);
+  .fd-paket-detail__title {
+    font-family: var(--font-fd-serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color-fd-dark);
+    line-height: 1.1;
+  }
+
+  .fd-paket-detail__price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .fd-paket-detail__price-label {
     font-size: 0.6875rem;
-    flex-shrink: 0;
-    margin-top: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-fd-muted);
+    line-height: 1;
   }
 
-  .fd-paket-card__foot {
-    padding: 0 1.5rem 1.5rem;
+  .fd-paket-detail__price {
+    font-family: var(--font-fd-serif);
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--color-fd-gold);
+    line-height: 1.2;
+  }
+
+  .fd-paket-detail__price-max {
+    font-family: var(--font-fd-serif);
+    font-size: 1.375rem;
+    color: var(--color-fd-muted);
+  }
+
+  .fd-paket-detail__desc {
+    font-size: 0.9375rem;
+    color: var(--color-fd-muted);
+    line-height: 1.7;
+  }
+
+  .fd-paket-detail__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .fd-paket-detail__note {
+    font-size: 0.75rem;
+    color: var(--color-fd-muted);
+    line-height: 1.6;
+    padding-top: 0.75rem;
+    border-top: 0.5px solid var(--color-fd-gold-12);
+  }
+
+  @media (max-width: 1024px) {
+    .fd-paket-detail {
+      grid-template-columns: 1fr;
+    }
+    .fd-paket-detail__img {
+      min-height: 300px;
+    }
+    .fd-paket-detail__content {
+      padding: 2.5rem 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fd-paket-detail__content {
+      padding: 2rem 1.25rem;
+    }
+    .fd-paket-detail__title {
+      font-size: 1.625rem;
+    }
+    .fd-paket-detail__actions {
+      flex-direction: column;
+    }
+    .fd-paket-detail__actions .fd-btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   /* --- LAYANAN --- */
@@ -2173,42 +2305,71 @@
     width: 52%;
   }
 
-  /* --- Paket card skeleton --- */
-  .fd-skel-paket {
-    border: 0.5px solid var(--color-fd-gold-20);
-    border-radius: 2px;
+  /* --- SKELETON PAKET CARD --- */
+
+  .fd-skel-paket-card {
+    border: 0.5px solid var(--color-fd-gold-12);
+    border-radius: var(--radius-fd-sharp);
     overflow: hidden;
-  }
-  .fd-skel-paket__head {
-    padding: 1.5rem;
-    border-bottom: 0.5px solid var(--color-fd-gold-12);
     display: flex;
     flex-direction: column;
-    gap: 10px;
   }
-  .fd-skel-paket__name {
-    height: 22px;
-    width: 58%;
+
+  .fd-skel-paket-card__img {
+    aspect-ratio: 4/3;
+    width: 100%;
   }
-  .fd-skel-paket__price {
-    height: 26px;
-    width: 68%;
-  }
-  .fd-skel-paket__body {
-    padding: 1.3rem 1.5rem;
+
+  .fd-skel-paket-card__body {
+    padding: 1.25rem 1.5rem;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.625rem;
   }
-  .fd-skel-paket__item {
-    height: 13px;
+
+  .fd-skel-paket-card__name   { height: 22px; width: 60%; }
+  .fd-skel-paket-card__desc-1 { height: 13px; width: 100%; }
+  .fd-skel-paket-card__desc-2 { height: 13px; width: 75%; }
+
+  .fd-skel-paket-card__price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
   }
-  .fd-skel-paket__foot {
+
+  .fd-skel-paket-card__price-label { height: 11px; width: 30%; }
+  .fd-skel-paket-card__price       { height: 26px; width: 55%; }
+
+  .fd-skel-paket-card__foot {
     padding: 0 1.5rem 1.5rem;
   }
-  .fd-skel-paket__btn {
-    height: 42px;
+
+  .fd-skel-paket-card__btn { height: 42px; width: 100%; }
+
+  /* --- SKELETON PAKET DETAIL --- */
+
+  .fd-skel-paket-detail__img {
+    min-height: 400px;
     width: 100%;
+  }
+
+  .fd-skel-paket-detail__tag     { height: 11px; width: 25%; }
+  .fd-skel-paket-detail__title   { height: 38px; width: 70%; }
+  .fd-skel-paket-detail__price-label { height: 11px; width: 20%; }
+  .fd-skel-paket-detail__price   { height: 34px; width: 50%; }
+  .fd-skel-paket-detail__desc-1  { height: 14px; width: 100%; }
+  .fd-skel-paket-detail__desc-2  { height: 14px; width: 88%; }
+  .fd-skel-paket-detail__desc-3  { height: 14px; width: 65%; }
+  .fd-skel-paket-detail__btn-1   { height: 42px; width: 160px; }
+  .fd-skel-paket-detail__btn-2   { height: 42px; width: 140px; }
+
+  @media (max-width: 1024px) {
+    .fd-skel-paket-detail__img {
+      min-height: 300px;
+    }
   }
 
   /* --- Stat card skeleton --- */
