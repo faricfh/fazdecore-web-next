@@ -1015,6 +1015,8 @@
   }
 
   .fd-katalog-card__img {
+    position: relative;
+    overflow: hidden;
     aspect-ratio: 4/3;
     background: linear-gradient(
       135deg,

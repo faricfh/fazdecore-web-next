@@ -33,7 +33,7 @@ export default function GaleriGridFull() {
   }, []);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["list-testimoni-publik", currentPage],
+    queryKey: ["list-galeri", currentPage],
     queryFn: () =>
       GaleriService.getListGaleri({
         page: currentPage,
@@ -54,20 +54,24 @@ export default function GaleriGridFull() {
 
   if (isError) {
     return (
-      <ErrorState
-        message="Terjadi kesalahan saat memuat galeri."
-        onRetry={() => window.location.reload()}
-      />
+      <div className="fd-section">
+        <ErrorState
+          message="Terjadi kesalahan saat memuat galeri."
+          onRetry={() => window.location.reload()}
+        />
+      </div>
     )
   }
 
   if (listGaleri.length === 0) {
     return (
-      <EmptyState
-        title="Belum Ada Foto"
-        message="Belum ada foto galeri tersedia saat ini."
-      />
-    );
+      <div className="fd-section">
+        <EmptyState
+          title="Belum Ada Foto"
+          message="Belum ada foto galeri tersedia saat ini."
+        />
+      </div>
+    )
   }
 
   return (
@@ -95,8 +99,8 @@ export default function GaleriGridFull() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               <div className="fd-galeri-item__overlay">
-              <span className="fd-galeri-item__label">Lihat Detail</span>
-            </div>
+                <span className="fd-galeri-item__label">Lihat Detail</span>
+              </div>
             </a>
           );
         })}

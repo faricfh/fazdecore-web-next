@@ -14,7 +14,7 @@ export default function TestimoniFullGrid() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["list-testimoni-publik", currentPage],
+    queryKey: ["list-testimoni", currentPage],
     queryFn: () =>
       TestimoniService.getListTestimoni({
         is_published: 1,

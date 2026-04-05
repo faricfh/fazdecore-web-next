@@ -5,7 +5,7 @@ import PaketCard from "./PaketCard"
 import PaketCardSkeleton from "./PaketCardSkeleton"
 import { useQuery } from "@tanstack/react-query";
 import PaketService from "@/features/admin/paket/api/paket.service";
-import { ErrorState } from "@/components/public-ui/StateDisplay";
+import { EmptyState, ErrorState } from "@/components/public-ui/StateDisplay";
 import { Pagination } from "@/components/public-ui/Pagination";
 
 export default function PaketGrid() {
@@ -41,12 +41,25 @@ export default function PaketGrid() {
 
   if (isError) {
     return (
-      <ErrorState
-        message="Terjadi kesalahan saat memuat paket."
-        onRetry={() => window.location.reload()}
-      />
+      <div className="fd-section">
+        <ErrorState
+          message="Terjadi kesalahan saat memuat paket."
+          onRetry={() => window.location.reload()}
+        />
+      </div>
     )
   }
+
+  if (listPaket.length === 0) {
+      return (
+        <div className="fd-section">
+          <EmptyState
+            title="Belum Ada Paket"
+            message="Belum ada paket tersedia saat ini."
+          />
+        </div>
+      )
+    }
 
   return (
     <section className="fd-section">
