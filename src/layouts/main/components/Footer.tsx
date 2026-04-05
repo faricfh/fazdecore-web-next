@@ -28,12 +28,6 @@ export default async function Footer() {
 
       <div>
         <div className="fd-footer__title">Navigasi</div>
-        <input
-          id="wa-link"
-          type="hidden"
-          value={`https://wa.me/${pengaturan?.no_whatsapp || ""
-            }?text=Halo%20Fazdecore%2C%20saya%20tertarik%20dengan%20dekorasi%20yang%20Anda%20tawarkan.%20Mohon%20informasi%20lebih%20lanjut%20mengenai%20pemesanan...`}
-        />
         <ul className="fd-footer__links">
           {navLinks.map(({ href, label }) => (
             <li key={href}>
@@ -45,6 +39,7 @@ export default async function Footer() {
 
       <div>
         <div className="fd-footer__title">Kontak</div>
+        <div id="settings.no_whatsapp" hidden>{pengaturan?.no_whatsapp || ""}</div>
         <ul className="fd-footer__links">
           <li>{pengaturan?.no_whatsapp}</li>
           <li>{pengaturan?.email}</li>

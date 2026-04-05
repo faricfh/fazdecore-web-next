@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import HubungiButton from "@/features/main/shared/components/HubungiButton";
+import WhatsAppButton from '@/components/public-ui/WhatsAppButton'
 
 const navLinks = [
   { href: '/', label: 'Beranda' },
@@ -40,9 +40,9 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <HubungiButton className="fd-btn fd-btn--nav hidden lg:inline-flex">
+        <WhatsAppButton className="fd-btn fd-btn--nav hidden lg:inline-flex">
           Hubungi Kami
-        </HubungiButton>
+        </WhatsAppButton>
 
         <div
           className="fd-navbar__mobile-toggle"
@@ -72,9 +72,9 @@ export default function Navbar() {
           </Link>
         ))}
 
-        <HubungiButton className="fd-btn fd-btn--gold mt-4">
+        <WhatsAppButton className="fd-btn fd-btn--gold mt-4">
           Hubungi Kami
-        </HubungiButton>
+        </WhatsAppButton>
       </div>
     </>
   )

@@ -1,7 +1,7 @@
+import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 import { Pengaturan } from "@/types/pengaturan";
 import PengaturanService from "@features/admin/pengaturan/api/pengaturan.service";
 import Link from "next/link";
-import HubungiButton from "@/features/main/shared/components/HubungiButton";
 
 export default async function HeroSection_2() {
   const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
@@ -29,7 +29,7 @@ export default async function HeroSection_2() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <HubungiButton className="btn-gold">Hubungi Kami</HubungiButton>
+            <WhatsAppButton className="btn-gold">Hubungi Kami</WhatsAppButton>
             <Link href="/dekorasi" className="btn-outline border-white/60 bg-white/90 text-[#4f3b24]">
               Lihat Katalog
             </Link>

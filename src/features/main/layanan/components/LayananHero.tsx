@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/public-ui/Button'
-import HubungiButton from '../../shared/components/HubungiButton'
+import WhatsAppButton from '@/components/public-ui/WhatsAppButton'
 
 export default function LayananHero() {
   return (
@@ -16,7 +16,7 @@ export default function LayananHero() {
         </p>
         <div className="flex gap-3 mt-8">
           <Button variant="gold" asChild>
-            <HubungiButton>Konsultasi Gratis</HubungiButton>
+            <WhatsAppButton>Konsultasi Gratis</WhatsAppButton>
           </Button>
           <Button variant="outline" asChild>
             <Link href="/paket">Lihat Paket</Link>

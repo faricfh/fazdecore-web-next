@@ -8,7 +8,7 @@ import { Button } from "@/components/public-ui/Button";
 import CTASection from "@/features/main/shared/components/CTASection";
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { formatRupiah } from "@/utils/currency";
-import HubungiButton from "@/features/main/shared/components/HubungiButton";
+import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -119,9 +119,9 @@ export default async function PaketDetailPage({ params }: Props) {
           {/* Actions */}
           <div className="fd-paket-detail__actions">
             <Button variant="dark" asChild>
-              <HubungiButton>
+              <WhatsAppButton>
                 Konsultasi Paket Ini
-              </HubungiButton>
+              </WhatsAppButton>
             </Button>
             <Button variant="outline" asChild>
               <Link href="/paket">Lihat Paket Lain</Link>

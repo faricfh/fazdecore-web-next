@@ -3,7 +3,7 @@ import { Button } from '@/components/public-ui/Button'
 import Link from 'next/link'
 import { Pengaturan } from '@/types/pengaturan';
 import PengaturanService from '@/features/admin/pengaturan/api/pengaturan.service';
-import HubungiButton from "@/features/main/shared/components/HubungiButton";
+import WhatsAppButton from '@/components/public-ui/WhatsAppButton';
 
 export default async function HeroSection() {
 
@@ -24,7 +24,7 @@ export default async function HeroSection() {
           <Button asChild variant="dark">
             <Link href="/dekorasi">Lihat Katalog</Link>
           </Button>
-          <HubungiButton className="fd-btn fd-btn--outline">Konsultasi Gratis</HubungiButton>
+          <WhatsAppButton className="fd-btn fd-btn--outline">Konsultasi Gratis</WhatsAppButton>
         </div>
       </div>
 

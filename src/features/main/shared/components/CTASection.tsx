@@ -1,5 +1,4 @@
-import HubungiButton from "@/features/main/shared/components/HubungiButton";
-
+import WhatsAppButton from "@/components/public-ui/WhatsAppButton"
 
 interface CtaSectionProps {
   title: string
@@ -17,9 +16,9 @@ export default function CTASection({
       <span className="fd-cta-section__deco" aria-hidden>FazDecore</span>
       <h2 className="fd-cta-section__title">{title}</h2>
       <p className="fd-cta-section__sub">{subtitle}</p>
-      <HubungiButton className="fd-btn fd-btn--dark" style={{ position: 'relative', zIndex: 1 }}>
+      <WhatsAppButton className="fd-btn fd-btn--dark" style={{ position: 'relative', zIndex: 1 }}>
         {buttonLabel}
-      </HubungiButton>
+      </WhatsAppButton>
     </section>
   )
 }

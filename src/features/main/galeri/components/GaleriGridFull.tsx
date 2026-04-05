@@ -73,29 +73,33 @@ export default function GaleriGridFull() {
   return (
     <section className="fd-section">
       <div className="fd-galeri-full-grid">
-        {listGaleri.map((item, i) => (
-          <a
-            key={item.id}
-            href={item.url_gambar!}
-            data-fancybox="galeri-full-grid"
-            data-caption={`Galeri FazDecore ${i + 1}`}
-            className={cn(
-              'fd-galeri-full-item',
-              i % 7 === 0 && 'fd-galeri-full-item--wide',
-            )}
-          >
-            <Image
-              src={item.url_gambar!}
-              alt={'Galeri FazDecore ' + (i + 1)}
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-            <div className="fd-galeri-item__overlay">
+        {listGaleri.map((item, i) => {
+          if (!item.url_gambar) return null;
+
+          return (
+            <a
+              key={item.id}
+              href={item.url_gambar}
+              data-fancybox="galeri-full-grid"
+              data-caption={`Galeri FazDecore ${i + 1}`}
+              className={cn(
+                'fd-galeri-full-item',
+                i % 7 === 0 && 'fd-galeri-full-item--wide',
+              )}
+            >
+              <Image
+                src={item.url_gambar}
+                alt={'Galeri FazDecore ' + (i + 1)}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+              <div className="fd-galeri-item__overlay">
               <span className="fd-galeri-item__label">Lihat Detail</span>
             </div>
-          </a>
-        ))}
+            </a>
+          );
+        })}
       </div>
 
       <Pagination
