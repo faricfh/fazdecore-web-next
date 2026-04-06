@@ -54,6 +54,11 @@ export default function Navbar() {
       </nav>
 
       <div className={cn('fd-mobile-menu', menuOpen && 'open')}>
+
+        <div className="fd-mobile-menu__logo">
+          Faz<span>Decore</span>
+        </div>
+
         <button
           className="fd-mobile-menu__close"
           onClick={() => setMenuOpen(false)}

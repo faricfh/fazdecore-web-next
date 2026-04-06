@@ -2453,7 +2453,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 5rem 2rem;
 }
 
 .fd-mobile-menu.open {
@@ -2462,12 +2464,14 @@
 
 .fd-mobile-menu a {
   font-family: var(--font-fd-serif);
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 300;
   color: var(--color-fd-cream);
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: color 0.2s;
+  padding: 0.5rem 1rem;
+  line-height: 1.3;
 }
 
 .fd-mobile-menu a:hover {
@@ -2484,6 +2488,20 @@
   background: none;
   border: none;
   line-height: 1;
+}
+
+.fd-mobile-menu__logo {
+  font-family: var(--font-fd-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-fd-cream);
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+
+.fd-mobile-menu__logo span {
+  color: var(--color-fd-gold);
 }
 
 /* Show hamburger only on tablet/mobile */
