@@ -17,7 +17,7 @@ export default function TestimoniCard({ item, variant = "testi" }: Props) {
         {'★'.repeat(item.rating ?? 0)}
         {'☆'.repeat(5 - (item.rating ?? 0))}
       </div>
-      <p className={`${base}__text`}>"{item.pesan}"</p>
+      <p className={`${base}__text`}>{"\""}{item.pesan}{"\""}</p>
       <div className={`${base}__name`}>{item.nama_klien}</div>
       <div className={`${base}__role`}>
         {item.acara}{item.tanggal_acara ? ` · ${formatDateIndo(item.tanggal_acara)}` : ''}

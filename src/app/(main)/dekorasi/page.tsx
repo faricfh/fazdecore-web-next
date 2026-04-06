@@ -20,7 +20,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DekorasiPage() {
+export default async function DekorasiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ kategori?: string; page?: string }>;
+}) {
+  const { kategori, page } = await searchParams;
+
   return (
     <>
       <PageHero
@@ -28,7 +34,10 @@ export default function DekorasiPage() {
         title={<>Temukan Dekorasi <em className="italic text-fd-gold">Sesuai</em> Kebutuhan</>}
         subtitle="Gunakan filter kategori untuk menemukan paket dekorasi yang tepat untuk acara Anda."
       />
-      <KatalogGrid />
+      <KatalogGrid
+        kategori={kategori ?? "semua"}
+        page={Number(page) || 1}
+      />
       <CTASection
         title="Tidak Menemukan yang Dicari?"
         subtitle="Konsultasikan kebutuhan khusus Anda — kami bisa custom sesuai tema apapun"

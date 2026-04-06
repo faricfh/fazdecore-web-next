@@ -1,9 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import KatalogCardSkeleton from './KatalogCardSkeleton'
 import { useQuery } from '@tanstack/react-query'
 import KategoriService from '@/features/admin/kategori/api/kategori.service'
 import ProdukService from '@/features/admin/produk/api/produk.service'
@@ -11,41 +9,73 @@ import { formatRupiah } from '@/utils/currency'
 import { Pagination } from '@/components/public-ui/Pagination'
 import Image from 'next/image'
 import { EmptyState, ErrorState } from '@/components/public-ui/StateDisplay'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import FilterBarSkeleton from './FilterBarSkeleton'
+import KatalogCardSkeleton from './KatalogCardSkeleton'
 
-export default function KatalogGrid() {
+interface Props {
+  kategori: string
+  page: number
+}
 
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const currentKategori = searchParams?.get('kategori') ?? 'semua';
+export default function KatalogGrid({ kategori, page }: Props) {
 
-  const ITEMS_PER_PAGE = 6;
-  const [currentPage, setCurrentPage] = useState(1);
+  const router = useRouter()
 
-  const activeFilter = currentKategori
+  const ITEMS_PER_PAGE = 6
 
-  const handleFilterChange = (kategoriSlug: string | 'semua') => {
-    setCurrentPage(1)
-    router.push(`/dekorasi${kategoriSlug === 'semua' ? '' : `?kategori=${kategoriSlug}`}`);
+  const currentKategori = kategori
+  const currentPage = page
+
+  const createUrl = (newKategori: string, newPage: number) => {
+    const params = new URLSearchParams()
+
+    if (newKategori !== 'semua') {
+      params.set('kategori', newKategori)
+    }
+
+    if (newPage > 1) {
+      params.set('page', newPage.toString())
+    }
+
+    const query = params.toString()
+    return `/dekorasi${query ? `?${query}` : ''}`
   }
 
-  const { data: listKategori, isLoading: isLoadingKategori, isError: isErrorKategori } = useQuery({
+  const handleFilterChange = (kategoriSlug: string | 'semua') => {
+    router.push(createUrl(kategoriSlug, 1), { scroll: false })
+  }
+
+  const handlePageChange = (newPage: number) => {
+    router.push(createUrl(currentKategori, newPage), { scroll: false })
+  }
+
+  const {
+    data: listKategori,
+    isLoading: isLoadingKategori,
+    isError: isErrorKategori
+  } = useQuery({
     queryKey: ['list-kategori'],
     queryFn: () => KategoriService.getAllKategori()
   })
 
-  const { data: dataDekorasi, isLoading: isLoadingDekorasi, isError: isErrorDekorasi } = useQuery({
+  const {
+    data: dataDekorasi,
+    isLoading: isLoadingDekorasi,
+    isError: isErrorDekorasi
+  } = useQuery({
     queryKey: ['list-dekorasi', currentPage, currentKategori],
-    queryFn: () => ProdukService.getListProduk({
-      page: currentPage,
-      perPage: ITEMS_PER_PAGE,
-      kategori: currentKategori !== 'semua' ? currentKategori : undefined,
-    })
+    queryFn: () =>
+      ProdukService.getListProduk({
+        page: currentPage,
+        perPage: ITEMS_PER_PAGE,
+        kategori:
+          currentKategori !== 'semua' ? currentKategori : undefined,
+      }),
   })
 
-  const listDekorasi = dataDekorasi?.data ?? [];
-  const totalDekorasi = dataDekorasi?.meta?.total ?? 0;
+  const listDekorasi = dataDekorasi?.data ?? []
+  const totalDekorasi = dataDekorasi?.meta?.total ?? 0
 
   return (
     <section className="fd-section">
@@ -53,22 +83,21 @@ export default function KatalogGrid() {
       {isLoadingKategori
         ? <FilterBarSkeleton count={5} />
         : isErrorKategori
-          ? <p className="fd-filter-bar__error">
-            Filter kategori tidak tersedia
-          </p>
+          ? <p className="fd-filter-bar__error">Filter kategori tidak tersedia</p>
           : (
             <div className="fd-filter-bar">
               <button
                 onClick={() => handleFilterChange('semua')}
-                className={cn('fd-filter-btn', activeFilter === 'semua' && 'active')}
+                className={cn('fd-filter-btn', currentKategori === 'semua' && 'active')}
               >
                 Semua
               </button>
+
               {listKategori?.map(kategori => (
                 <button
                   key={kategori.slug}
                   onClick={() => handleFilterChange(kategori.slug!)}
-                  className={cn('fd-filter-btn', activeFilter === kategori.slug && 'active')}
+                  className={cn('fd-filter-btn', currentKategori === kategori.slug && 'active')}
                 >
                   {kategori.nama}
                 </button>
@@ -76,7 +105,6 @@ export default function KatalogGrid() {
             </div>
           )
       }
-
 
       {isLoadingDekorasi
         ? (
@@ -102,7 +130,7 @@ export default function KatalogGrid() {
             )
             : (
               <div className="fd-katalog-grid">
-                {listDekorasi?.map(item => (
+                {listDekorasi.map(item => (
                   <Link
                     key={item.id}
                     href={`/dekorasi/${item.slug}`}
@@ -111,7 +139,7 @@ export default function KatalogGrid() {
                     <div className="fd-katalog-card__img">
                       {item.url_gambar ? (
                         <Image
-                          src={item.url_gambar!}
+                          src={item.url_gambar}
                           alt={item.nama ?? 'Dekorasi'}
                           fill
                           className="object-cover"
@@ -123,10 +151,15 @@ export default function KatalogGrid() {
                         </div>
                       )}
                     </div>
+
                     <div className="fd-katalog-card__body">
-                      <div className="fd-katalog-card__badge">{item.nama_kategori}</div>
+                      <div className="fd-katalog-card__badge">
+                        {item.nama_kategori}
+                      </div>
                       <p className="fd-katalog-card__name">{item.nama}</p>
-                      <p className="fd-katalog-card__price">Mulai {formatRupiah(item.harga!)}</p>
+                      <p className="fd-katalog-card__price">
+                        Mulai {formatRupiah(item.harga!)}
+                      </p>
                     </div>
                   </Link>
                 ))}
@@ -139,7 +172,7 @@ export default function KatalogGrid() {
           totalItems={totalDekorasi}
           itemsPerPage={ITEMS_PER_PAGE}
           currentPage={currentPage}
-          onPageChange={setCurrentPage}
+          onPageChange={handlePageChange}
         />
       )}
     </section>

@@ -1,4 +1,3 @@
-import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Aos from "./components/Aos";
 import Navbar from "./components/Navbar";
