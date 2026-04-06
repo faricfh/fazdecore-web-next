@@ -10,8 +10,9 @@ import ProdukService from '@/features/admin/produk/api/produk.service'
 import { formatRupiah } from '@/utils/currency'
 import { Pagination } from '@/components/public-ui/Pagination'
 import Image from 'next/image'
-import { EmptyState } from '@/components/public-ui/StateDisplay'
+import { EmptyState, ErrorState } from '@/components/public-ui/StateDisplay'
 import { useRouter, useSearchParams } from 'next/navigation'
+import FilterBarSkeleton from './FilterBarSkeleton'
 
 export default function KatalogGrid() {
 
@@ -43,91 +44,104 @@ export default function KatalogGrid() {
     })
   })
 
-  if (isLoadingKategori || isLoadingDekorasi) {
-    return (
-      <div className="fd-section">
-        Loading...
-      </div>
-    )
-  }
-
   const listDekorasi = dataDekorasi?.data ?? [];
   const totalDekorasi = dataDekorasi?.meta?.total ?? 0;
 
   return (
     <section className="fd-section">
-      <div className="fd-filter-bar">
-        <button
-          onClick={() => handleFilterChange('semua')}
-          className={cn(
-            'fd-filter-btn',
-            activeFilter === 'semua' && 'active'
-          )}
-        >
-          Semua
-        </button>
-        {listKategori?.map(kategori => (
-          <button
-            key={kategori.slug}
-            onClick={() => handleFilterChange(kategori.slug!)}
-            className={cn(
-              'fd-filter-btn',
-              activeFilter === kategori.slug && 'active'
-            )}
-          >
-            {kategori.nama}
-          </button>
-        ))}
-      </div>
 
-      {listDekorasi.length === 0 ? (
-        <EmptyState
-          title="Belum Ada Dekorasi"
-          message="Belum ada dekorasi tersedia saat ini."
+      {isLoadingKategori
+        ? <FilterBarSkeleton count={5} />
+        : isErrorKategori
+          ? <p className="fd-filter-bar__error">
+            Filter kategori tidak tersedia
+          </p>
+          : (
+            <div className="fd-filter-bar">
+              <button
+                onClick={() => handleFilterChange('semua')}
+                className={cn('fd-filter-btn', activeFilter === 'semua' && 'active')}
+              >
+                Semua
+              </button>
+              {listKategori?.map(kategori => (
+                <button
+                  key={kategori.slug}
+                  onClick={() => handleFilterChange(kategori.slug!)}
+                  className={cn('fd-filter-btn', activeFilter === kategori.slug && 'active')}
+                >
+                  {kategori.nama}
+                </button>
+              ))}
+            </div>
+          )
+      }
+
+
+      {isLoadingDekorasi
+        ? (
+          <div className="fd-katalog-grid">
+            {Array(ITEMS_PER_PAGE).fill(0).map((_, i) => (
+              <KatalogCardSkeleton key={i} light />
+            ))}
+          </div>
+        )
+        : isErrorDekorasi
+          ? (
+            <ErrorState
+              message="Terjadi kesalahan saat memuat dekorasi."
+              onRetry={() => window.location.reload()}
+            />
+          )
+          : listDekorasi.length === 0
+            ? (
+              <EmptyState
+                title="Belum Ada Dekorasi"
+                message="Belum ada dekorasi untuk kategori ini."
+              />
+            )
+            : (
+              <div className="fd-katalog-grid">
+                {listDekorasi?.map(item => (
+                  <Link
+                    key={item.id}
+                    href={`/dekorasi/${item.slug}`}
+                    className="fd-katalog-card"
+                  >
+                    <div className="fd-katalog-card__img">
+                      {item.url_gambar ? (
+                        <Image
+                          src={item.url_gambar!}
+                          alt={item.nama ?? 'Dekorasi'}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        />
+                      ) : (
+                        <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>
+                          <span className="fd-img-placeholder__icon">💐</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="fd-katalog-card__body">
+                      <div className="fd-katalog-card__badge">{item.nama_kategori}</div>
+                      <p className="fd-katalog-card__name">{item.nama}</p>
+                      <p className="fd-katalog-card__price">Mulai {formatRupiah(item.harga!)}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )
+      }
+
+      {!isLoadingDekorasi && !isErrorDekorasi && (
+        <Pagination
+          totalItems={totalDekorasi}
+          itemsPerPage={ITEMS_PER_PAGE}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
         />
-      ) : (
-        <div className="fd-katalog-grid">
-          {listDekorasi?.map(item => (
-            <Link
-              key={item.id}
-              href={`/dekorasi/${item.slug}`}
-              className="fd-katalog-card"
-            >
-              <div className={"fd-katalog-card__img"}>
-                {item.url_gambar ? (
-                  <Image
-                    src={item.url_gambar!}
-                    alt={item.nama ?? "Dekorasi"}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                ) : (
-                  <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>
-                    <span className="fd-img-placeholder__icon">💐</span>
-                  </div>
-                )}
-              </div>
-              <div className="fd-katalog-card__body">
-                <div className="fd-katalog-card__badge">
-                  {item.nama_kategori}
-                </div>
-                <p className="fd-katalog-card__name">{item.nama}</p>
-                <p className="fd-katalog-card__price">Mulai {formatRupiah(item.harga!)}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
       )}
-
-      {/* Array(6).fill(0).map((_, i) => <KatalogCardSkeleton key={i} /> */}
-
-      <Pagination
-        totalItems={totalDekorasi}
-        itemsPerPage={ITEMS_PER_PAGE}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
-      />
     </section>
   )
 }

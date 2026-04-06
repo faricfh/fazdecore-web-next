@@ -3,7 +3,6 @@ import { formatRupiah } from "@/utils/currency";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import SwiperProduk from "@/features/main/home/widgets/SwiperProduk";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
 import ViewTracker from "@/features/main/dekorasi/components/ViewTracker";
 import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
@@ -130,7 +129,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
           </div>
         </div>
 
-        <div className="mt-12">
+        {/* <div className="mt-12">
           <h2 className="text-3xl font-semibold text-[#4e3a24] md:text-4xl">Rekomendasi Dekorasi Serupa</h2>
           <p className="mt-2 text-sm text-[#7a6c5b] md:text-base">
             Lihat beberapa pilihan lain dengan gaya atau rentang harga yang mirip.
@@ -152,7 +151,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
               <p className="text-base italic text-[#7f715f]">Belum ada rekomendasi untuk dekorasi ini.</p>
             )}
           </div>
-        </div>
+        </div> */}
       </section>
 
       <div className="bg-bar-main fixed inset-x-0 bottom-0 z-[65] border-t border-[#eadfcd] px-4 py-3 backdrop-blur md:hidden">

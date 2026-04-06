@@ -32,7 +32,7 @@ export default function PaketGrid() {
       <div className="fd-section">
         <div className="fd-paket-grid">
           {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-            <PaketCardSkeleton key={i} />
+            <PaketCardSkeleton key={i} light />
           ))}
         </div>
       </div>

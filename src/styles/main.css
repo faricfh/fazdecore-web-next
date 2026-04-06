@@ -1001,6 +1001,14 @@
     border-color: var(--color-fd-gold);
   }
 
+  .fd-filter-bar__error {
+    font-size: 0.75rem;
+    color: var(--color-fd-muted);
+    line-height: 1.4;
+    padding: 0.5rem 0;
+    margin-bottom: 1.5rem;
+  }
+
   .fd-katalog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2402,6 +2410,13 @@
   .fd-skel-katalog__price {
     height: 13px;
     width: 50%;
+  }
+
+  /* --- SKELETON FILTER BTN --- */
+
+  .fd-skel-filter-btn {
+    height: 30px;
+    border-radius: var(--radius-fd-sharp);
   }
 
   /* --- Testi card skeleton (dark bg) --- */
