@@ -2474,7 +2474,8 @@
   line-height: 1.3;
 }
 
-.fd-mobile-menu a:hover {
+.fd-mobile-menu a:hover,
+.fd-mobile-menu a.active {
   color: var(--color-fd-gold);
 }
 

@@ -72,6 +72,7 @@ export default function Navbar() {
             key={href}
             href={href}
             onClick={() => setMenuOpen(false)}
+            className={cn(pathname === href && 'active')}
           >
             {label}
           </Link>
