@@ -1,4 +1,6 @@
 import PengaturanService from '@/features/admin/pengaturan/api/pengaturan.service';
+import FacebookIcon from '@/shared/icons/FacebookIcon';
+import InstagramIcon from '@/shared/icons/InstagramIcon';
 import { Pengaturan } from '@/types/pengaturan';
 import Link from 'next/link'
 
@@ -45,6 +47,34 @@ export default async function Footer() {
           <li>{pengaturan?.email}</li>
           <li>{pengaturan?.alamat}</li>
         </ul>
+      </div>
+
+      <div>
+        <div className="fd-footer__title">Sosial Media</div>
+        <div className="fd-footer__social">
+          {pengaturan?.facebook && (
+            <a
+              href={pengaturan.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fd-footer__social-btn"
+              aria-label="Facebook FazDecore"
+            >
+              <FacebookIcon width={15} height={15} />
+            </a>
+          )}
+          {pengaturan?.instagram && (
+            <a
+              href={pengaturan.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fd-footer__social-btn"
+              aria-label="Instagram FazDecore"
+            >
+              <InstagramIcon width={15} height={15} />
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="fd-footer__copy">
