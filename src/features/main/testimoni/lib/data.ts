@@ -1,5 +1,5 @@
 export const stats = {
-  totalAcara: '500+',
+  totalAcara: '100+',
   rating: '4.9',
   kepuasan: '98%',
 }

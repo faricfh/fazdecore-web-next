@@ -2940,7 +2940,7 @@
   }
 
   /* --- SHARE BUTTONS --- */
-  
+
   .fd-share {
     display: flex;
     align-items: center;
@@ -2982,5 +2982,106 @@
     border-color: var(--color-fd-gold);
     color: var(--color-fd-gold);
     background: var(--color-fd-gold-6);
+  }
+
+  /* --- NOT FOUND --- */
+
+  .fd-notfound {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-fd-cream);
+  }
+
+  .fd-notfound__deco {
+    position: absolute;
+    font-family: var(--font-fd-serif);
+    font-size: 22rem;
+    font-weight: 600;
+    color: var(--color-fd-gold-6);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  .fd-notfound__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 480px;
+  }
+
+  .fd-notfound__tag {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-fd-gold);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .fd-notfound__tag::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 0.5px;
+    background: var(--color-fd-gold);
+    flex-shrink: 0;
+  }
+
+  .fd-notfound__title {
+    font-family: var(--font-fd-serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--color-fd-dark);
+    line-height: 1.1;
+  }
+
+  .fd-notfound__title em {
+    font-style: italic;
+    color: var(--color-fd-gold);
+  }
+
+  .fd-notfound__desc {
+    font-size: 0.9375rem;
+    color: var(--color-fd-muted);
+    line-height: 1.7;
+  }
+
+  .fd-notfound__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .fd-notfound__deco {
+      font-size: 12rem;
+    }
+    .fd-notfound__title {
+      font-size: 2rem;
+    }
+    .fd-notfound__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .fd-notfound__actions .fd-btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
 }

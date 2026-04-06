@@ -1,7 +1,6 @@
 "use client";
 
 import FacebookIcon from "@/shared/icons/FacebookIcon";
-import InstagramIcon from "@/shared/icons/InstagramIcon";
 import WhatsAppIcon from "@/shared/icons/WhatsAppIcon";
 import { Produk } from "@/types/produk";
 import { formatRupiah } from "@/utils/currency";

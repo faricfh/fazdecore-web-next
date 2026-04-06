@@ -1,25 +1,31 @@
-"use client";
+import Link from 'next/link'
+import { Button } from '@/components/public-ui/Button'
+import "@/styles/main.css";
 
 export default function NotFound() {
   return (
-    <div className="main-surface min-h-screen px-6">
-      <div className="container-section flex min-h-screen items-center justify-center py-16">
-        <div className="section-shell max-w-xl p-8 text-center sm:p-10">
-          <p className="section-kicker mb-2">404</p>
-          <h1 className="text-3xl font-semibold text-[#4e3a23] sm:text-4xl">Halaman Tidak Ditemukan</h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#766a5a] sm:text-base">
-            Halaman yang Anda cari tidak tersedia atau sudah dipindahkan. Silakan kembali ke beranda untuk
-            melanjutkan pencarian dekorasi.
-          </p>
-          <button
-            onClick={() => (window.location.href = "/")}
-            className="btn-gold mt-7"
-            type="button"
-          >
-            Kembali ke Beranda
-          </button>
+    <div className="fd-notfound">
+      <div className="fd-notfound__deco" aria-hidden>404</div>
+
+      <div className="fd-notfound__content">
+        <p className="fd-notfound__tag">Halaman Tidak Ditemukan</p>
+        <h1 className="fd-notfound__title">
+          Oops, Halaman <em>Tidak</em> Ada
+        </h1>
+        <p className="fd-notfound__desc">
+          Halaman yang Anda cari mungkin sudah dipindahkan, dihapus,
+          atau URL yang dimasukkan tidak sesuai.
+        </p>
+
+        <div className="fd-notfound__actions">
+          <Button variant="dark" asChild>
+            <Link href="/">Kembali ke Beranda</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link href="/dekorasi">Lihat Katalog</Link>
+          </Button>
         </div>
       </div>
     </div>
-  );
+  )
 }

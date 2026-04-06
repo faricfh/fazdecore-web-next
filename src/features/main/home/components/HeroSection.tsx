@@ -40,7 +40,7 @@ export default async function HeroSection() {
           />
         </div>
         <div className="fd-hero__badge">
-          <div className="fd-hero__badge-num">500+</div>
+          <div className="fd-hero__badge-num">100+</div>
           <div className="fd-hero__badge-text">Acara berhasil didekorasi</div>
         </div>
       </div>
