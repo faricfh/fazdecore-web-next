@@ -38,6 +38,18 @@ export default class PaketService {
     }
   }
 
+  static async getDetailPaketBySlug(slug: string): Promise<Paket | null> {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/by-slug/${slug}`;
+      const { data } = await apiClient.get<Paket>(url);
+      return data;
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.status == StatusCode.NOT_FOUND) return null;
+      throw error;
+    }
+  }
+
   static async save(body: FormData): Promise<Paket> {
     const id = body.get("id");
     const url = id

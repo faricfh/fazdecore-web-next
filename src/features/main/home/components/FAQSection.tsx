@@ -1,69 +1,57 @@
-import Link from "next/link";
-import { FAQS, FAQ_HOME_COUNT } from "@/features/main/faq/data";
+'use client'
+
+import { useState } from 'react'
+import { SectionTag } from '@/components/public-ui/SectionTag'
+
+const faqItems = [
+  {
+    q: 'Apakah FazDecore menyediakan jasa dekorasi murah di Bandung?',
+    a: 'Ya. FazDecore fokus pada jasa dekorasi Bandung dengan harga terjangkau untuk berbagai jenis acara, disesuaikan dengan tema dan anggaran tanpa mengurangi kualitas.',
+  },
+  {
+    q: 'Apa saja layanan yang tersedia?',
+    a: 'Dekorasi akad nikah, lamaran, ulang tahun, khitanan, aqiqah, dekorasi rumah, panggung, photobooth, dan event perusahaan di wilayah Bandung dan sekitarnya.',
+  },
+  {
+    q: 'Bagaimana cara memesan layanan FazDecore?',
+    a: 'Hubungi kami via WhatsApp atau formulir kontak. Tim akan menjadwalkan konsultasi dan menyiapkan penawaran sesuai kebutuhan Anda.',
+  },
+  {
+    q: 'Apakah bisa custom sesuai tema dan budget?',
+    a: 'Tentu. Semua paket bisa dikustomisasi sesuai tema dan budget. Konsultasikan kebutuhan Anda dan tim kami akan memberikan solusi terbaik.',
+  },
+]
 
 export default function FAQSection() {
-  const visibleFaqs = FAQS.slice(0, FAQ_HOME_COUNT);
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <section className="container-section py-12 md:py-16">
-      <div className="section-shell grid gap-8 p-6 md:grid-cols-[0.95fr_1.3fr] md:p-8 lg:p-10">
-        <div>
-          <p className="section-kicker mb-2">FAQ</p>
-          <h2 className="section-title text-3xl md:text-4xl">Pertanyaan yang Sering Diajukan</h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#776b5d] md:text-base">
-            Ringkasan cepat terkait layanan, paket, dan proses kerja FazDecore agar Anda bisa mengambil keputusan lebih
-            mudah.
-          </p>
-          <Link
-            href="/faq"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#c5a46d] underline-offset-4 hover:underline"
-          >
-            Lihat semua pertanyaan
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
+    <section className="fd-section text-center">
+      <SectionTag centered>FAQ</SectionTag>
+      <h2
+        className="heading-display mb-10"
+        style={{ fontSize: '2.25rem' }}
+      >
+        Yang Sering <em>Ditanyakan</em>
+      </h2>
 
-        <div className="space-y-4">
-          {visibleFaqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className="rounded-2xl border border-[#e7dccb] bg-[#fffdfa] p-5"
-              data-aos="fade-up"
-              data-aos-delay={index * 90}
-            >
-              <h3 className="text-lg font-semibold text-[#4f3d24]">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#776b5d] md:text-base">{faq.answer}</p>
-            </div>
-          ))}
-
+      <div className="fd-faq-wrap">
+        {faqItems.map((item, i) => (
           <div
-            className="rounded-2xl border border-dashed border-[#e7dccb] bg-[#fdf8f2] p-5 text-center"
-            data-aos="fade-up"
-            data-aos-delay={FAQ_HOME_COUNT * 90}
+            key={i}
+            className={`fd-faq-item${openIndex === i ? ' open' : ''}`}
           >
-            <p className="text-sm text-[#776b5d]">
-              Masih ada pertanyaan lain?{" "}
-              <Link href="/faq" className="font-medium text-[#c5a46d] underline-offset-4 hover:underline">
-                Baca halaman FAQ lengkap
-              </Link>
-            </p>
+            <div
+              className="fd-faq-item__q"
+              onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            >
+              {item.q}
+              <span className="fd-faq-item__icon">+</span>
+            </div>
+            <div className="fd-faq-item__a">{item.a}</div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
-  );
+  )
 }

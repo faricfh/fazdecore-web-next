@@ -1,8 +1,12 @@
-import LayananContentSection from "@/features/main/layanan/components/LayananContentSection";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 import ProfessionalServiceJsonLd from "@/features/main/seo/components/ProfessionalServiceJsonLd";
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
+import LayananHero from "@/features/main/layanan/components/LayananHero";
+import LayananList from "@/features/main/layanan/components/LayananList";
+import ProsesKerja from "@/features/main/layanan/components/ProsesKerja";
+import AreaPelayanan from "@/features/main/layanan/components/AreaPelayanan";
+import CTASection from "@/components/public-ui/CTASection";;
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara — FazDecore";
 const PAGE_DESCRIPTION =
@@ -52,18 +56,15 @@ export default function LayananPage() {
       />
       <ProfessionalServiceJsonLd />
 
-      <section className="container-section pt-10 pb-0 md:pt-12">
-        <div className="mb-2">
-          <p className="section-kicker mb-2">Layanan Kami</p>
-          <h1 className="section-title text-4xl">Jasa Dekorasi Profesional Bandung</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
-            Semua yang Anda butuhkan untuk acara yang berkesan — mulai dari konsultasi tema,
-            pemilihan properti, hingga eksekusi dekorasi di lokasi Anda.
-          </p>
-        </div>
-      </section>
+      <LayananHero />
+      <LayananList />
+      <ProsesKerja />
+      <AreaPelayanan />
 
-      <LayananContentSection />
+      <CTASection
+        title="Siap Wujudkan Acara Impian?"
+        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+      />
     </>
   );
 }

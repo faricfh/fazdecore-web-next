@@ -1,10 +1,8 @@
-import FilterDekorasi from "@/features/main/dekorasi/components/FilterDekorasi";
-import GridDekorasi from "@/features/main/dekorasi/components/GridDekorasi";
-import { ProdukFilterProvider } from "@/features/main/dekorasi/hooks/useProdukFilter";
-import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
-import { Suspense } from "react";
 import { ABSOLUTE_URL } from "@/constants/site";
+import PageHero from "@/components/public-ui/PageHero";
+import CTASection from "@/components/public-ui/CTASection";
+import KatalogGrid from "@/features/main/dekorasi/components/KatalogGrid";
 
 export const metadata: Metadata = {
   title: "Katalog Dekorasi Bandung",
@@ -22,25 +20,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Dekorasi() {
-  const listKategori = await KategoriService.getAllKategori();
+export default async function DekorasiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ kategori?: string; page?: string }>;
+}) {
+  const { kategori, page } = await searchParams;
 
   return (
-    <section className="container-section py-10 md:py-12">
-      <div className="mb-8">
-        <p className="section-kicker mb-2">Katalog FazDecore</p>
-        <h1 className="section-title text-4xl">Temukan Dekorasi Sesuai Budget dan Konsep</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
-          Gunakan filter kategori dan harga untuk mempercepat pencarian paket dekorasi yang tepat untuk acara Anda.
-        </p>
-      </div>
-
-      <Suspense fallback={<p className="text-[#776b5a]">Memuat konten...</p>}>
-        <ProdukFilterProvider>
-          <FilterDekorasi listKategori={listKategori} />
-          <GridDekorasi />
-        </ProdukFilterProvider>
-      </Suspense>
-    </section>
+    <>
+      <PageHero
+        tag="Katalog Lengkap"
+        title={<>Temukan Dekorasi <em className="italic text-fd-gold">Sesuai</em> Kebutuhan</>}
+        subtitle="Gunakan filter kategori untuk menemukan paket dekorasi yang tepat untuk acara Anda."
+      />
+      <KatalogGrid
+        kategori={kategori ?? "semua"}
+        page={Number(page) || 1}
+      />
+      <CTASection
+        title="Tidak Menemukan yang Dicari?"
+        subtitle="Konsultasikan kebutuhan khusus Anda — kami bisa custom sesuai tema apapun"
+        buttonLabel="Konsultasi Gratis"
+      />
+    </>
   );
 }

@@ -5,8 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import useScrollPosition from "@/hooks/useScrollPosition";
 import useMenuToggle from "@/hooks/useMenuToggle";
-import HubungiButton from "@/features/main/home/components/HubungiButton";
 import NavLinks from "./NavLinks";
+import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 
 export default function Header() {
   const isScrolled = useScrollPosition(24);
@@ -21,9 +21,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        isScrolled ? "header-scrolled backdrop-blur" : "header-default"
-      }`}
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${isScrolled ? "header-scrolled backdrop-blur" : "header-default"
+        }`}
     >
       <nav className="container-section py-3">
         <div className="flex flex-wrap items-center justify-between">
@@ -33,7 +32,7 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-2 lg:order-2">
-            <HubungiButton className="btn-gold !hidden px-4 py-2 text-sm lg:!inline-flex">Hubungi Kami</HubungiButton>
+            <WhatsAppButton className="btn-gold !hidden px-4 py-2 text-sm lg:!inline-flex">Hubungi Kami</WhatsAppButton>
             <button
               onClick={toggleMenu}
               type="button"
@@ -98,7 +97,7 @@ export default function Header() {
             <NavLinks variant="overlay" onNavigate={closeMenu} />
           </div>
           <div className="border-t border-[#e8dfd1] px-6 pb-10 pt-5">
-            <HubungiButton className="btn-gold w-full py-3 text-base">Hubungi Kami</HubungiButton>
+            <WhatsAppButton className="btn-gold w-full py-3 text-base">Hubungi Kami</WhatsAppButton>
           </div>
         </div>
       )}

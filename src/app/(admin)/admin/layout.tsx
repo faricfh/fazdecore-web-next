@@ -1,9 +1,7 @@
-import AdminLayout from '@/layouts/admin/AdminLayout';
-import '@/styles/shadcn/main.css'
-import NextTopLoader from 'nextjs-toploader';
+import AdminLayout from "@/layouts/admin/AdminLayout";
+import "@/styles/shadcn/main.css";
+import NextTopLoader from "nextjs-toploader";
 import { Metadata } from "next";
-
-import React from "react";
 
 export const metadata: Metadata = {
   robots: {
@@ -19,15 +17,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Layout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <AdminLayout>
-      <NextTopLoader showSpinner={false} color='var(--primary)' />
-      {children}
-    </AdminLayout>
+    <>
+      <NextTopLoader showSpinner={false} color="var(--primary)" />
+      <AdminLayout>{children}</AdminLayout>
+    </>
   );
 }

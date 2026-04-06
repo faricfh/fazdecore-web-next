@@ -1,7 +1,8 @@
-import KategoriItem from "@/features/main/kategori/components/KategoriItem";
-import KategoriService from "@features/admin/kategori/api/kategori.service";
 import { Metadata } from "next";
 import { ABSOLUTE_URL } from "@/constants/site";
+import PageHero from "@/components/public-ui/PageHero";
+import KategoriGrid from "@/features/main/kategori/components/KategoriGrid";
+import CTASection from "@/components/public-ui/CTASection";;
 
 export const metadata: Metadata = {
   title: "Kategori Dekorasi Acara Bandung",
@@ -19,24 +20,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Kategori() {
-  const listKategori = await KategoriService.getAllKategori();
-
+export default function Kategori() {
   return (
-    <section className="container-section py-10 md:py-12">
-      <div className="mb-8">
-        <p className="section-kicker mb-2">Jelajahi Tema</p>
-        <h1 className="section-title text-4xl">Kategori Dekorasi yang Tersedia</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#786b5b] md:text-base">
-          Pilih kategori acara untuk menemukan inspirasi dekorasi yang paling relevan dengan momen spesial Anda.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {listKategori.map((kategori, index) => (
-          <KategoriItem key={index} kategori={kategori} />
-        ))}
-      </div>
-    </section>
+    <>
+      <PageHero
+        tag="Jelajahi Tema"
+        title={<>Kategori Dekorasi <em className="italic text-fd-gold">yang Tersedia</em></>}
+        subtitle="Pilih kategori acara untuk menemukan inspirasi dekorasi yang paling relevan dengan momen spesial Anda."
+      />
+      <KategoriGrid />
+      <CTASection
+        title="Tidak Menemukan Kategori yang Pas?"
+        subtitle="Kami melayani custom dekorasi untuk tema apapun"
+        buttonLabel="Konsultasi Gratis"
+      />
+    </>
   );
 }

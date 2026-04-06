@@ -1,12 +1,7 @@
-import CTASection from "@/features/main/home/components/CTASection";
 import FAQSection from "@/features/main/home/components/FAQSection";
 import GaleriSection from "@/features/main/home/components/GaleriSection";
 import HeroSection from "@/features/main/home/components/HeroSection";
-import JadwalSection from "@/features/main/home/components/JadwalSection";
 import KategoriSection from "@/features/main/home/components/KategoriSection";
-import PaketSection from "@/features/main/home/components/PaketSection";
-import SliderProdukPopuler from "@/features/main/home/components/SliderProdukPopuler";
-import SliderProdukTerbaru from "@/features/main/home/components/SliderProdukTerbaru";
 import TestimoniSection from "@/features/main/home/components/TestimoniSection";
 import FaqJsonLd from "@/features/main/seo/components/FaqJsonLd";
 import ProfessionalServiceJsonLd from "@/features/main/seo/components/ProfessionalServiceJsonLd";
@@ -14,6 +9,11 @@ import WebSiteJsonLd from "@/features/main/seo/components/WebSiteJsonLd";
 import ServiceCatalogJsonLd from "@/features/main/seo/components/ServiceCatalogJsonLd";
 import { Metadata } from "next";
 import { SITE_LOGO } from "@/constants/site";
+import JadwalSection from "@/features/main/home/components/JadwalSection";
+import StripSection from "@/features/main/home/components/StripSection";
+import ProdukPopulerSection from "@/features/main/home/components/ProdukPopulerSection";
+import ProdukTerbaruSection from "@/features/main/home/components/ProdukTerbaruSection";
+import CTASection from "@/components/public-ui/CTASection";
 
 const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
 const PAGE_DESCRIPTION =
@@ -67,32 +67,18 @@ export default function Home() {
       <FaqJsonLd />
 
       <HeroSection />
-
-      <div className="home-bg-katalog">
-        <KategoriSection />
-        <SliderProdukPopuler />
-        <SliderProdukTerbaru />
-      </div>
-
-      {/* Paket Dekorasi */}
-      <div className="home-bg-paket">
-        <PaketSection />
-      </div>
-
-      <div className="home-bg-trust">
-        <GaleriSection />
-        <TestimoniSection />
-        <FAQSection />
-      </div>
-
-      {/* Cek Ketersediaan Jadwal */}
-      <div className="home-bg-jadwal">
-        <JadwalSection />
-      </div>
-
-      <div className="home-bg-closing">
-        <CTASection />
-      </div>
+      <StripSection />
+      <KategoriSection />
+      <ProdukPopulerSection />
+      <ProdukTerbaruSection />
+      <GaleriSection />
+      <TestimoniSection />
+      <JadwalSection />
+      <FAQSection />
+      <CTASection
+        title="Siap Wujudkan Dekorasi Impian?"
+        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+      />
     </>
   );
 }

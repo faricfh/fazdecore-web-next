@@ -1,18 +1,35 @@
-import GaleriService from "@features/admin/galeri/api/galeri.service";
-import GridGaleri from "./GridGaleri";
+import Link from 'next/link'
+import { SectionTag } from '@/components/public-ui/SectionTag'
+import GaleriItemSkeleton from '../../galeri/components/GaleriItemSkeleton'
+import { Suspense } from 'react'
+import GaleriGrid from '../../galeri/components/GaleriGrid'
 
-export default async function GaleriSection() {
-  const { data: listGaleri } = await GaleriService.getListGaleri({
-    perPage: 10,
-  });
+export default function GaleriSection() {
+  const SKELETON_COUNT = 6
 
   return (
-    <section className="container-section py-10 md:py-12">
-      <div className="mb-7 text-center">
-        <p className="section-kicker mb-2">Portofolio Terpilih</p>
-        <h2 className="section-title text-3xl md:text-4xl">Galeri Karya FazDecore</h2>
+    <section className="fd-section">
+      <div className="fd-section__header">
+        <div>
+          <SectionTag>Portofolio</SectionTag>
+          <h2 className="heading-display" style={{ fontSize: '2.25rem' }}>
+            Galeri <em>Karya</em> Kami
+          </h2>
+        </div>
+        <Link href="/galeri" className="fd-section__link">
+          Lihat Semua →
+        </Link>
       </div>
-      <GridGaleri listGaleri={listGaleri} />
+
+      <Suspense fallback={
+        <div className="fd-galeri-grid">
+          {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
+            <GaleriItemSkeleton key={i} index={i} />
+          ))}
+        </div>
+      }>
+        <GaleriGrid />
+      </Suspense>
     </section>
-  );
+  )
 }

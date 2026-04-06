@@ -1,8 +1,6 @@
-import '@/styles/shadcn/main.css'
-import NextTopLoader from 'nextjs-toploader';
+import "@/styles/shadcn/main.css";
+import NextTopLoader from "nextjs-toploader";
 import { Metadata } from "next";
-
-import React from "react";
 
 export const metadata: Metadata = {
   robots: {
@@ -18,13 +16,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <NextTopLoader showSpinner={false} color='var(--primary)' />
-        {children}
+    <>
+      <NextTopLoader showSpinner={false} color="var(--primary)" />
+      <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+        <div className="w-full max-w-sm">{children}</div>
       </div>
-    </div>
+    </>
   );
 }
