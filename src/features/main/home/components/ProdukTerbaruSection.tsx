@@ -6,6 +6,7 @@ import { ProdukGridSkeleton } from '../../produk/components/ProdukGridSkeleton'
 async function ProdukTerbaruContent() {
   const { data: listProduk } = await ProdukService.getListProduk({
     perPage: 3,
+    sort: "-created_at",
   });
 
   return (

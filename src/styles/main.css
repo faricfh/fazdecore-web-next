@@ -396,6 +396,7 @@
 
   .fd-hero__right {
     position: relative;
+    overflow: hidden;
     background: var(--color-fd-dark-2);
   }
 
@@ -416,12 +417,14 @@
 
   .fd-hero__badge {
     position: absolute;
-    bottom: 2rem;
     left: -1.5rem;
+    bottom: 2.5rem;
     background: var(--color-fd-cream);
-    padding: 1rem 1.2rem;
+    padding: 1rem 1.5rem;
     border-radius: var(--radius-fd-sharp);
+    box-shadow: 0 4px 24px var(--color-fd-dark-18);
     min-width: 160px;
+    z-index: 2;
   }
 
   .fd-hero__badge-num {
@@ -2083,8 +2086,8 @@
     min-height: 320px;
   }
   .fd-hero__badge {
-    left: 1rem;
-    bottom: 1rem;
+    left: 1.5rem;
+    bottom: 1.5rem;
   }
 
   /* Section padding */
@@ -2274,6 +2277,19 @@
   }
   .fd-hero__img {
     min-height: 260px;
+  }
+
+  .fd-hero__badge {
+    left: 1rem;
+    bottom: 1rem;
+    min-width: unset;
+    padding: 0.75rem 1rem;
+  }
+  .fd-hero__badge-num {
+    font-size: 1.375rem;
+  }
+  .fd-hero__badge-text {
+    font-size: 0.625rem;
   }
 
   /* Section */
