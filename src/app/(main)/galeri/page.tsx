@@ -1,16 +1,54 @@
-import PageHero from "@/components/public-ui/PageHero"
-import GaleriGridFull from "@/features/main/galeri/components/GaleriGridFull"
+import { Metadata } from "next";
+import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
+import PageHero from "@/components/public-ui/PageHero";
+import GaleriGridFull from "@/features/main/galeri/components/GaleriGridFull";
 import CTASection from "@/components/public-ui/CTASection";
+import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
+const PAGE_TITLE = "Galeri Karya Dekorasi FazDecore Bandung";
+const PAGE_DESCRIPTION =
+  "Lihat portofolio dan galeri karya dekorasi FazDecore Bandung. Dokumentasi dekorasi akad nikah, ulang tahun, khitanan, aqiqah, dan berbagai acara spesial lainnya.";
 
-export const metadata = {
-  title: 'Galeri Karya — FazDecore',
-  description: 'Kumpulan portofolio dekorasi FazDecore untuk berbagai acara di Bandung.',
-}
+export const metadata: Metadata = {
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    "galeri dekorasi bandung",
+    "portofolio dekorasi bandung",
+    "foto dekorasi bandung",
+    "contoh dekorasi bandung",
+    "hasil dekorasi fazdecore",
+    "dekorasi akad nikah bandung",
+    "dekorasi ulang tahun bandung",
+    "inspirasi dekorasi bandung",
+  ],
+  alternates: { canonical: ABSOLUTE_URL("/galeri") },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: ABSOLUTE_URL("/galeri"),
+    type: "website",
+    locale: "id_ID",
+    images: [
+      {
+        url: SITE_LOGO,
+        width: 1200,
+        height: 630,
+        alt: "Galeri Karya Dekorasi FazDecore Bandung",
+      },
+    ],
+  },
+};
 
 export default function GaleriPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", url: SITE_URL },
+          { name: "Galeri Karya", url: ABSOLUTE_URL("/galeri") },
+        ]}
+      />
       <PageHero
         tag="Portofolio"
         title={<>Galeri <em>Karya</em> Kami</>}

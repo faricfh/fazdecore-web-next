@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import PaketService from "@features/admin/paket/api/paket.service";
-import { ABSOLUTE_URL } from "@/constants/site";
+import { ABSOLUTE_URL, SITE_URL } from "@/constants/site";
 import { Button } from "@/components/public-ui/Button";
-import CTASection from "@/components/public-ui/CTASection";;
+import CTASection from "@/components/public-ui/CTASection";
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { formatRupiah } from "@/utils/currency";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
+import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
+import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,15 +23,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Paket Tidak Ditemukan" }
   };
 
+  const title = `${paket.nama} — Paket Dekorasi Murah Bandung`;
+  const description = paket.deskripsi ?? `Paket dekorasi ${paket.nama} dari FazDecore Bandung. Harga terjangkau untuk acara spesial Anda.`;
+  const url = ABSOLUTE_URL(`/paket/${slug}`);
   return {
-    title: `${paket.nama} — Paket Dekorasi FazDecore`,
-    description: paket.deskripsi ?? `Detail paket dekorasi ${paket.nama} dari FazDecore Bandung.`,
-    alternates: { canonical: ABSOLUTE_URL(`/paket/${slug}`) },
+    title,
+    description,
+    keywords: [
+      paket.nama ?? "",
+      "paket dekorasi bandung",
+      "paket dekorasi murah bandung",
+      "jasa dekorasi bandung",
+      "sewa dekorasi bandung",
+    ].filter(Boolean),
+    alternates: { canonical: url },
     openGraph: {
-      title: `${paket.nama} — FazDecore`,
-      description: paket.deskripsi ?? "",
-      url: ABSOLUTE_URL(`/paket/${slug}`),
-      images: paket.url_gambar ? [{ url: paket.url_gambar, alt: paket.nama ?? "" }] : [],
+      title,
+      description,
+      url,
+      type: "website",
+      locale: "id_ID",
+      images: paket.url_gambar ? [{ url: paket.url_gambar, width: 1200, height: 630, alt: paket.nama ?? "Paket Dekorasi Bandung" }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: paket.url_gambar ? [paket.url_gambar] : undefined,
     },
   };
 }
@@ -45,8 +65,27 @@ export default async function PaketDetailPage({ params }: Props) {
 
   const items = paket.items || [];
 
+  const url = ABSOLUTE_URL(`/paket/${slug}`);
+
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", url: SITE_URL },
+          { name: "Paket Dekorasi", url: ABSOLUTE_URL("/paket") },
+          { name: paket.nama ?? "Detail Paket", url },
+        ]}
+      />
+      {paket.harga_min && (
+        <ProductJsonLd
+          name={paket.nama ?? "Paket Dekorasi Bandung"}
+          url={url}
+          description={paket.deskripsi ?? undefined}
+          images={paket.url_gambar ? [paket.url_gambar] : []}
+          category="Paket Dekorasi"
+          offer={{ price: paket.harga_min, availability: "InStock" }}
+        />
+      )}
       {/* Breadcrumb */}
       <div className="fd-paket-detail-breadcrumb">
         <Link href="/paket" className="fd-paket-detail-breadcrumb__back">

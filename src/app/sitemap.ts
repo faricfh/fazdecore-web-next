@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
-      url: `${SITE_URL}/faq`,
+      url: `${SITE_URL}/galeri`,
       changeFrequency: "monthly",
       priority: 0.6,
     },

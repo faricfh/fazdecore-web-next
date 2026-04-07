@@ -1,26 +1,55 @@
 import { Metadata } from "next";
-import { ABSOLUTE_URL } from "@/constants/site";
+import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
 import PaketGrid from "@/features/main/paket/components/PaketGrid";
-import CTASection from "@/components/public-ui/CTASection";;
+import CTASection from "@/components/public-ui/CTASection";
+import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+
+const PAGE_TITLE = "Paket Dekorasi Bandung Lengkap & Terjangkau";
+const PAGE_DESCRIPTION =
+  "Pilih paket dekorasi lengkap FazDecore di Bandung. Paket Basic hingga Premium untuk pernikahan, ulang tahun, khitanan, aqiqah, dan acara spesial lainnya dengan harga terjangkau.";
 
 export const metadata: Metadata = {
-  title: "Paket Dekorasi Bandung — FazDecore",
-  description:
-    "Pilih paket dekorasi lengkap FazDecore di Bandung. Paket Basic, Silver, hingga Premium untuk segala jenis acara dengan harga terjangkau.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    "paket dekorasi bandung",
+    "paket dekorasi murah bandung",
+    "paket dekorasi pernikahan bandung",
+    "paket dekorasi ulang tahun bandung",
+    "paket dekorasi lengkap bandung",
+    "harga paket dekorasi bandung",
+    "paket dekorasi akad nikah bandung",
+    "bundel dekorasi bandung",
+    "jasa dekorasi bandung murah",
+  ],
   alternates: { canonical: ABSOLUTE_URL("/paket") },
   openGraph: {
-    title: "Paket Dekorasi Bandung — FazDecore",
-    description:
-      "Temukan paket dekorasi terbaik FazDecore untuk acara pernikahan, ulang tahun, dan acara spesial lainnya.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     url: ABSOLUTE_URL("/paket"),
     type: "website",
+    locale: "id_ID",
+    images: [
+      {
+        url: SITE_LOGO,
+        width: 1200,
+        height: 630,
+        alt: "Paket Dekorasi FazDecore Bandung",
+      },
+    ],
   },
 };
 
 export default function PaketPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", url: SITE_URL },
+          { name: "Paket Dekorasi", url: ABSOLUTE_URL("/paket") },
+        ]}
+      />
       <PageHero
         tag="Layanan Bundel"
         title={<>Paket Dekorasi <em className="italic text-fd-gold">FazDecore</em></>}

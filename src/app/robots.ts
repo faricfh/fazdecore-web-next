@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/dekorasi", "/kategori"],
+      allow: ["/", "/dekorasi", "/paket", "/layanan", "/kategori", "/galeri", "/testimoni"],
       disallow: ["/admin", "/login"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

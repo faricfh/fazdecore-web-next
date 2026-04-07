@@ -3,13 +3,18 @@ import { formatRupiah } from "@/utils/currency";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ABSOLUTE_URL } from "@/constants/site";
+import { ABSOLUTE_URL, SITE_URL } from "@/constants/site";
 import Link from "next/link";
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { Button } from "@/components/public-ui/Button";
 import CTASection from "@/components/public-ui/CTASection";
 import ViewTracker from "@/features/main/dekorasi/components/ViewTracker";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
+import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
+import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+
+const stripHtml = (html?: string | null) =>
+  html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -17,26 +22,36 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!produk) {
     return { title: "Dekorasi Tidak Ditemukan" };
   }
-  const stripHtml = (html?: string | null) =>
-    html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined;
   const description = stripHtml(produk.deskripsi)?.slice(0, 160);
   const url = ABSOLUTE_URL(`/dekorasi/${slug}`);
+  const title = produk.nama
+    ? `${produk.nama} — Dekorasi Murah Bandung`
+    : "Detail Dekorasi Bandung";
   return {
-    title: produk.nama ?? "Detail Dekorasi",
+    title,
     description,
+    keywords: [
+      produk.nama ?? "",
+      "dekorasi bandung",
+      "dekorasi murah bandung",
+      produk.nama_kategori ?? "",
+      "jasa dekorasi bandung",
+      "sewa dekorasi bandung",
+    ].filter(Boolean),
     alternates: { canonical: url },
     openGraph: {
-      title: produk.nama ?? "Detail Dekorasi",
+      title,
       description,
       url,
       type: "website",
+      locale: "id_ID",
       images: produk.url_gambar
-        ? [{ url: produk.url_gambar, width: 1200, height: 630, alt: produk.nama ?? "Dekorasi" }]
+        ? [{ url: produk.url_gambar, width: 1200, height: 630, alt: produk.nama ?? "Dekorasi Bandung" }]
         : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: produk.nama ?? "Detail Dekorasi",
+      title,
       description,
       images: produk.url_gambar ? [produk.url_gambar] : undefined,
     },
@@ -56,8 +71,29 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
     notFound();
   }
 
+  const url = ABSOLUTE_URL(`/dekorasi/${slug}`);
+  const description = stripHtml(produk.deskripsi)?.slice(0, 160);
+
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", url: SITE_URL },
+          { name: "Katalog Dekorasi", url: ABSOLUTE_URL("/dekorasi") },
+          { name: produk.nama ?? "Detail Dekorasi", url },
+        ]}
+      />
+      {produk.harga && (
+        <ProductJsonLd
+          name={produk.nama ?? "Dekorasi Bandung"}
+          url={url}
+          description={description}
+          images={produk.url_gambar ? [produk.url_gambar] : []}
+          sku={produk.id}
+          category={produk.nama_kategori}
+          offer={{ price: produk.harga, availability: "InStock" }}
+        />
+      )}
       <ViewTracker produkId={produk.id!} />
       {/* Breadcrumb */}
       <div className="fd-paket-detail-breadcrumb">
