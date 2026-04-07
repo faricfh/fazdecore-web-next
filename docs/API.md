@@ -841,6 +841,27 @@ GET /api/paket/by-slug/{slug}
 
 ---
 
+### Urutan Terakhir Paket
+```
+GET /api/paket/last-urutan
+```
+> Publik. Mengembalikan nilai `urutan` tertinggi yang sudah ada, berguna untuk menentukan urutan paket baru.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Urutan terakhir paket berhasil diambil",
+  "data": {
+    "urutan": 5
+  }
+}
+```
+
+> Jika belum ada paket, `urutan` bernilai `0`.
+
+---
+
 ### Tambah Paket
 ```
 POST /api/paket
@@ -858,21 +879,107 @@ POST /api/paket
 | `is_featured` | boolean | Tidak | Default false |
 | `is_active` | boolean | Tidak | Default true |
 | `urutan` | integer | Tidak | Urutan tampil, default 0 |
+| `items` | array | Tidak | Daftar item paket yang akan dibuat sekaligus |
+| `items[].nama` | string | Ya* | Maks 255 karakter. *Wajib jika `items` diisi |
+| `items[].urutan` | integer | Tidak | Default 0 |
+
+**Contoh request dengan items:**
+```json
+{
+  "nama": "Paket Silver",
+  "harga_min": 3000000,
+  "harga_max": 5000000,
+  "urutan": 2,
+  "items": [
+    { "nama": "Backdrop 3x4 meter", "urutan": 1 },
+    { "nama": "Meja dan kursi hias", "urutan": 2 },
+    { "nama": "Free konsultasi desain", "urutan": 3 }
+  ]
+}
+```
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Paket berhasil disimpan",
+  "data": {
+    "id": 1,
+    "slug": "paket-silver",
+    "nama": "Paket Silver",
+    "harga_min": 3000000,
+    "harga_max": 5000000,
+    "urutan": 2,
+    "items": [
+      { "id": 1, "id_paket": 1, "nama": "Backdrop 3x4 meter", "urutan": 1 },
+      { "id": 2, "id_paket": 1, "nama": "Meja dan kursi hias", "urutan": 2 },
+      { "id": 3, "id_paket": 1, "nama": "Free konsultasi desain", "urutan": 3 }
+    ]
+  }
+}
+```
 
 ---
 
-### Update & Hapus Paket
+### Update Paket
 ```
-PUT    /api/paket/{id}
+PUT /api/paket/{id}
+```
+> Auth. `Content-Type: multipart/form-data`. Semua field opsional.
+
+| Field | Tipe | Wajib | Keterangan |
+|-------|------|-------|------------|
+| `nama` | string | Tidak | Maks 150 karakter |
+| `slug` | string | Tidak | |
+| `deskripsi` | string | Tidak | |
+| `harga_min` | integer | Tidak | |
+| `harga_max` | integer | Tidak | |
+| `gambar` | file | Tidak | jpeg/png/jpg, maks 2MB |
+| `is_featured` | boolean | Tidak | |
+| `is_active` | boolean | Tidak | |
+| `urutan` | integer | Tidak | |
+| `items` | array | Tidak | Sync penuh daftar item paket (lihat keterangan di bawah) |
+| `items[].id` | integer | Tidak | ID item yang sudah ada untuk diupdate. Kosongkan untuk item baru |
+| `items[].nama` | string | Ya* | *Wajib jika `items` diisi |
+| `items[].urutan` | integer | Tidak | Default 0 |
+
+**Perilaku field `items` saat update:**
+- Jika `items` **dikirim** → sync penuh: item dengan `id` diupdate, item tanpa `id` dibuat baru, item di DB yang tidak ada dalam payload dihapus.
+- Jika `items` **tidak dikirim** → items tidak disentuh.
+
+**Contoh request sync items:**
+```json
+{
+  "items": [
+    { "id": 1, "nama": "Backdrop 3x4 meter (update)", "urutan": 1 },
+    { "nama": "Item baru tambahan", "urutan": 4 }
+  ]
+}
+```
+
+> Item dengan `id: 2` dan `id: 3` yang sebelumnya ada akan dihapus karena tidak disertakan.
+
+---
+
+### Hapus Paket
+```
 DELETE /api/paket/{id}
 ```
-> Auth. Update: semua field opsional.
+> Auth. Menghapus paket beserta seluruh items-nya sekaligus.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Paket berhasil dihapus"
+}
+```
 
 ---
 
 ## PAKET ITEM
 
-Daftar isi/keuntungan dalam setiap paket.
+Daftar isi/keuntungan dalam setiap paket. Untuk tambah/update/hapus item secara massal, gunakan field `items` pada endpoint Tambah/Update Paket. Endpoint di bawah digunakan untuk operasi per-item secara individual.
 
 ### Daftar Item Milik Paket
 ```
@@ -892,7 +999,28 @@ GET /api/paket/{id}/items
 
 ---
 
-### Tambah Item Paket
+### Urutan Terakhir Item dalam Paket
+```
+GET /api/paket/{id}/items/last-urutan
+```
+> Publik. Mengembalikan nilai `urutan` tertinggi dari items milik paket tertentu, berguna untuk menentukan urutan item baru.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Urutan terakhir paket item berhasil diambil",
+  "data": {
+    "urutan": 3
+  }
+}
+```
+
+> Jika paket belum memiliki item, `urutan` bernilai `0`.
+
+---
+
+### Tambah Item Paket (individual)
 ```
 POST /api/paket-item
 ```
@@ -906,7 +1034,7 @@ POST /api/paket-item
 
 ---
 
-### Detail, Update, Hapus Item
+### Detail, Update, Hapus Item (individual)
 ```
 GET    /api/paket-item/{id}
 PUT    /api/paket-item/{id}

@@ -69,8 +69,8 @@ export default function KatalogGrid({ kategori, page }: Props) {
       ProdukService.getListProduk({
         page: currentPage,
         perPage: ITEMS_PER_PAGE,
-        kategori:
-          currentKategori !== 'semua' ? currentKategori : undefined,
+        kategori: currentKategori !== 'semua' ? currentKategori : undefined,
+        sort: '-created_at'
       }),
   })
 
