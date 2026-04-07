@@ -15,7 +15,7 @@ export function useSaveGaleri<TFieldValues extends FieldValues>(
       return await GaleriService.save(formData);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/"]);
+      revalidatePublicPaths(["/", "/galeri"]);
       form.clearErrors();
       opts?.onSuccess?.();
     },

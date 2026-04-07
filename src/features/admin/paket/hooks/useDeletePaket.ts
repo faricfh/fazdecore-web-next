@@ -9,7 +9,7 @@ export default function useDeletePaket(onDeleted?: () => void) {
   return useMutation({
     mutationFn: (id: number) => PaketService.delete(id),
     onSuccess: () => {
-      revalidatePublicPaths(["/", "/paket/[slug]"]);
+      revalidatePublicPaths(["/", "/paket", "/paket/[slug]"]);
       setFlash("success", "Berhasil", "Paket berhasil dihapus");
       onDeleted?.();
     },

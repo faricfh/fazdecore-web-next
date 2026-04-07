@@ -5,6 +5,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import type { JadwalError } from "@features/admin/jadwal/types";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 export function useUpsertJadwal<TFieldValues extends FieldValues>(
   form: UseFormReturn<TFieldValues>,
@@ -22,6 +23,7 @@ export function useUpsertJadwal<TFieldValues extends FieldValues>(
       return await JadwalService.save(body);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Jadwal berhasil disimpan");
       opts?.onSuccess?.();

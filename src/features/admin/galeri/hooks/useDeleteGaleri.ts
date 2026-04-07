@@ -13,7 +13,7 @@ export default function useDeleteGaleri(onDeleted?: () => void) {
       return await GaleriService.delete(id);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/"]);
+      revalidatePublicPaths(["/", "/galeri"]);
       setFlash("success", "Berhasil", "Data berhasil dihapus");
       if (onDeleted) onDeleted();
     },

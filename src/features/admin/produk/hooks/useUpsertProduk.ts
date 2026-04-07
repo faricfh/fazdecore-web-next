@@ -23,7 +23,7 @@ export function useUpsertProduk<TFieldValues extends FieldValues>(
       return await ProdukService.save(formData);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/", "/dekorasi/[slug]"]);
+      revalidatePublicPaths(["/", "/dekorasi", "/dekorasi/[slug]"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Produk berhasil disimpan");
       opts?.onSuccess?.();

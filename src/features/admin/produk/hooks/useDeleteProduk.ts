@@ -13,7 +13,7 @@ export default function useDeleteProduk(onDeleted?: () => void) {
       return await ProdukService.delete(id);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/", "/dekorasi/[slug]"]);
+      revalidatePublicPaths(["/", "/dekorasi", "/dekorasi/[slug]"]);
       setFlash("success", "Berhasil", "Data berhasil dihapus");
       if (onDeleted) onDeleted();
     },

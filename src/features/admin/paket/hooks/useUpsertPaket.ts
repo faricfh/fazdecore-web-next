@@ -23,7 +23,7 @@ export function useUpsertPaket<TFieldValues extends FieldValues>(
       return await PaketService.save(formData);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/", "/paket/[slug]"]);
+      revalidatePublicPaths(["/", "/paket", "/paket/[slug]"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "Paket berhasil disimpan");
       opts?.onSuccess?.();

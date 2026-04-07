@@ -4,6 +4,7 @@ import { AppError } from "@/types/app";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { handleFormError } from "@/lib/formError";
 import { useFlashStore } from "@/stores/useFlashStore";
+import { revalidatePublicPaths } from "@/lib/revalidate";
 
 type PengaturanError = {
   errors?: Record<string, string[] | null>;
@@ -21,6 +22,7 @@ export function useSavePengaturan<TFieldValues extends FieldValues>(
       return await PengaturanService.updateAll(formData);
     },
     onSuccess: () => {
+      revalidatePublicPaths(["/", "/dekorasi", "/dekorasi/[slug]", "/paket", "/paket/[slug]", "/galeri", "/kategori", "/testimoni", "/layanan"]);
       form.clearErrors();
       setFlash("success", "Berhasil", "Pengaturan berhasil disimpan");
       opts?.onSuccess?.();
