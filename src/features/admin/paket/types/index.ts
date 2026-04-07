@@ -17,6 +17,7 @@ export interface Paket {
   is_featured?: boolean | null;
   is_active?: boolean | null;
   urutan?: number | null;
+  jumlah_item?: number | null;
   items?: PaketItem[];
 }
 

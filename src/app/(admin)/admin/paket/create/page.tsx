@@ -1,12 +1,15 @@
 import { Card, CardContent } from "@/components/ui/Card";
 import PaketForm from "@features/admin/paket/components/PaketForm";
+import PaketService from "@features/admin/paket/api/paket.service";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Tambah Paket Dekorasi",
 };
 
-export default function Page() {
+export default async function Page() {
+  const lastUrutan = await PaketService.getLastUrutan();
+
   return (
     <div className="flex flex-col gap-6 p-4">
       <div>
@@ -15,7 +18,7 @@ export default function Page() {
       </div>
       <Card className="w-full">
         <CardContent>
-          <PaketForm />
+          <PaketForm defaultUrutan={lastUrutan + 1} />
         </CardContent>
       </Card>
     </div>

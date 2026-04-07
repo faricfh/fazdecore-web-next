@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
-import { MoreHorizontal, Pencil, Trash } from "lucide-react";
+import { Eye, MoreHorizontal, Pencil, Trash } from "lucide-react";
 import Link from "next/link";
 import type { Paket } from "@features/admin/paket/types";
 import DeletePaketDialog from "./DeletePaketDialog";
@@ -29,6 +29,12 @@ export default function PaketRowActions({ paket }: Props) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
+          <DropdownMenuItem asChild>
+            <Link href={`/admin/paket/${paket.id}/read`} className="flex items-center gap-2">
+              <Eye className="size-4" />
+              Detail
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href={`/admin/paket/${paket.id}/edit`} className="flex items-center gap-2">
               <Pencil className="size-4" />

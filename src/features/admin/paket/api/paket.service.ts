@@ -65,6 +65,12 @@ export default class PaketService {
     return data;
   }
 
+  static async getLastUrutan(): Promise<number> {
+    const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/last-urutan`;
+    const { data } = await apiClient.get<{ urutan: number }>(url);
+    return data?.urutan ?? 0;
+  }
+
   static async delete(id: number): Promise<Paket> {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/paket/${id}`;
     const token = await TokenService.getToken();

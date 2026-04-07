@@ -1,7 +1,5 @@
 import { Card, CardContent } from "@/components/ui/Card";
-import { Separator } from "@/components/ui/Separator";
 import PaketForm from "@features/admin/paket/components/PaketForm";
-import PaketItemList from "@features/admin/paket/components/PaketItemList";
 import PaketService from "@features/admin/paket/api/paket.service";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -16,8 +14,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   if (!paket) notFound();
 
-  const items = paket.items ?? [];
-
   return (
     <div className="flex flex-col gap-6 p-4">
       <div>
@@ -27,14 +23,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <Card className="w-full">
         <CardContent>
           <PaketForm paket={paket} />
-        </CardContent>
-      </Card>
-
-      <Separator />
-
-      <Card className="w-full">
-        <CardContent className="pt-6">
-          <PaketItemList paketId={Number(id)} items={items} />
         </CardContent>
       </Card>
     </div>

@@ -76,6 +76,16 @@ export default function PaketTableList({ data, page, perPage, total }: Props) {
         ),
     },
     {
+      key: "jumlah_item",
+      header: "Jml. Item",
+      className: "w-[90px] text-center",
+      render: (p) => (
+        <span className="text-center block tabular-nums">
+          {p.jumlah_item ?? (p.items?.length ?? 0)}
+        </span>
+      ),
+    },
+    {
       key: "urutan",
       header: "Urutan",
       className: "w-[80px] text-center",
