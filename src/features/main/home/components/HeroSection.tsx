@@ -9,12 +9,19 @@ export default async function HeroSection() {
 
   const pengaturan: Pengaturan = await PengaturanService.getDetailPengaturanAll();
 
+  function renderHeadline(text: string) {
+    const parts = text.split(/\*(.+?)\*/)
+    return parts.map((part, i) =>
+      i % 2 === 1 ? <em key={i}>{part}</em> : part
+    )
+  }
+
   return (
     <section className="fd-hero">
       <div className="fd-hero__left">
         <div className="fd-hero__tag">Jasa Dekorasi Bandung</div>
         <h1 className="fd-hero__h1">
-          Wujudkan Momen <em>Tak Terlupakan</em>
+          {renderHeadline(pengaturan.hero_text!)}
         </h1>
         <p className="fd-hero__sub">
           {pengaturan?.hero_content ||
