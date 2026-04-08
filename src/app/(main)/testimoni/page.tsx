@@ -6,9 +6,9 @@ import CTASection from "@/components/public-ui/CTASection";
 import PageHero from "@/components/public-ui/PageHero";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-const PAGE_TITLE = "Testimoni & Review Klien FazDecore Bandung";
+const PAGE_TITLE = "Testimoni Klien Jasa Dekorasi FazDecore Bandung";
 const PAGE_DESCRIPTION =
-  "Baca review dan testimoni jujur dari klien FazDecore yang sudah menggunakan jasa layanan dekorasi untuk pernikahan, ulang tahun, khitanan, dan acara spesial lainnya di Bandung.";
+  "Baca cerita dan ulasan langsung dari keluarga yang sudah mempercayakan dekorasi acara mereka ke FazDecore Bandung. Dari ulang tahun, aqiqah, hingga pernikahan.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     "review dekorasi bandung",
     "ulasan dekorasi fazdecore",
     "klien dekorasi bandung",
-    "jasa dekorasi terpercaya bandung",
-    "dekorasi bandung terbaik",
-    "vendor dekorasi bandung terpercaya",
+    "jasa dekorasi bandung",
+    "pengalaman dekorasi keluarga bandung",
+    "vendor dekorasi bandung",
   ],
   alternates: { canonical: ABSOLUTE_URL("/testimoni") },
   openGraph: {

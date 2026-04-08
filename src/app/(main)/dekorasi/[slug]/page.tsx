@@ -26,17 +26,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = stripHtml(produk.deskripsi)?.slice(0, 160);
   const url = ABSOLUTE_URL(`/dekorasi/${slug}`);
   const title = produk.nama
-    ? `${produk.nama} — Dekorasi Murah Bandung`
-    : "Detail Dekorasi Bandung";
+    ? `${produk.nama} | Dekorasi Bandung oleh FazDecore`
+    : "Detail Dekorasi Bandung | FazDecore";
   return {
     title,
     description,
     keywords: [
       produk.nama ?? "",
       "dekorasi bandung",
-      "dekorasi murah bandung",
       produk.nama_kategori ?? "",
       "jasa dekorasi bandung",
+      "dekorasi acara keluarga bandung",
       "sewa dekorasi bandung",
     ].filter(Boolean),
     alternates: { canonical: url },

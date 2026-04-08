@@ -5,23 +5,24 @@ import PaketGrid from "@/features/main/paket/components/PaketGrid";
 import CTASection from "@/components/public-ui/CTASection";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-const PAGE_TITLE = "Paket Dekorasi Bandung Lengkap & Terjangkau";
+const PAGE_TITLE = "Paket Dekorasi Bandung Lengkap dan Terjangkau | FazDecore";
 const PAGE_DESCRIPTION =
-  "Pilih paket dekorasi lengkap FazDecore di Bandung. Paket Basic hingga Premium untuk pernikahan, ulang tahun, khitanan, aqiqah, dan acara spesial lainnya dengan harga terjangkau.";
+  "Pilih paket dekorasi FazDecore Bandung yang sudah lengkap. Tersedia untuk pernikahan, ulang tahun, khitanan, aqiqah, dan acara keluarga dengan harga bersahabat.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
     "paket dekorasi bandung",
-    "paket dekorasi murah bandung",
+    "paket dekorasi lengkap bandung",
     "paket dekorasi pernikahan bandung",
     "paket dekorasi ulang tahun bandung",
-    "paket dekorasi lengkap bandung",
-    "harga paket dekorasi bandung",
     "paket dekorasi akad nikah bandung",
+    "paket dekorasi keluarga bandung",
+    "paket dekorasi aqiqah bandung",
+    "harga paket dekorasi bandung",
     "bundel dekorasi bandung",
-    "jasa dekorasi bandung murah",
+    "jasa dekorasi bandung",
   ],
   alternates: { canonical: ABSOLUTE_URL("/paket") },
   openGraph: {

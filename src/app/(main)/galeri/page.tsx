@@ -5,9 +5,9 @@ import GaleriGridFull from "@/features/main/galeri/components/GaleriGridFull";
 import CTASection from "@/components/public-ui/CTASection";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-const PAGE_TITLE = "Galeri Karya Dekorasi FazDecore Bandung";
+const PAGE_TITLE = "Galeri Portofolio Dekorasi FazDecore Bandung";
 const PAGE_DESCRIPTION =
-  "Lihat portofolio dan galeri karya dekorasi FazDecore Bandung. Dokumentasi dekorasi akad nikah, ulang tahun, khitanan, aqiqah, dan berbagai acara spesial lainnya.";
+  "Lihat langsung hasil karya dekorasi FazDecore Bandung. Portofolio nyata dari berbagai acara keluarga: ulang tahun, aqiqah, khitanan, akad nikah, dan lainnya.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
     "portofolio dekorasi bandung",
     "foto dekorasi bandung",
     "contoh dekorasi bandung",
-    "hasil dekorasi fazdecore",
-    "dekorasi akad nikah bandung",
-    "dekorasi ulang tahun bandung",
+    "hasil karya dekorasi fazdecore",
+    "inspirasi dekorasi ulang tahun bandung",
+    "inspirasi dekorasi aqiqah bandung",
     "inspirasi dekorasi bandung",
+    "dekorasi acara keluarga bandung",
   ],
   alternates: { canonical: ABSOLUTE_URL("/galeri") },
   openGraph: {

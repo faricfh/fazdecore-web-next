@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Paket Tidak Ditemukan" }
   };
 
-  const title = `${paket.nama} — Paket Dekorasi Murah Bandung`;
-  const description = paket.deskripsi ?? `Paket dekorasi ${paket.nama} dari FazDecore Bandung. Harga terjangkau untuk acara spesial Anda.`;
+  const title = `${paket.nama} | Paket Dekorasi Bandung oleh FazDecore`;
+  const description = paket.deskripsi ?? `Paket dekorasi ${paket.nama} dari FazDecore Bandung. Harga bersahabat untuk acara spesial keluarga Anda.`;
   const url = ABSOLUTE_URL(`/paket/${slug}`);
   return {
     title,
@@ -32,8 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: [
       paket.nama ?? "",
       "paket dekorasi bandung",
-      "paket dekorasi murah bandung",
+      "paket dekorasi lengkap bandung",
       "jasa dekorasi bandung",
+      "dekorasi acara keluarga bandung",
       "sewa dekorasi bandung",
     ].filter(Boolean),
     alternates: { canonical: url },

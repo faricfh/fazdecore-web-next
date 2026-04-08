@@ -5,23 +5,24 @@ import KategoriGrid from "@/features/main/kategori/components/KategoriGrid";
 import CTASection from "@/components/public-ui/CTASection";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-const PAGE_TITLE = "Kategori Dekorasi Acara Bandung — Semua Jenis Acara";
+const PAGE_TITLE = "Kategori Dekorasi Acara Bandung | Semua Jenis Acara";
 const PAGE_DESCRIPTION =
-  "Temukan kategori dekorasi FazDecore sesuai acara Anda: akad nikah, tunangan, ulang tahun, khitanan, aqiqah, corporate, dan berbagai momen spesial di Bandung.";
+  "Temukan kategori dekorasi FazDecore sesuai acara Anda di Bandung. Dari ulang tahun anak, aqiqah, khitanan, hingga akad nikah dan momen spesial keluarga lainnya.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
     "kategori dekorasi bandung",
+    "jenis dekorasi bandung",
+    "dekorasi ulang tahun anak bandung",
+    "dekorasi aqiqah bandung",
+    "dekorasi khitanan bandung",
     "dekorasi akad nikah bandung",
     "dekorasi tunangan bandung",
-    "dekorasi ulang tahun bandung",
-    "dekorasi khitanan bandung",
-    "dekorasi aqiqah bandung",
-    "dekorasi corporate bandung",
-    "jenis dekorasi bandung",
+    "dekorasi acara keluarga bandung",
     "tema dekorasi bandung",
+    "jasa dekorasi bandung",
   ],
   alternates: {
     canonical: ABSOLUTE_URL("/kategori"),

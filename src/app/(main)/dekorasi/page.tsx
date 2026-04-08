@@ -5,26 +5,25 @@ import CTASection from "@/components/public-ui/CTASection";
 import KatalogGrid from "@/features/main/dekorasi/components/KatalogGrid";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
 
-const PAGE_TITLE = "Katalog Dekorasi Bandung — Murah & Elegan";
+const PAGE_TITLE = "Katalog Dekorasi Bandung untuk Semua Acara | FazDecore";
 const PAGE_DESCRIPTION =
-  "Lihat katalog lengkap dekorasi FazDecore di Bandung. Tersedia dekorasi akad nikah, ulang tahun, khitanan, aqiqah, dan acara lainnya dengan harga terjangkau.";
+  "Jelajahi katalog dekorasi FazDecore Bandung. Tersedia pilihan untuk ulang tahun, aqiqah, khitanan, akad nikah, dan momen spesial keluarga lainnya.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
     "katalog dekorasi bandung",
-    "dekorasi murah bandung",
-    "dekorasi akad nikah bandung",
-    "dekorasi ulang tahun bandung",
-    "dekorasi khitanan bandung",
-    "dekorasi aqiqah bandung",
-    "dekorasi acara bandung",
     "jasa dekorasi bandung",
+    "dekorasi ulang tahun anak bandung",
+    "dekorasi aqiqah bandung",
+    "dekorasi khitanan bandung",
+    "dekorasi akad nikah bandung",
+    "dekorasi acara keluarga bandung",
+    "dekorasi acara bandung",
     "sewa dekorasi bandung",
-    "dekorasi murah",
-    "dekorasi elegan bandung",
     "vendor dekorasi bandung",
+    "dekorasi bandung",
   ],
   alternates: {
     canonical: ABSOLUTE_URL("/dekorasi"),

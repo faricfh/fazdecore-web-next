@@ -15,23 +15,22 @@ import ProdukPopulerSection from "@/features/main/home/components/ProdukPopulerS
 import ProdukTerbaruSection from "@/features/main/home/components/ProdukTerbaruSection";
 import CTASection from "@/components/public-ui/CTASection";
 
-const PAGE_TITLE = "Jasa Layanan Dekorasi Murah Bandung untuk Semua Acara";
+const PAGE_TITLE = "Jasa Dekorasi Bandung untuk Acara Keluarga | FazDecore";
 const PAGE_DESCRIPTION =
-  "Fazdecore menawarkan jasa layanan dekorasi murah Bandung untuk akad nikah, ulang tahun, khitanan, aqiqah, launching bisnis, dan berbagai acara spesial lainnya.";
+  "FazDecore hadirkan dekorasi cantik Bandung untuk ulang tahun, aqiqah, khitanan, dan pernikahan. Harga bersahabat, hasil sesuai harapan keluarga Anda.";
 const PAGE_KEYWORDS = [
-  "jasa layanan dekorasi murah bandung",
-  "jasa dekorasi murah bandung",
-  "layanan dekorasi murah bandung",
+  "jasa dekorasi bandung",
+  "dekorasi acara keluarga bandung",
+  "dekorasi ulang tahun anak bandung",
+  "dekorasi aqiqah bandung",
+  "dekorasi khitanan bandung",
   "dekorasi bandung",
-  "dekorasi murah bandung",
   "layanan dekorasi bandung",
-  "layanan dekorasi murah",
-  "dekorasi bagus",
   "sewa dekorasi bandung",
   "vendor dekorasi bandung",
-  "dekorasi rumah bandung",
   "dekorasi acara bandung",
-  "dekorasi elegan bandung",
+  "dekorasi ulang tahun bandung",
+  "dekorasi pernikahan bandung",
 ];
 
 export const metadata: Metadata = {
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
         url: SITE_LOGO,
         width: 1200,
         height: 630,
-        alt: "Fazdecore - Jasa Layanan Dekorasi Murah Bandung",
+        alt: "FazDecore - Jasa Dekorasi Bandung untuk Acara Keluarga",
       },
     ],
   },
