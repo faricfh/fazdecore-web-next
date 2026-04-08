@@ -56,8 +56,8 @@ export default function GaleriPage() {
       />
       <GaleriGridFull />
       <CTASection
-        title="Wujudkan Dekorasi Impian Anda?"
-        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+        title="Suka dengan Karya Kami?"
+        subtitle="Ceritakan acara Anda dan kami bantu wujudkan sesuai selera keluarga Anda"
       />
     </>
   )

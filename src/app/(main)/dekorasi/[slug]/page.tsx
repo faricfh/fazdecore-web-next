@@ -12,6 +12,7 @@ import ViewTracker from "@/features/main/dekorasi/components/ViewTracker";
 import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
 import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 
 const stripHtml = (html?: string | null) =>
   html ? html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : undefined;
@@ -154,7 +155,11 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
 
           {/* Actions */}
           <div className="fd-produk-detail__actions">
-            <Button variant="dark">Pesan Dekorasi Ini</Button>
+            <Button variant="dark" asChild>
+              <WhatsAppButton>
+                Konsultasi Dekorasi Ini
+              </WhatsAppButton>
+            </Button>
             <Button variant="outline" asChild>
               <Link href="/dekorasi">Lihat Dekorasi Lain</Link>
             </Button>
@@ -170,9 +175,8 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
       </section>
 
       <CTASection
-        title="Tertarik dengan Dekorasi Ini?"
-        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
-        buttonLabel="Hubungi via WhatsApp"
+        title="Mau Dekorasi Seperti Ini?"
+        subtitle="Harga bisa disesuaikan dengan lokasi dan kebutuhan acara Anda. Tanya dulu, gratis"
       />
     </>
   )

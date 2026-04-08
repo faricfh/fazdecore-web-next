@@ -9,7 +9,7 @@ interface CtaSectionProps {
 export default function CTASection({
   title,
   subtitle,
-  buttonLabel = 'Hubungi via WhatsApp',
+  buttonLabel = 'Chat WhatsApp Sekarang',
 }: CtaSectionProps) {
   return (
     <section className="fd-cta-section">

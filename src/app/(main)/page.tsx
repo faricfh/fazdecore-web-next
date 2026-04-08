@@ -76,8 +76,8 @@ export default function Home() {
       <JadwalSection />
       <FAQSection />
       <CTASection
-        title="Siap Wujudkan Dekorasi Impian?"
-        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+        title="Yuk, Mulai Rencanakan Acara Keluarga Anda"
+        subtitle="Konsultasi gratis, kami datang survei lokasi, dan dekorasi disesuaikan dengan keinginan Anda"
       />
     </>
   );

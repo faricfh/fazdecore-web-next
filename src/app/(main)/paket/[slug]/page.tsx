@@ -176,9 +176,8 @@ export default async function PaketDetailPage({ params }: Props) {
       </section>
 
       <CTASection
-        title="Tertarik dengan Paket Ini?"
-        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
-        buttonLabel="Hubungi via WhatsApp"
+        title="Paket Ini Cocok untuk Acara Anda?"
+        subtitle="Tanya dulu ke kami, konsultasi gratis dan kami bantu dari awal sampai hari H"
       />
     </>
   )

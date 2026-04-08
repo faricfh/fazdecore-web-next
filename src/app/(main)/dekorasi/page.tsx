@@ -71,9 +71,8 @@ export default async function DekorasiPage({
         page={Number(page) || 1}
       />
       <CTASection
-        title="Tidak Menemukan yang Dicari?"
-        subtitle="Konsultasikan kebutuhan khusus Anda — kami bisa custom sesuai tema apapun"
-        buttonLabel="Konsultasi Gratis"
+        title="Punya Tema Sendiri di Pikiran?"
+        subtitle="Ceritakan ke kami dan FazDecore bantu wujudkan sesuai keinginan keluarga Anda"
       />
     </>
   );

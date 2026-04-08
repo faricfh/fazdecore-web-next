@@ -62,8 +62,7 @@ export default function TestimoniPage() {
 
       <CTASection
         title="Jadilah Bagian dari Cerita Kami"
-        subtitle="Konsultasikan acara Anda sekarang — gratis dan tanpa komitmen"
-        buttonLabel="Hubungi via WhatsApp"
+        subtitle="Konsultasikan acara Anda sekarang, gratis dan tanpa komitmen."
       />
     </>
   );

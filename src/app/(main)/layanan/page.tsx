@@ -62,8 +62,8 @@ export default function LayananPage() {
       <AreaPelayanan />
 
       <CTASection
-        title="Siap Wujudkan Acara Impian?"
-        subtitle="Konsultasi gratis · Survei lokasi · Custom sesuai budget"
+        title="Tertarik dengan Layanan Kami?"
+        subtitle="Konsultasi gratis, kami datang survei lokasi, dan dekorasi disesuaikan dengan keinginan Anda"
       />
     </>
   );

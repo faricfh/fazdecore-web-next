@@ -59,9 +59,8 @@ export default function Kategori() {
       />
       <KategoriGrid />
       <CTASection
-        title="Tidak Menemukan Kategori yang Pas?"
-        subtitle="Kami melayani custom dekorasi untuk tema apapun"
-        buttonLabel="Konsultasi Gratis"
+        title="Acaramu Unik? Kami Siap Custom"
+        subtitle="Tidak semua momen punya nama kategori, tapi semua momen layak tampil cantik"
       />
     </>
   );

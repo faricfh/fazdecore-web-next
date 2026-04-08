@@ -5,20 +5,20 @@ import { SectionTag } from '@/components/public-ui/SectionTag'
 
 const faqItems = [
   {
-    q: 'Apakah FazDecore menyediakan jasa dekorasi murah di Bandung?',
-    a: 'Ya. FazDecore fokus pada jasa dekorasi Bandung dengan harga terjangkau untuk berbagai jenis acara, disesuaikan dengan tema dan anggaran tanpa mengurangi kualitas.',
+    q: 'Berapa kisaran harga dekorasi di FazDecore?',
+    a: 'Harga kami mulai dari Rp 499.000 tergantung jenis acara, tema, dan lokasi. Semua bisa disesuaikan dengan budget keluarga Anda tanpa mengurangi kualitas.',
   },
   {
-    q: 'Apa saja layanan yang tersedia?',
-    a: 'Dekorasi akad nikah, lamaran, ulang tahun, khitanan, aqiqah, dekorasi rumah, panggung, photobooth, dan event perusahaan di wilayah Bandung dan sekitarnya.',
+    q: 'Apa saja acara yang bisa didekorasi?',
+    a: 'Kami melayani berbagai acara keluarga seperti ulang tahun, aqiqah, khitanan, akad nikah, lamaran, tasyakuran, dan masih banyak lagi di wilayah Bandung dan sekitarnya.',
   },
   {
-    q: 'Bagaimana cara memesan layanan FazDecore?',
-    a: 'Hubungi kami via WhatsApp atau formulir kontak. Tim akan menjadwalkan konsultasi dan menyiapkan penawaran sesuai kebutuhan Anda.',
+    q: 'Bagaimana cara mulai konsultasi dengan FazDecore?',
+    a: 'Cukup hubungi kami via WhatsApp, ceritakan acara dan tanggalnya, dan tim kami akan bantu dari awal sampai hari H.',
   },
   {
-    q: 'Apakah bisa custom sesuai tema dan budget?',
-    a: 'Tentu. Semua paket bisa dikustomisasi sesuai tema dan budget. Konsultasikan kebutuhan Anda dan tim kami akan memberikan solusi terbaik.',
+    q: 'Apakah tema dan dekorasi bisa disesuaikan?',
+    a: 'Tentu. Semua dekorasi bisa dikustomisasi sesuai tema dan keinginan Anda. Tidak ada yang terlalu unik untuk kami wujudkan.',
   },
 ]
 

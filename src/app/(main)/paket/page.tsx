@@ -57,9 +57,8 @@ export default function PaketPage() {
       />
       <PaketGrid />
       <CTASection
-        title="Masih Ragu Pilih Paket Mana?"
-        subtitle="Konsultasikan langsung dengan tim kami — gratis dan tanpa komitmen"
-        buttonLabel="Konsultasi via WhatsApp"
+        title="Bingung Pilih Paketnya?"
+        subtitle="Cerita dulu ke kami soal acaranya, nanti kami yang bantu carikan yang paling pas"
       />
     </>
   );

@@ -11,8 +11,7 @@ export default function JadwalSection() {
             Cek <em>Ketersediaan</em> Tanggal
           </h2>
           <p className="fd-cek-left__desc">
-            Masukkan tanggal dan jenis acara Anda untuk mengecek apakah jadwal
-            kami masih tersedia. Tim kami siap membantu mewujudkan dekorasi impian Anda.
+            Mau pastikan tanggal acara keluarga Anda masih tersedia? Cek sekarang dan tim FazDecore siap bantu dari awal sampai hari H.
           </p>
         </div>
 
