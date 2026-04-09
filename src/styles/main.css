@@ -556,8 +556,39 @@
 
   .fd-kategori-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 0.5rem;
+  }
+
+  /* Posisi tiap card — eksplisit supaya tidak ambiguous */
+  .fd-kategori-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .fd-kategori-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .fd-kategori-card:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .fd-kategori-card:nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .fd-kategori-card:nth-child(5) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .fd-kategori-card:nth-child(6) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .fd-kategori-card:nth-child(7) {
+    grid-column: 3;
+    grid-row: 3;
   }
 
   .fd-kategori-card {
@@ -567,25 +598,17 @@
     cursor: pointer;
   }
 
-  .fd-kategori-card:first-child {
-    grid-row: span 2;
-  }
-
   .fd-kategori-card__img {
     position: relative;
-    aspect-ratio: 3/4;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     background: linear-gradient(
       160deg,
       var(--color-fd-dark-3) 0%,
       var(--color-fd-dark-2) 100%
     );
     transition: transform 0.4s var(--ease-fd-luxury);
-  }
-
-  .fd-kategori-card:first-child .fd-kategori-card__img {
-    aspect-ratio: unset;
-    min-height: 280px;
-    height: 100%;
   }
 
   .fd-kategori-card:hover .fd-kategori-card__img {
@@ -1081,7 +1104,11 @@
   .fd-produk-detail__img {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    background: linear-gradient(
+      135deg,
+      var(--color-fd-dark-3),
+      var(--color-fd-dark-2)
+    );
     min-height: 480px;
   }
 
@@ -1296,7 +1323,11 @@
     position: relative;
     aspect-ratio: 4/3;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    background: linear-gradient(
+      135deg,
+      var(--color-fd-dark-3),
+      var(--color-fd-dark-2)
+    );
   }
 
   .fd-paket-card__badge {
@@ -1367,8 +1398,8 @@
 
   .fd-paket-card__foot {
     padding: 0 1.5rem 1.5rem;
-    margin-top: auto;    /* ← dorong ke bawah */
-    padding-top: 1rem;   /* ← jarak dari konten di atas */
+    margin-top: auto; /* ← dorong ke bawah */
+    padding-top: 1rem; /* ← jarak dari konten di atas */
     border-top: 0.5px solid var(--color-fd-gold-12); /* ← subtle separator */
   }
 
@@ -1414,7 +1445,11 @@
   .fd-paket-detail__img {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    background: linear-gradient(
+      135deg,
+      var(--color-fd-dark-3),
+      var(--color-fd-dark-2)
+    );
     min-height: 480px;
   }
 
@@ -2105,17 +2140,34 @@
     font-size: 2.25rem;
   }
 
-  /* Kategori grid — 2 kolom */
+  /* Kategori grid — tablet: featured full width baris pertama */
   .fd-kategori-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px 200px;
   }
-  .fd-kategori-card:first-child {
-    grid-row: span 1;
+  .fd-kategori-card:nth-child(1) {
+    grid-column: 1 / span 2;
+    grid-row: 1;
   }
-  .fd-kategori-card:first-child .fd-kategori-card__img {
-    aspect-ratio: 3/4;
-    min-height: unset;
-    height: auto;
+  .fd-kategori-card:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .fd-kategori-card:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .fd-kategori-card:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .fd-kategori-card:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .fd-kategori-card:nth-child(6),
+  .fd-kategori-card:nth-child(7) {
+    display: none;
   }
 
   /* Produk grid — 2 kolom */
@@ -2312,10 +2364,24 @@
     font-size: 1.875rem !important;
   }
 
-  /* Kategori — 1 kolom di mobile kecil */
+  /* Kategori — mobile: featured full width, sisanya 2 kolom */
   .fd-kategori-grid {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
     gap: 8px;
+  }
+  .fd-kategori-card {
+    grid-column: unset !important;
+    grid-row: unset !important;
+    aspect-ratio: 4/3;
+  }
+  .fd-kategori-card:nth-child(1) {
+    grid-column: 1 / span 2 !important;
+    aspect-ratio: 16/7;
+  }
+  .fd-kategori-card:nth-child(6),
+  .fd-kategori-card:nth-child(7) {
+    display: none;
   }
 
   /* Produk — 1 kolom */
@@ -2694,9 +2760,18 @@
     gap: 0.625rem;
   }
 
-  .fd-skel-paket-card__name   { height: 22px; width: 60%; }
-  .fd-skel-paket-card__desc-1 { height: 13px; width: 100%; }
-  .fd-skel-paket-card__desc-2 { height: 13px; width: 75%; }
+  .fd-skel-paket-card__name {
+    height: 22px;
+    width: 60%;
+  }
+  .fd-skel-paket-card__desc-1 {
+    height: 13px;
+    width: 100%;
+  }
+  .fd-skel-paket-card__desc-2 {
+    height: 13px;
+    width: 75%;
+  }
 
   .fd-skel-paket-card__price-wrap {
     display: flex;
@@ -2706,14 +2781,23 @@
     padding-top: 0.75rem;
   }
 
-  .fd-skel-paket-card__price-label { height: 11px; width: 30%; }
-  .fd-skel-paket-card__price       { height: 26px; width: 55%; }
+  .fd-skel-paket-card__price-label {
+    height: 11px;
+    width: 30%;
+  }
+  .fd-skel-paket-card__price {
+    height: 26px;
+    width: 55%;
+  }
 
   .fd-skel-paket-card__foot {
     padding: 0 1.5rem 1.5rem;
   }
 
-  .fd-skel-paket-card__btn { height: 42px; width: 100%; }
+  .fd-skel-paket-card__btn {
+    height: 42px;
+    width: 100%;
+  }
 
   /* --- SKELETON PAKET DETAIL --- */
 
@@ -2722,15 +2806,42 @@
     width: 100%;
   }
 
-  .fd-skel-paket-detail__tag     { height: 11px; width: 25%; }
-  .fd-skel-paket-detail__title   { height: 38px; width: 70%; }
-  .fd-skel-paket-detail__price-label { height: 11px; width: 20%; }
-  .fd-skel-paket-detail__price   { height: 34px; width: 50%; }
-  .fd-skel-paket-detail__desc-1  { height: 14px; width: 100%; }
-  .fd-skel-paket-detail__desc-2  { height: 14px; width: 88%; }
-  .fd-skel-paket-detail__desc-3  { height: 14px; width: 65%; }
-  .fd-skel-paket-detail__btn-1   { height: 42px; width: 160px; }
-  .fd-skel-paket-detail__btn-2   { height: 42px; width: 140px; }
+  .fd-skel-paket-detail__tag {
+    height: 11px;
+    width: 25%;
+  }
+  .fd-skel-paket-detail__title {
+    height: 38px;
+    width: 70%;
+  }
+  .fd-skel-paket-detail__price-label {
+    height: 11px;
+    width: 20%;
+  }
+  .fd-skel-paket-detail__price {
+    height: 34px;
+    width: 50%;
+  }
+  .fd-skel-paket-detail__desc-1 {
+    height: 14px;
+    width: 100%;
+  }
+  .fd-skel-paket-detail__desc-2 {
+    height: 14px;
+    width: 88%;
+  }
+  .fd-skel-paket-detail__desc-3 {
+    height: 14px;
+    width: 65%;
+  }
+  .fd-skel-paket-detail__btn-1 {
+    height: 42px;
+    width: 160px;
+  }
+  .fd-skel-paket-detail__btn-2 {
+    height: 42px;
+    width: 140px;
+  }
 
   @media (max-width: 1024px) {
     .fd-skel-paket-detail__img {
@@ -2747,8 +2858,13 @@
     border-bottom: 0.5px solid var(--color-fd-gold-12);
   }
 
-  .fd-skel-paket-detail__items-title { height: 11px; width: 40%; }
-  .fd-skel-paket-detail__item-row    { height: 15px; }
+  .fd-skel-paket-detail__items-title {
+    height: 11px;
+    width: 40%;
+  }
+  .fd-skel-paket-detail__item-row {
+    height: 15px;
+  }
 
   /* --- Stat card skeleton --- */
   .fd-skel-stat {
@@ -2815,7 +2931,9 @@
     padding: 0.6rem 1.4rem;
     border-radius: var(--radius-fd-sharp);
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition:
+      background 0.2s,
+      color 0.2s;
     text-decoration: none;
   }
 
@@ -2931,7 +3049,11 @@
     aspect-ratio: 4/3;
     overflow: hidden;
     border-radius: var(--radius-fd-sharp);
-    background: linear-gradient(135deg, var(--color-fd-dark-3), var(--color-fd-dark-2));
+    background: linear-gradient(
+      135deg,
+      var(--color-fd-dark-3),
+      var(--color-fd-dark-2)
+    );
     cursor: pointer;
     min-width: 0;
   }
@@ -3098,7 +3220,7 @@
   }
 
   .fd-notfound__tag::before {
-    content: '';
+    content: "";
     display: block;
     width: 1.5rem;
     height: 0.5px;

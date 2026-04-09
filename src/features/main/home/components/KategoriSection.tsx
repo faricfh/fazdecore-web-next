@@ -32,7 +32,11 @@ export default async function KategoriSection() {
             <div className="fd-kategori-card__img">
               <Image
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes={
+                  index === 0
+                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+                    : "(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                }
                 src={kategori.url_gambar!}
                 alt={kategori.nama!}
                 className="object-cover"
