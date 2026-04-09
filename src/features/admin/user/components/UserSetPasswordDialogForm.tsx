@@ -9,7 +9,7 @@ import type { User } from "@/types/user";
 import { useResetPasswordUser } from "@/features/admin/user/hooks/useResetPasswordUser";
 import type { SetPassword } from "@/features/admin/user/types/set-password";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useFlashStore } from "@/stores/useFlashStore";
 
 type Props = {
   user: User;
@@ -18,6 +18,7 @@ type Props = {
 
 export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
   const router = useRouter();
+  const { setFlash } = useFlashStore();
   const form = useForm<SetPassword>({
     defaultValues: {
       password: "",
@@ -27,7 +28,7 @@ export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
   });
 
   const onSuccess = () => {
-    toast.success("Password berhasil diubah");
+    setFlash("success", "Berhasil", "Password berhasil diubah");
     onClosed?.();
     router.refresh();
   };
