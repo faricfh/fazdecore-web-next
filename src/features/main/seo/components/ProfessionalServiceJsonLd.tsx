@@ -55,7 +55,7 @@ export default async function ProfessionalServiceJsonLd({
   ],
   priceRange = "Rp500.000 - Rp5.000.000",
   telephone = "081213480851",
-  email = "halo@fazdecore.com",
+  email = "info@fazdecore.com",
   sameAs,
   address = DEFAULT_ADDRESS,
 }: ProfessionalServiceJsonLdProps) {

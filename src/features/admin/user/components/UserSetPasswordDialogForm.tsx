@@ -9,6 +9,7 @@ import type { User } from "@/types/user";
 import { useResetPasswordUser } from "@/features/admin/user/hooks/useResetPasswordUser";
 import type { SetPassword } from "@/features/admin/user/types/set-password";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 type Props = {
   user: User;
@@ -26,6 +27,7 @@ export default function UserSetPasswordDialogForm({ user, onClosed }: Props) {
   });
 
   const onSuccess = () => {
+    toast.success("Password berhasil diubah");
     onClosed?.();
     router.refresh();
   };
