@@ -130,7 +130,7 @@ export default async function PaketDetailPage({ params }: Props) {
               {formatRupiah(paket.harga_min!)}
               {paket.harga_max && (
                 <span className="fd-paket-detail__price-max">
-                  &nbsp;— {paket.harga_max}
+                  &nbsp;— {formatRupiah(paket.harga_max)}
                 </span>
               )}
             </div>
