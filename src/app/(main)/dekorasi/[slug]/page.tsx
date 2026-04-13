@@ -112,9 +112,9 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
               src={produk.url_gambar}
               alt={produk.nama ?? 'Dekorasi'}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           ) : (
             <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>

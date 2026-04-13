@@ -658,7 +658,7 @@
   .fd-produk-card__img {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/4;
     border-radius: var(--radius-fd-sharp);
     background: linear-gradient(
       135deg,
@@ -666,14 +666,14 @@
       var(--color-fd-dark-2)
     );
     margin-bottom: 0.8rem;
-    transition: transform 0.3s var(--ease-fd-luxury);
+    transition: transform 0.35s var(--ease-fd-luxury);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .fd-produk-card:hover .fd-produk-card__img {
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
 
   .fd-produk-card__name {
@@ -1038,7 +1038,7 @@
   .fd-katalog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   .fd-katalog-card {
@@ -1046,12 +1046,18 @@
     border-radius: var(--radius-fd-sharp);
     overflow: hidden;
     cursor: pointer;
+    transition: box-shadow 0.3s var(--ease-fd-luxury), border-color 0.3s;
+  }
+
+  .fd-katalog-card:hover {
+    border-color: var(--color-fd-gold-30);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
   }
 
   .fd-katalog-card__img {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/4;
     background: linear-gradient(
       135deg,
       var(--color-fd-dark-3),
@@ -1060,6 +1066,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .fd-katalog-card__img img {
+    transition: transform 0.4s var(--ease-fd-luxury);
+  }
+
+  .fd-katalog-card:hover .fd-katalog-card__img img {
+    transform: scale(1.04);
   }
 
   .fd-katalog-card__body {
@@ -1097,19 +1111,19 @@
 
   .fd-produk-detail {
     display: grid;
-    grid-template-columns: 55fr 45fr;
-    min-height: 520px;
+    grid-template-columns: 50fr 50fr;
+    min-height: 560px;
   }
 
   .fd-produk-detail__img {
     position: relative;
     overflow: hidden;
     background: linear-gradient(
-      135deg,
+      160deg,
       var(--color-fd-dark-3),
       var(--color-fd-dark-2)
     );
-    min-height: 480px;
+    min-height: 560px;
   }
 
   .fd-produk-detail__content {
@@ -1181,9 +1195,11 @@
   @media (max-width: 1024px) {
     .fd-produk-detail {
       grid-template-columns: 1fr;
+      min-height: unset;
     }
     .fd-produk-detail__img {
-      min-height: 320px;
+      min-height: unset;
+      aspect-ratio: 3/4;
     }
     .fd-produk-detail__content {
       padding: 2.5rem 2rem;
@@ -1192,7 +1208,8 @@
 
   @media (max-width: 640px) {
     .fd-produk-detail__img {
-      min-height: 260px;
+      aspect-ratio: 3/4;
+      min-height: unset;
     }
     .fd-produk-detail__content {
       padding: 2rem 1.25rem;
