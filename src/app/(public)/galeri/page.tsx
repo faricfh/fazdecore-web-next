@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
-import GaleriGridFull from "@/features/main/galeri/components/GaleriGridFull";
+import GaleriGridFull from "@/features/public/galeri/components/GaleriGridFull";
 import CTASection from "@/components/public-ui/CTASection";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 const PAGE_TITLE = "Galeri Portofolio Dekorasi FazDecore Bandung";
 const PAGE_DESCRIPTION =

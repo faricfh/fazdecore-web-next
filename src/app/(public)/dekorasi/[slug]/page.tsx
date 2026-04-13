@@ -8,10 +8,10 @@ import Link from "next/link";
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { Button } from "@/components/public-ui/Button";
 import CTASection from "@/components/public-ui/CTASection";
-import ViewTracker from "@/features/main/dekorasi/components/ViewTracker";
-import ShareButtons from "@/features/main/dekorasi/components/ShareButtons";
-import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import ViewTracker from "@/features/public/dekorasi/components/ViewTracker";
+import ShareButtons from "@/features/public/dekorasi/components/ShareButtons";
+import ProductJsonLd from "@/features/public/seo/components/ProductJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 
 const stripHtml = (html?: string | null) =>

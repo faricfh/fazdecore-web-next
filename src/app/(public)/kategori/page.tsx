@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
-import KategoriGrid from "@/features/main/kategori/components/KategoriGrid";
+import KategoriGrid from "@/features/public/kategori/components/KategoriGrid";
 import CTASection from "@/components/public-ui/CTASection";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 const PAGE_TITLE = "Kategori Dekorasi Acara Bandung | Semua Jenis Acara";
 const PAGE_DESCRIPTION =

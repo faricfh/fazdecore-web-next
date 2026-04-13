@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
 import CTASection from "@/components/public-ui/CTASection";
-import KatalogGrid from "@/features/main/dekorasi/components/KatalogGrid";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import KatalogGrid from "@/features/public/dekorasi/components/KatalogGrid";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 const PAGE_TITLE = "Katalog Dekorasi Bandung untuk Semua Acara | FazDecore";
 const PAGE_DESCRIPTION =

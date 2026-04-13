@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
-import TestimoniStats from "@/features/main/testimoni/components/TestimoniStats";
-import TestimoniFullGrid from "@/features/main/testimoni/components/TestimoniFullGrid";
+import TestimoniStats from "@/features/public/testimoni/components/TestimoniStats";
+import TestimoniFullGrid from "@/features/public/testimoni/components/TestimoniFullGrid";
 import CTASection from "@/components/public-ui/CTASection";
 import PageHero from "@/components/public-ui/PageHero";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 const PAGE_TITLE = "Testimoni Klien Jasa Dekorasi FazDecore Bandung";
 const PAGE_DESCRIPTION =

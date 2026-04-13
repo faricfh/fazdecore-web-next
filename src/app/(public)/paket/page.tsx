@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
 import PageHero from "@/components/public-ui/PageHero";
-import PaketGrid from "@/features/main/paket/components/PaketGrid";
+import PaketGrid from "@/features/public/paket/components/PaketGrid";
 import CTASection from "@/components/public-ui/CTASection";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 const PAGE_TITLE = "Paket Dekorasi Bandung Lengkap dan Terjangkau | FazDecore";
 const PAGE_DESCRIPTION =

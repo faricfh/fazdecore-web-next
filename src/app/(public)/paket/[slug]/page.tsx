@@ -9,8 +9,8 @@ import CTASection from "@/components/public-ui/CTASection";
 import { SectionTag } from "@/components/public-ui/SectionTag";
 import { formatRupiah } from "@/utils/currency";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
-import ProductJsonLd from "@/features/main/seo/components/ProductJsonLd";
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
+import ProductJsonLd from "@/features/public/seo/components/ProductJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 

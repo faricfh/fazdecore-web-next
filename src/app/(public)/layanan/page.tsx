@@ -1,11 +1,11 @@
-import BreadcrumbJsonLd from "@/features/main/seo/components/BreadcrumbJsonLd";
-import ProfessionalServiceJsonLd from "@/features/main/seo/components/ProfessionalServiceJsonLd";
+import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
+import ProfessionalServiceJsonLd from "@/features/public/seo/components/ProfessionalServiceJsonLd";
 import { Metadata } from "next";
 import { ABSOLUTE_URL, SITE_LOGO, SITE_URL } from "@/constants/site";
-import LayananHero from "@/features/main/layanan/components/LayananHero";
-import LayananList from "@/features/main/layanan/components/LayananList";
-import ProsesKerja from "@/features/main/layanan/components/ProsesKerja";
-import AreaPelayanan from "@/features/main/layanan/components/AreaPelayanan";
+import LayananHero from "@/features/public/layanan/components/LayananHero";
+import LayananList from "@/features/public/layanan/components/LayananList";
+import ProsesKerja from "@/features/public/layanan/components/ProsesKerja";
+import AreaPelayanan from "@/features/public/layanan/components/AreaPelayanan";
 import CTASection from "@/components/public-ui/CTASection";;
 
 const PAGE_TITLE = "Layanan Dekorasi Bandung untuk Semua Acara | FazDecore";
