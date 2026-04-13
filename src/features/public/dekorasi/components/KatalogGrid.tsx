@@ -22,7 +22,7 @@ export default function KatalogGrid({ kategori, page }: Props) {
 
   const router = useRouter()
 
-  const ITEMS_PER_PAGE = 6
+  const ITEMS_PER_PAGE = 8
 
   const currentKategori = kategori
   const currentPage = page
