@@ -138,7 +138,7 @@ export default async function PaketDetailPage({ params }: Props) {
 
           {/* Deskripsi */}
           {paket.deskripsi && (
-            <p className="fd-paket-detail__desc">{paket.deskripsi}</p>
+            <p className="fd-paket-detail__desc whitespace-pre-wrap">{paket.deskripsi}</p>
           )}
 
           {/* Items */}

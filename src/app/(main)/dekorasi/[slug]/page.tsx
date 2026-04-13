@@ -143,7 +143,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
 
           {/* Deskripsi */}
           {produk.deskripsi && (
-            <p className="fd-produk-detail__desc">{produk.deskripsi}</p>
+            <p className="fd-produk-detail__desc whitespace-pre-wrap">{produk.deskripsi}</p>
           )}
 
           {/* Jumlah dilihat */}
