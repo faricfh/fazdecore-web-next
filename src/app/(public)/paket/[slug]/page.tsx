@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -11,6 +10,7 @@ import { formatRupiah } from "@/utils/currency";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
 import ProductJsonLd from "@/features/public/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
+import ImageWithLightbox from "@/components/public-ui/ImageWithLightbox";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -97,25 +97,28 @@ export default async function PaketDetailPage({ params }: Props) {
       {/* Hero detail */}
       <section className="fd-paket-detail">
         {/* Gambar */}
-        <div className="fd-paket-detail__img">
-          {paket.url_gambar ? (
-            <Image
-              src={paket.url_gambar}
-              alt={`Gambar paket ${paket.nama}`}
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 60vw"
-            />
-          ) : (
+        {paket.url_gambar ? (
+          <ImageWithLightbox
+            src={paket.url_gambar}
+            alt={`Gambar paket ${paket.nama}`}
+            groupName="paket-detail"
+            wrapperClassName="fd-paket-detail__img"
+            sizes="(max-width: 1024px) 100vw, 60vw"
+          >
+            {paket.is_featured && (
+              <span className="fd-paket-detail__badge">Unggulan</span>
+            )}
+          </ImageWithLightbox>
+        ) : (
+          <div className="fd-paket-detail__img">
             <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>
               <span className="fd-img-placeholder__icon" style={{ fontSize: '3rem' }}>💐</span>
             </div>
-          )}
-          {paket.is_featured && (
-            <span className="fd-paket-detail__badge">Unggulan</span>
-          )}
-        </div>
+            {paket.is_featured && (
+              <span className="fd-paket-detail__badge">Unggulan</span>
+            )}
+          </div>
+        )}
 
         {/* Konten */}
         <div className="fd-paket-detail__content">

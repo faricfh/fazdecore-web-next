@@ -1127,7 +1127,7 @@
     cursor: zoom-in;
   }
 
-  .fd-produk-detail__img-hint {
+  .fd-lightbox-hint {
     position: absolute;
     bottom: 1.25rem;
     right: 1.25rem;
@@ -1153,7 +1153,8 @@
       background 0.3s ease;
   }
 
-  .fd-produk-detail__img:hover .fd-produk-detail__img-hint {
+  .fd-produk-detail__img:hover .fd-lightbox-hint,
+  .fd-paket-detail__img:hover .fd-lightbox-hint {
     opacity: 1;
     transform: translateY(0);
     background: var(--color-fd-dark-88);
@@ -1501,6 +1502,7 @@
       var(--color-fd-dark-2)
     );
     min-height: 480px;
+    cursor: zoom-in;
   }
 
   .fd-paket-detail__badge {

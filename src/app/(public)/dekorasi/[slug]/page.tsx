@@ -9,7 +9,7 @@ import { Button } from "@/components/public-ui/Button";
 import CTASection from "@/components/public-ui/CTASection";
 import ViewTracker from "@/features/public/dekorasi/components/ViewTracker";
 import ShareButtons from "@/features/public/dekorasi/components/ShareButtons";
-import ImageWithLightbox from "@/features/public/dekorasi/components/ImageWithLightbox";
+import ImageWithLightbox from "@/components/public-ui/ImageWithLightbox";
 import ProductJsonLd from "@/features/public/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";

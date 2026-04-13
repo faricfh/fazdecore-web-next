@@ -1,28 +1,40 @@
 "use client";
 
 import { useEffect } from "react";
+import React from "react";
 import { Fancybox } from "@fancyapps/ui";
 import Image from "next/image";
 
 interface ImageWithLightboxProps {
   src: string;
   alt: string;
+  groupName?: string;
+  wrapperClassName?: string;
+  sizes?: string;
+  children?: React.ReactNode;
 }
 
-export default function ImageWithLightbox({ src, alt }: ImageWithLightboxProps) {
+export default function ImageWithLightbox({
+  src,
+  alt,
+  groupName = "produk-detail",
+  wrapperClassName = "fd-produk-detail__img",
+  sizes = "(max-width: 1024px) 100vw, 50vw",
+  children,
+}: ImageWithLightboxProps) {
   useEffect(() => {
-    Fancybox.bind('[data-fancybox="produk-detail"]');
+    Fancybox.bind(`[data-fancybox="${groupName}"]`);
     return () => {
-      Fancybox.unbind('[data-fancybox="produk-detail"]');
+      Fancybox.unbind(`[data-fancybox="${groupName}"]`);
     };
-  }, []);
+  }, [groupName]);
 
   return (
     <a
       href={src}
-      data-fancybox="produk-detail"
+      data-fancybox={groupName}
       data-caption={alt}
-      className="fd-produk-detail__img"
+      className={wrapperClassName}
     >
       <Image
         src={src}
@@ -30,9 +42,10 @@ export default function ImageWithLightbox({ src, alt }: ImageWithLightboxProps) 
         fill
         className="object-cover object-top"
         priority
-        sizes="(max-width: 1024px) 100vw, 50vw"
+        sizes={sizes}
       />
-      <span className="fd-produk-detail__img-hint">
+      {children}
+      <span className="fd-lightbox-hint">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="14"
