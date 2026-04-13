@@ -1127,6 +1127,38 @@
     cursor: zoom-in;
   }
 
+  .fd-produk-detail__img-hint {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--color-fd-dark-72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 0.5px solid var(--color-fd-gold-30);
+    border-radius: 2rem;
+    color: var(--color-fd-gold-light);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    opacity: 0.75;
+    transform: translateY(0.25rem);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .fd-produk-detail__img:hover .fd-produk-detail__img-hint {
+    opacity: 1;
+    transform: translateY(0);
+    background: var(--color-fd-dark-88);
+  }
+
 .fd-produk-detail__content {
     padding: 3.5rem 3rem;
     display: flex;
