@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { Fancybox } from "@fancyapps/ui";
-import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import Image from "next/image";
 import { Galeri } from "@/types/galeri";
 import { getColSpan } from "../utils/galeri-layout";

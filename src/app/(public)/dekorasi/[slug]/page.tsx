@@ -1,7 +1,6 @@
 import ProdukService from "@features/admin/produk/api/produk.service";
 import { formatRupiah } from "@/utils/currency";
 import { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ABSOLUTE_URL, SITE_URL } from "@/constants/site";
 import Link from "next/link";
@@ -10,6 +9,7 @@ import { Button } from "@/components/public-ui/Button";
 import CTASection from "@/components/public-ui/CTASection";
 import ViewTracker from "@/features/public/dekorasi/components/ViewTracker";
 import ShareButtons from "@/features/public/dekorasi/components/ShareButtons";
+import ImageWithLightbox from "@/features/public/dekorasi/components/ImageWithLightbox";
 import ProductJsonLd from "@/features/public/seo/components/ProductJsonLd";
 import BreadcrumbJsonLd from "@/features/public/seo/components/BreadcrumbJsonLd";
 import WhatsAppButton from "@/components/public-ui/WhatsAppButton";
@@ -106,22 +106,18 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
       {/* Detail */}
       <section className="fd-produk-detail">
         {/* Gambar */}
-        <div className="fd-produk-detail__img">
-          {produk.url_gambar ? (
-            <Image
-              src={produk.url_gambar}
-              alt={produk.nama ?? 'Dekorasi'}
-              fill
-              className="object-cover object-top"
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          ) : (
+        {produk.url_gambar ? (
+          <ImageWithLightbox
+            src={produk.url_gambar}
+            alt={produk.nama ?? 'Dekorasi'}
+          />
+        ) : (
+          <div className="fd-produk-detail__img">
             <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>
               <span className="fd-img-placeholder__icon" style={{ fontSize: '3rem' }}>💐</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Konten */}
         <div className="fd-produk-detail__content">
