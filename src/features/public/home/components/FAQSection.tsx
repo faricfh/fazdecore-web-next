@@ -6,7 +6,7 @@ import { SectionTag } from '@/components/public-ui/SectionTag'
 const faqItems = [
   {
     q: 'Berapa kisaran harga dekorasi di FazDecore?',
-    a: 'Harga kami mulai dari Rp 499.000 tergantung jenis acara, tema, dan lokasi. Semua bisa disesuaikan dengan budget keluarga Anda tanpa mengurangi kualitas.',
+    a: 'Harga kami mulai dari Rp 599.000 tergantung jenis acara, tema, dan lokasi. Semua bisa disesuaikan dengan budget keluarga Anda tanpa mengurangi kualitas.',
   },
   {
     q: 'Apa saja acara yang bisa didekorasi?',

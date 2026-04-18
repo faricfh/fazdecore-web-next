@@ -130,7 +130,7 @@ export default async function DekorasiDetail({ params }: DekorasiDetailProps) {
           {/* Harga */}
           {produk.harga && (
             <div className="fd-produk-detail__price-wrap">
-              <span className="fd-produk-detail__price-label">Mulai dari</span>
+              <span className="fd-produk-detail__price-label">Harga</span>
               <div className="fd-produk-detail__price">
                 {formatRupiah(produk.harga!)}
               </div>

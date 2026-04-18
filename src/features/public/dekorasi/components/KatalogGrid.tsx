@@ -158,7 +158,7 @@ export default function KatalogGrid({ kategori, page }: Props) {
                       </div>
                       <p className="fd-katalog-card__name">{item.nama}</p>
                       <p className="fd-katalog-card__price">
-                        Mulai {formatRupiah(item.harga!)}
+                        {formatRupiah(item.harga!)}
                       </p>
                     </div>
                   </Link>

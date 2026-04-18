@@ -20,7 +20,7 @@ export default function ProdukCard({ item }: { item: Produk }) {
         )}
       </div>
       <p className="fd-produk-card__name">{item.nama}</p>
-      <p className="fd-produk-card__price">Mulai {formatRupiah(item.harga ?? 0)}</p>
+      <p className="fd-produk-card__price">{formatRupiah(item.harga ?? 0)}</p>
     </Link>
   )
 }
