@@ -682,6 +682,9 @@
     color: var(--color-fd-dark);
     margin-bottom: 3px;
     line-height: 1.3;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .fd-produk-card__price {
@@ -1099,6 +1102,9 @@
     color: var(--color-fd-dark);
     margin-bottom: 3px;
     line-height: 1.3;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .fd-katalog-card__price {
@@ -2436,9 +2442,9 @@
     display: none;
   }
 
-  /* Produk — 1 kolom */
+  /* Produk — 2 kolom */
   .fd-produk-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* Galeri — 2 kolom */
@@ -2475,7 +2481,7 @@
 
   /* Katalog */
   .fd-katalog-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .fd-filter-bar {
     gap: 6px;
