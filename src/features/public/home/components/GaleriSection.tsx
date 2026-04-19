@@ -24,7 +24,7 @@ export default function GaleriSection() {
       <Suspense fallback={
         <div className="fd-galeri-grid">
           {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-            <GaleriItemSkeleton key={i} index={i} />
+            <GaleriItemSkeleton key={i} />
           ))}
         </div>
       }>

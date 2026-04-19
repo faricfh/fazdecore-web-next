@@ -1,9 +1,5 @@
-import { getColSpan } from "../utils/galeri-layout";
-
-export default function GaleriItemSkeleton({ index }: { index: number }) {
+export default function GaleriItemSkeleton() {
   return (
-    <div
-      className={`fd-galeri-item col-span-${getColSpan(index)} fd-skeleton`}
-    />
-  )
+    <div className="fd-galeri-item fd-skeleton" />
+  );
 }

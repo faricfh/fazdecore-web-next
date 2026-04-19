@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
-import { cn } from '@/lib/utils'
 import { Fancybox } from '@fancyapps/ui'
 import '@fancyapps/ui/dist/fancybox/fancybox.css'
 import { Pagination } from '@/components/public-ui/Pagination'
@@ -13,7 +12,7 @@ import SkeletonGaleriFullGrid from './SkeletonGaleriFullGrid'
 
 
 export default function GaleriGridFull() {
-  const ITEMS_PER_PAGE = 12
+  const ITEMS_PER_PAGE = 20
   const [currentPage, setCurrentPage] = useState(1)
 
   useEffect(() => {
@@ -86,17 +85,15 @@ export default function GaleriGridFull() {
               href={item.url_gambar}
               data-fancybox="galeri-full-grid"
               data-caption={`Galeri FazDecore ${i + 1}`}
-              className={cn(
-                'fd-galeri-full-item',
-                i % 7 === 0 && 'fd-galeri-full-item--wide',
-              )}
+              className="fd-galeri-full-item"
             >
               <Image
                 src={item.url_gambar}
                 alt={'Galeri FazDecore ' + (i + 1)}
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                width={800}
+                height={600}
+                className="w-full h-auto block"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
               />
               <div className="fd-galeri-item__overlay">
                 <span className="fd-galeri-item__label">Lihat Detail</span>

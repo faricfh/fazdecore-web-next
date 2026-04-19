@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { Fancybox } from "@fancyapps/ui";
 import Image from "next/image";
 import { Galeri } from "@/types/galeri";
-import { getColSpan } from "../utils/galeri-layout";
 
 interface GaleriGridClientProps {
   listGaleri: Galeri[];
@@ -35,14 +34,17 @@ export default function GaleriGridClient({ listGaleri }: GaleriGridClientProps) 
           href={item.url_gambar!}
           data-fancybox="galeri-grid"
           data-caption={`Galeri Fazdecore ${i + 1}`}
-          className={`fd-galeri-item col-span-${getColSpan(i)} fd-img-placeholder`}
+          className="fd-galeri-item"
         >
           {item.url_gambar && (
             <Image
               src={item.url_gambar}
               alt={`Galeri Fazdecore ${i + 1}`}
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes={i === 0
+                ? "(max-width: 640px) 100vw, 66vw"
+                : "(max-width: 640px) 50vw, 33vw"
+              }
               className="object-cover"
             />
           )}
