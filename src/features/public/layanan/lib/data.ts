@@ -8,8 +8,8 @@ export const layananList: LayananItem[] = [
 ]
 
 export const prosesList: ProseItem[] = [
-  { step: '01', name: 'Konsultasi', description: 'Diskusi kebutuhan, tema, dan anggaran acara bersama tim kami.' },
-  { step: '02', name: 'Penawaran',  description: 'Kami menyiapkan proposal dan estimasi harga yang transparan.' },
-  { step: '03', name: 'Eksekusi',   description: 'Tim profesional setup dekorasi tepat waktu sesuai rencana.' },
-  { step: '04', name: 'Selesai',    description: 'Acara berlangsung indah. Tim standby hingga acara usai.' },
+  { step: '01', name: 'Konsultasi',    description: 'Diskusi kebutuhan, tema, dan anggaran acara bersama tim kami.' },
+  { step: '02', name: 'Penawaran',     description: 'Kami menyiapkan proposal dan estimasi harga yang transparan.' },
+  { step: '03', name: 'Eksekusi',      description: 'Tim profesional memasang dekorasi tepat waktu sesuai rencana.' },
+  { step: '04', name: 'Pembongkaran', description: 'Setelah acara selesai, tim kami kembali untuk membongkar dan mengambil dekorasi.' },
 ]
