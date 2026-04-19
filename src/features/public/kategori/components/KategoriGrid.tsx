@@ -23,7 +23,7 @@ export default async function KategoriGrid() {
                     alt={kategori.nama ?? 'Kategori'}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 100vw, 50vw"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   />
                 ) : (
                   <div className="fd-img-placeholder" style={{ width: '100%', height: '100%' }}>

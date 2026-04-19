@@ -5,7 +5,7 @@ import KategoriService from '@/features/admin/kategori/api/kategori.service';
 
 export default async function KategoriSection() {
   const { data: listKategori } = await KategoriService.getListKategori({
-    perPage: 7,
+    perPage: 5,
   });
 
   return (
@@ -32,15 +32,11 @@ export default async function KategoriSection() {
             <div className="fd-kategori-card__img">
               <Image
                 fill
-                sizes={
-                  index === 0
-                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
-                    : "(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                }
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                 src={kategori.url_gambar!}
                 alt={kategori.nama!}
                 className="object-cover"
-                priority={index === 0}
+                priority={index < 2}
               />
             </div>
             <div className="fd-kategori-card__overlay">

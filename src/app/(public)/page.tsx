@@ -1,5 +1,5 @@
 import FAQSection from "@/features/public/home/components/FAQSection";
-import GaleriSection from "@/features/public/home/components/GaleriSection";
+// import GaleriSection from "@/features/public/home/components/GaleriSection";
 import HeroSection from "@/features/public/home/components/HeroSection";
 import KategoriSection from "@/features/public/home/components/KategoriSection";
 import TestimoniSection from "@/features/public/home/components/TestimoniSection";
@@ -70,7 +70,7 @@ export default function Home() {
       <KategoriSection />
       <ProdukPopulerSection />
       <ProdukTerbaruSection />
-      <GaleriSection />
+      {/* <GaleriSection /> */}
       <TestimoniSection />
       <JadwalSection />
       <FAQSection />
