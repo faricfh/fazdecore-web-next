@@ -7,23 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/Form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { pengaturanSchema } from "../../galeri/validations/pengaturanSchema";
 import { Pengaturan } from "@/types/pengaturan";
 import { useSavePengaturan } from "../hooks/useSavePengaturan";
 
-type PengaturanFormValues = {
-  root?: string;
-  no_whatsapp: string;
-  hero_text: string;
-  hero_content: string;
-  deskripsi: string;
-  alamat: string;
-  email: string;
-  telepon: string;
-  facebook: string;
-  instagram: string;
-  kategori_strip: string;
-};
+type PengaturanFormValues = z.infer<typeof pengaturanSchema>;
 
 interface PengaturanProps {
   pengaturan?: Pengaturan;

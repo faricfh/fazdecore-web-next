@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const pengaturanSchema = z.object({
+  root: z.string().optional(),
+
   no_whatsapp: z
     .string()
     .min(10, "Nomor WhatsApp minimal 10 karakter")
