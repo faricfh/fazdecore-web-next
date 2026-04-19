@@ -33,4 +33,6 @@ export const pengaturanSchema = z.object({
     .string()
     .min(1, "Link Instagram wajib diisi")
     .url("Link Instagram tidak valid"),
+
+  kategori_strip: z.string().optional(),
 });

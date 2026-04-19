@@ -8,4 +8,5 @@ export interface Pengaturan {
   telepon: string | null,
   facebook: string | null,
   instagram: string | null,
+  kategori_strip: string | null,
 }

@@ -22,6 +22,7 @@ type PengaturanFormValues = {
   telepon: string;
   facebook: string;
   instagram: string;
+  kategori_strip: string;
 };
 
 interface PengaturanProps {
@@ -41,6 +42,7 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
       telepon: pengaturan?.telepon ?? "",
       facebook: pengaturan?.facebook ?? "",
       instagram: pengaturan?.instagram ?? "",
+      kategori_strip: pengaturan?.kategori_strip ?? "",
     },
     resolver: zodResolver(pengaturanSchema),
     mode: "onSubmit",
@@ -59,6 +61,7 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
     formData.append("telepon", values.telepon ?? "");
     formData.append("facebook", values.facebook ?? "");
     formData.append("instagram", values.instagram ?? "");
+    formData.append("kategori_strip", values.kategori_strip ?? "");
 
     try {
       await mutateAsync(formData);
@@ -118,6 +121,7 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
                     <FormControl>
                       <Input {...field} placeholder="Masukkan teks hero" />
                     </FormControl>
+                    <p className="text-sm text-muted-foreground">Untuk teks highlight warna emas, bungkus dengan <span className="font-semibold">*teks*</span></p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -136,6 +140,28 @@ export default function PengaturanForm({ pengaturan }: PengaturanProps) {
                 )}
               />
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="border-b">
+            <CardTitle>Bagian Strip</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <FormField
+              control={form.control}
+              name="kategori_strip"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Kategori Strip</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="Contoh: Akad Nikah; Lamaran; Resepsi Pernikahan" />
+                  </FormControl>
+                  <p className="text-sm text-muted-foreground">Pisahkan setiap kategori dengan titik koma <span className="font-semibold">;</span></p>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </CardContent>
         </Card>
 
