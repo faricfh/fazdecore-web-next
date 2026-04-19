@@ -14,7 +14,7 @@ export default async function Page({
 }) {
   const sp = await searchParams;
   const page = Number(sp.page ?? 1) || 1;
-  const perPage = Number(sp.perPage ?? 10) || 10;
+  const perPage = Number(sp.perPage ?? 20) || 20;
 
   const { data, meta } = await GaleriService.getListGaleri({
     page,

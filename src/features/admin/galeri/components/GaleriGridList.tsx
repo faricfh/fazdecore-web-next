@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Trash2 } from "lucide-react";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
@@ -27,39 +26,37 @@ export default function GaleriGridList({ data, page, perPage, total }: Props) {
   };
 
   if (!data.length) {
-    return <p className="text-gray-500">Belum ada gambar.</p>;
+    return <p className="text-muted-foreground text-sm">Belum ada gambar.</p>;
   }
 
   return (
     <>
       <div className="border rounded-lg p-4 sm:p-6 bg-background">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-3 sm:gap-4">
           {data.map((galeri, index) => (
-            <Card key={galeri.id} className="relative overflow-hidden p-0">
-              <CardContent className="p-0">
-                <div className="relative w-full bg-muted">
-                  <Image
-                    width={500}
-                    height={500}
-                    src={galeri.url_gambar!}
-                    alt={`Galeri ${index + 1}`}
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="absolute top-2 right-2">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="destructive"
-                    aria-label="Hapus gambar"
-                    onClick={() => onAskDelete(galeri.id)}
-                  >
-                    <Trash2 />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+            <div key={galeri.id} className="relative group break-inside-avoid mb-3 sm:mb-4 rounded-lg overflow-hidden">
+              <Image
+                width={600}
+                height={800}
+                src={galeri.url_gambar!}
+                alt={`Galeri ${index + 1}`}
+                className="w-full h-auto block"
+                style={{ height: "auto" }}
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-200" />
+              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="destructive"
+                  aria-label="Hapus gambar"
+                  onClick={() => onAskDelete(galeri.id)}
+                >
+                  <Trash2 className="size-4" />
+                </Button>
+              </div>
+            </div>
           ))}
         </div>
       </div>
