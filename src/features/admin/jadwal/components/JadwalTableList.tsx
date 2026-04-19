@@ -4,6 +4,7 @@ import { SimpleColumn } from "@/components/data-table/types";
 import DataTable from "@/components/data-table/DataTable";
 import DataTablePagination from "@/components/data-table/DataTablePagination";
 import type { Jadwal, JadwalStatus } from "@features/admin/jadwal/types";
+import { formatDateIndo } from "@/utils/formatDateIndo";
 import JadwalRowActions from "./JadwalRowActions";
 
 type Props = {
@@ -21,7 +22,13 @@ const STATUS_STYLE: Record<JadwalStatus, { label: string; className: string }> =
 
 export default function JadwalTableList({ data, page, perPage, total }: Props) {
   const columns: SimpleColumn<Jadwal>[] = [
-    { key: "tanggal", header: "Tanggal", sortable: true, className: "min-w-[130px]" },
+    {
+      key: "tanggal",
+      header: "Tanggal",
+      sortable: true,
+      className: "min-w-[160px]",
+      render: (j) => (j.tanggal ? formatDateIndo(j.tanggal) : "-"),
+    },
     {
       key: "status",
       header: "Status",
