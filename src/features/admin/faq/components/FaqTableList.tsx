@@ -32,6 +32,9 @@ export default function FaqTableList({ data, page, perPage, total }: Props) {
       key: "jawaban",
       header: "Jawaban",
       className: "min-w-[250px]",
+      render: (f) => (
+        <span className="whitespace-normal break-words">{f.jawaban ?? "-"}</span>
+      ),
     },
     {
       key: "aksi",

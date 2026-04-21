@@ -9,7 +9,7 @@ export default function useDeleteFaq(onDeleted?: () => void) {
   return useMutation({
     mutationFn: (id: number) => FaqService.delete(id),
     onSuccess: () => {
-      revalidatePublicPaths(["/faq"]);
+      revalidatePublicPaths(["/"]);
       setFlash("success", "Berhasil", "FAQ berhasil dihapus");
       onDeleted?.();
     },

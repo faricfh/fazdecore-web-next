@@ -23,7 +23,7 @@ export function useUpsertFaq<TFieldValues extends FieldValues>(
       return await FaqService.save(formData);
     },
     onSuccess: () => {
-      revalidatePublicPaths(["/faq"]);
+      revalidatePublicPaths(["/"]);
       form.clearErrors();
       setFlash("success", "Berhasil", opts?.successMessage ?? "FAQ berhasil disimpan");
       opts?.onSuccess?.();
