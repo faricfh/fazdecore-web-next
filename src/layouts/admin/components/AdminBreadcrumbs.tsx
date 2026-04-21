@@ -35,6 +35,7 @@ const ROUTE_MAP: Record<string, RouteConfig> = {
   jadwal:       { label: 'Jadwal Ketersediaan',href: '/admin/jadwal' },
   paket:        { label: 'Paket Dekorasi',     href: '/admin/paket',      children: { create: 'Tambah', edit: 'Ubah' } },
   testimoni:    { label: 'Testimoni',          href: '/admin/testimoni',  children: { create: 'Tambah', edit: 'Ubah' } },
+  faq:          { label: 'FAQ',               href: '/admin/faq' },
 }
 
 type BreadcrumbEntry = {

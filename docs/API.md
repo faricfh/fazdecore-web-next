@@ -1225,6 +1225,135 @@ DELETE /api/jadwal/{id}
 
 ---
 
+## FAQ
+
+Pertanyaan yang sering diajukan, ditampilkan di halaman publik.
+
+### Daftar FAQ
+```
+GET /api/faq
+```
+> Publik.
+
+**Query:** `search`, `sort`, `perPage`, `all`
+
+**Response 200:**
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "pertanyaan": "Apakah tersedia untuk acara di luar kota?",
+      "jawaban": "Ya, kami melayani dekorasi di luar kota dengan biaya tambahan transportasi.",
+      "urutan": 1
+    }
+  ]
+}
+```
+
+---
+
+### Detail FAQ
+```
+GET /api/faq/{id}
+```
+> Publik.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "FAQ berhasil diambil",
+  "data": {
+    "id": 1,
+    "pertanyaan": "Apakah tersedia untuk acara di luar kota?",
+    "jawaban": "Ya, kami melayani dekorasi di luar kota dengan biaya tambahan transportasi.",
+    "urutan": 1
+  }
+}
+```
+
+---
+
+### Urutan Terakhir FAQ
+```
+GET /api/faq/last-urutan
+```
+> Publik. Mengembalikan nilai `urutan` tertinggi yang sudah ada, berguna untuk menentukan urutan FAQ baru.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "Urutan terakhir FAQ berhasil diambil",
+  "data": {
+    "urutan": 5
+  }
+}
+```
+
+> Jika belum ada FAQ, `urutan` bernilai `0`.
+
+---
+
+### Tambah FAQ
+```
+POST /api/faq
+```
+> Auth.
+
+| Field | Tipe | Wajib | Keterangan |
+|-------|------|-------|------------|
+| `pertanyaan` | string | Ya | Teks pertanyaan |
+| `jawaban` | string | Ya | Teks jawaban |
+| `urutan` | integer | Tidak | Urutan tampil, default 0 |
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "FAQ berhasil disimpan",
+  "data": {
+    "id": 1,
+    "pertanyaan": "Apakah tersedia untuk acara di luar kota?",
+    "jawaban": "Ya, kami melayani dekorasi di luar kota dengan biaya tambahan transportasi.",
+    "urutan": 1
+  }
+}
+```
+
+---
+
+### Update FAQ
+```
+PUT /api/faq/{id}
+```
+> Auth. Semua field opsional.
+
+| Field | Tipe | Wajib | Keterangan |
+|-------|------|-------|------------|
+| `pertanyaan` | string | Tidak | |
+| `jawaban` | string | Tidak | |
+| `urutan` | integer | Tidak | |
+
+---
+
+### Hapus FAQ
+```
+DELETE /api/faq/{id}
+```
+> Auth.
+
+**Response 200:**
+```json
+{
+  "status": true,
+  "message": "FAQ berhasil dihapus"
+}
+```
+
+---
+
 ## TAG
 
 Label/kata kunci untuk memudahkan filter produk di katalog.

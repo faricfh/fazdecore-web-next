@@ -14,6 +14,7 @@ import {
   CalendarDays,
   Star,
   Layers,
+  HelpCircle,
 } from "lucide-react"
 
 import { NavMain } from "@/layouts/admin/components/NavMain"
@@ -106,6 +107,11 @@ const moduleGroups = [
   {
     title: "Pengaturan Sistem",
     items: [
+      {
+        name: "FAQ",
+        url: ROUTES.ADMIN.FAQ,
+        icon: HelpCircle,
+      },
       {
         name: "Pengaturan",
         url: ROUTES.ADMIN.PENGATURAN,

@@ -22,5 +22,6 @@ export const ROUTES = {
     PAKET_CREATE: "/admin/paket/create",
     TESTIMONI: "/admin/testimoni",
     TESTIMONI_CREATE: "/admin/testimoni/create",
+    FAQ: "/admin/faq",
   },
 };
