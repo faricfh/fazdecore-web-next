@@ -70,6 +70,22 @@ export default function TestimoniTableList({ data, page, perPage, total }: Props
       ),
     },
     {
+      key: "is_featured",
+      header: "Di Beranda",
+      className: "w-[110px]",
+      render: (t) => (
+        <span
+          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+            t.is_featured
+              ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+              : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400"
+          }`}
+        >
+          {t.is_featured ? "Ditampilkan" : "Tidak"}
+        </span>
+      ),
+    },
+    {
       key: "aksi",
       header: "Aksi",
       className: "w-[80px] text-center",
