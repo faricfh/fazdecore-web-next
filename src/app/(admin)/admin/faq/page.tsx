@@ -19,15 +19,12 @@ export default async function Page({
   const sort = typeof sp.sort === "string" ? sp.sort : undefined;
   const order = typeof sp.order === "string" ? sp.order : undefined;
 
-  const [{ data, meta }, lastUrutan] = await Promise.all([
-    FaqService.getListFaq({
-      page,
-      perPage,
-      search: q ?? undefined,
-      sort: sort && order ? `${sort}:${order}` : sort ?? undefined,
-    }),
-    FaqService.getLastUrutan(),
-  ]);
+  const { data, meta } = await FaqService.getListFaq({
+    page,
+    perPage,
+    search: q ?? undefined,
+    sort: sort && order ? `${sort}:${order}` : sort ?? undefined,
+  });
 
   const total = meta?.total ?? 0;
   const currentPage = meta?.current_page ?? page;
@@ -41,7 +38,7 @@ export default async function Page({
           <p className="text-muted-foreground">Kelola pertanyaan yang sering diajukan.</p>
         </div>
         <div>
-          <CreateFaqDialogButton defaultUrutan={lastUrutan + 1} />
+          <CreateFaqDialogButton />
         </div>
       </div>
       <FaqTableList data={data} page={currentPage} perPage={currentPerPage} total={total} />

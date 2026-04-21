@@ -3,6 +3,8 @@ import PaketForm from "@features/admin/paket/components/PaketForm";
 import PaketService from "@features/admin/paket/api/paket.service";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Tambah Paket Dekorasi",
 };
