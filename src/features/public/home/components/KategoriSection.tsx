@@ -41,7 +41,7 @@ export default async function KategoriSection() {
             </div>
             <div className="fd-kategori-card__overlay">
               <p className="fd-kategori-card__name">{kategori.nama}</p>
-              <p className="fd-kategori-card__sub">{kategori.jumlah_produk} desain tersedia</p>
+              <p className="fd-kategori-card__sub">{kategori.jumlah_produk} dekorasi tersedia</p>
             </div>
           </Link>
         ))}

@@ -36,7 +36,7 @@ export default async function KategoriGrid() {
                   {kategori.nama!.split(' ')[0]}{' '}
                   <em>{kategori.nama!.split(' ').slice(1).join(' ')}</em>
                 </p>
-                <p className="fd-kp-card__count">{kategori.jumlah_produk ?? 0} desain tersedia</p>
+                <p className="fd-kp-card__count">{kategori.jumlah_produk ?? 0} dekorasi tersedia</p>
               </div>
               <span className="fd-kp-card__arrow">→</span>
             </Link>
